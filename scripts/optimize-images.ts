@@ -44,6 +44,8 @@ const GRADES: Record<string, Grade> = {
   "loan-personal": { modulateSaturation: 0.85 },
   "loan-car": { modulateSaturation: 0.85 },
   "loan-transfer": { modulateSaturation: 0.85 },
+  // How it works: advisor photo, same gentle desaturation as the loan cards.
+  "how-advisor": { modulateSaturation: 0.85 },
 };
 
 /** Encoder quality overrides (default webp 82 / avif 55). The hero photo keeps more detail. */

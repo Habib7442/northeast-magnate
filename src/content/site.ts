@@ -254,3 +254,42 @@ export const hero = {
     { label: "LOAN AGAINST PROPERTY", href: "/loans/loan-against-property" },
   ],
 } as const;
+
+/* ───────────────────────── Home: how it works ───────────────────────── */
+
+export const howItWorks = {
+  label: "HOW IT WORKS",
+  title: { before: "From first call to", accent: "money in hand." },
+  steps: [
+    {
+      title: "Tell us what you need.",
+      body: "One call or a short form. No paperwork yet.",
+    },
+    {
+      title: "We compare the banks.",
+      body: "We match you with the lenders most likely to say yes, at fair terms.",
+    },
+    {
+      title: "We prepare your file.",
+      body: "We collect your documents, check them, and submit everything properly.",
+    },
+    {
+      title: "Money in your account.",
+      body: "We follow up with the bank at every step until your loan is disbursed.",
+    },
+  ],
+  image: {
+    alt: "A loan advisor going through a checked list of documents at a desk with a client",
+  },
+  /** Floating widget on the photo. SAMPLE ILLUSTRATION ONLY (see caption). */
+  widget: {
+    label: "YOUR LOAN PROGRESS",
+    stages: ["Call", "Compare", "File", "Money"],
+    /** Stages done; the next one shows as the pulsing current stage. */
+    done: 3,
+    status: "Home Loan · File submitted to bank",
+  },
+  caption: "Sample illustration",
+  primaryCta: { label: "Get a free call back", href: "/#enquire" },
+  secondaryCta: { label: "Talk on WhatsApp" },
+} as const;
