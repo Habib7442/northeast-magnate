@@ -7,7 +7,7 @@ import { LoanTypesGrid } from "./LoanTypesGrid";
 /**
  * Home section 02: the six loan types.
  * Header (Reveal), tab switcher + cards (LoanTypesGrid: staggered entrance, filter
- * with AnimatePresence + layout), swipe hint on phones, sample-illustration caption.
+ * with AnimatePresence + layout), swipe hint on phones.
  * Hover is CSS only.
  */
 export function LoanTypes() {
@@ -45,9 +45,6 @@ export function LoanTypes() {
 
         <p aria-hidden className="label mt-5 text-text-lo md:hidden">
           {loanTypesSection.swipeHint} →
-        </p>
-        <p className="mt-8 text-center body-s text-text-lo">
-          {loanTypesSection.caption}
         </p>
       </div>
     </section>

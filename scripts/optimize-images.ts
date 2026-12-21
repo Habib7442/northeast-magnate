@@ -34,9 +34,6 @@ const CHAMPAGNE = "#E4CD96";
 const GRADES: Record<string, Grade> = {
   // Pulls the olive tone of the hills toward champagne gold.
   "hero-hills": { saturate: 0.85, sepia: 0.1 },
-  // Full-scene hero: soften the orange valley glow into champagne gold.
-  "hero-bg": { modulateSaturation: 0.82, tint: { color: CHAMPAGNE, amount: 0.14 } },
-  "hero-bg-mobile": { modulateSaturation: 0.82, tint: { color: CHAMPAGNE, amount: 0.14 } },
   // Hero family photo: gently desaturated and warmed toward the logo's champagne gold.
   "hero-family": { modulateSaturation: 0.85, tint: { color: CHAMPAGNE, amount: 0.08 } },
   "hero-family-mobile": { modulateSaturation: 0.85, tint: { color: CHAMPAGNE, amount: 0.08 } },

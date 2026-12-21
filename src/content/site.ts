@@ -120,7 +120,6 @@ export const loanTypesSection = {
   allLink: { label: "View all loans", href: "/loans" },
   cardCta: "Explore",
   swipeHint: "Swipe",
-  caption: "Card details are sample illustrations.",
 } as const;
 
 /** Filter tabs above the loan cards. `slugs: null` shows every loan type. */
@@ -150,7 +149,7 @@ export const loanCardPhrases: Record<string, string> = {
 
 /**
  * Floating widget on each loan card. SAMPLE ILLUSTRATIONS ONLY, not real figures
- * or offers; the section shows `loanTypesSection.caption` under the cards.
+ * or offers.
  */
 export type LoanCardWidget =
   | { kind: "amount"; label: string; amount: number; chip: string }
