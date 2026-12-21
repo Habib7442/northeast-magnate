@@ -9,8 +9,14 @@ export const EASE_ASCENT = [0.22, 1, 0.36, 1] as const;
  * server HTML always matches); under reduced motion the transition has zero
  * duration, so content simply appears with no movement.
  */
-export function riseVariants(distance: number, duration: number, reduced: boolean): Variants {
-  const transition: Transition = reduced ? { duration: 0 } : { duration, ease: EASE_ASCENT };
+export function riseVariants(
+  distance: number,
+  duration: number,
+  reduced: boolean,
+): Variants {
+  const transition: Transition = reduced
+    ? { duration: 0 }
+    : { duration, ease: EASE_ASCENT };
   return {
     hidden: { opacity: 0, y: distance },
     show: { opacity: 1, y: 0, transition },

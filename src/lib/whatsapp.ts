@@ -16,8 +16,12 @@ export function normalizeWhatsappNumber(raw: string): string | null {
  */
 export function whatsappHref(pageTitle: string): string {
   const number = normalizeWhatsappNumber(contact.whatsapp);
-  const text = encodeURIComponent(contact.whatsappPrefill.replace("{page}", pageTitle));
-  return number ? `https://wa.me/${number}?text=${text}` : `https://wa.me/?text=${text}`;
+  const text = encodeURIComponent(
+    contact.whatsappPrefill.replace("{page}", pageTitle),
+  );
+  return number
+    ? `https://wa.me/${number}?text=${text}`
+    : `https://wa.me/?text=${text}`;
 }
 
 export function telHref(raw: string): string | null {

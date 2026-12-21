@@ -18,7 +18,7 @@ export function HowItWorks() {
     <section
       id="how-it-works"
       aria-labelledby="how-title"
-      className="bg-ink-950 py-[clamp(80px,12vh,160px)]"
+      className="bg-ink-950 pb-[clamp(80px,12vh,160px)]"
     >
       <div className="site-container">
         <Reveal>

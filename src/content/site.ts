@@ -233,6 +233,11 @@ export const seo = {
     description:
       "Home, business, personal and property loans from top banks. We compare lenders, handle your documents and follow up until disbursal.",
   },
+  emiCalculator: {
+    title: "EMI Calculator",
+    description:
+      "Work out your monthly EMI, total interest and yearly repayment for a home, personal, business, car or property loan. Free, instant, no sign-up.",
+  },
 } as const;
 
 /* ───────────────────────── Home: hero ───────────────────────── */
@@ -292,4 +297,98 @@ export const howItWorks = {
   caption: "Sample illustration",
   primaryCta: { label: "Get a free call back", href: "/#enquire" },
   secondaryCta: { label: "Talk on WhatsApp" },
+} as const;
+
+/* ───────────────────────── EMI calculator ───────────────────────── */
+
+export type EmiPreset = {
+  id: "home" | "personal" | "business" | "car" | "property";
+  label: string;
+  /** Loan slug sent with the enquiry. */
+  slug: string;
+  amount: number;
+  /** Per year, in percent. EXAMPLE RATE ONLY (see `ratesNote`). */
+  rate: number;
+  years: number;
+};
+
+export const emiCalculator = {
+  label: "EMI CALCULATOR",
+  title: { before: "Know your EMI", accent: "before", after: "you apply." },
+  sub: "Move the sliders to see your monthly payment. It takes ten seconds.",
+  presets: [
+    {
+      id: "home",
+      label: "Home",
+      slug: "home-loan",
+      amount: 2_500_000,
+      rate: 8.5,
+      years: 20,
+    },
+    {
+      id: "personal",
+      label: "Personal",
+      slug: "personal-loan",
+      amount: 500_000,
+      rate: 12,
+      years: 5,
+    },
+    {
+      id: "business",
+      label: "Business",
+      slug: "business-loan",
+      amount: 1_000_000,
+      rate: 14,
+      years: 5,
+    },
+    {
+      id: "car",
+      label: "Car",
+      slug: "car-loan",
+      amount: 800_000,
+      rate: 9.5,
+      years: 7,
+    },
+    {
+      id: "property",
+      label: "Property",
+      slug: "loan-against-property",
+      amount: 2_000_000,
+      rate: 10,
+      years: 15,
+    },
+  ] satisfies readonly EmiPreset[],
+  ratesNote:
+    "Example rates only. Your actual rate depends on the bank and your profile.",
+  limits: {
+    amount: { min: 50_000, max: 50_000_000, step: 10_000 },
+    rate: { min: 6, max: 24, step: 0.05 },
+    years: { min: 1, max: 30, step: 1 },
+    months: { min: 6, max: 360, step: 1 },
+  },
+  labels: {
+    amount: "Loan amount",
+    rate: "Interest rate (per year)",
+    tenure: "Loan tenure",
+    years: "Years",
+    months: "Months",
+  },
+  result: {
+    emi: "Monthly EMI",
+    principal: "Principal amount",
+    interest: "Total interest",
+    payable: "Total amount payable",
+  },
+  breakdown: {
+    toggle: "See yearly breakdown",
+    columns: {
+      year: "Year",
+      principal: "Principal",
+      interest: "Interest",
+      balance: "Balance",
+    },
+  },
+  cta: { label: "Get a free call back", href: "/#enquire" },
+  disclaimer:
+    "This is only an estimate. Your final EMI depends on the bank's approval, your profile and the rate offered.",
 } as const;

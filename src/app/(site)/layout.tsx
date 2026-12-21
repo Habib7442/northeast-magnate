@@ -3,7 +3,11 @@ import { Header } from "@/components/layout/Header";
 import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
 
 /** Public site shell: header, footer, mobile WhatsApp button. (/track gets its own layout.) */
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
+export default function SiteLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <>
       <a
