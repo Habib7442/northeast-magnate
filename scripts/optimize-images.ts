@@ -1,0 +1,144 @@
+/**
+ * Converts source images in public/images/raw/ to WebP + AVIF in public/images/.
+ * Transparency is kept where the source has it. Never upscales.
+ * Colour grades are baked in here, so pages never need a live CSS filter.
+ *
+ *   pnpm images
+ */
+import { mkdir, readdir } from "node:fs/promises";
+import path from "node:path";
+import sharp from "sharp";
+
+const ROOT = process.cwd();
+const RAW_DIR = path.join(ROOT, "public/images/raw");
+const OUT_DIR = path.join(ROOT, "public/images");
+const SOURCE_EXT = new Set([".png", ".webp", ".jpg", ".jpeg"]);
+const MAX_WIDTH = 2880;
+
+type Matrix3 = [[number, number, number], [number, number, number], [number, number, number]];
+type Grade = {
+  /** CSS-style saturate() matrix. */
+  saturate?: number;
+  /** CSS-style sepia() matrix. */
+  sepia?: number;
+  /** sharp modulate({ saturation }) — applied first, in its own pass. */
+  modulateSaturation?: number;
+  /** Luminance-preserving tint toward a colour: amount 0–1 of the mix. */
+  tint?: { color: string; amount: number };
+};
+
+/** Champagne gold from the logo. */
+const CHAMPAGNE = "#E4CD96";
+
+/** Per-image grades. Matrix steps (saturate, sepia, tint) apply in that order. */
+const GRADES: Record<string, Grade> = {
+  // Pulls the olive tone of the hills toward champagne gold.
+  "hero-hills": { saturate: 0.85, sepia: 0.1 },
+  // Full-scene hero: soften the orange valley glow into champagne gold.
+  "hero-bg": { modulateSaturation: 0.82, tint: { color: CHAMPAGNE, amount: 0.14 } },
+  "hero-bg-mobile": { modulateSaturation: 0.82, tint: { color: CHAMPAGNE, amount: 0.14 } },
+};
+
+/** CSS saturate() matrix (Filter Effects spec). */
+function saturateMatrix(s: number): Matrix3 {
+  return [
+    [0.213 + 0.787 * s, 0.715 - 0.715 * s, 0.072 - 0.072 * s],
+    [0.213 - 0.213 * s, 0.715 + 0.285 * s, 0.072 - 0.072 * s],
+    [0.213 - 0.213 * s, 0.715 - 0.715 * s, 0.072 + 0.928 * s],
+  ];
+}
+
+/** CSS sepia() matrix (Filter Effects spec). */
+function sepiaMatrix(a: number): Matrix3 {
+  const k = 1 - a;
+  return [
+    [0.393 + 0.607 * k, 0.769 - 0.769 * k, 0.189 - 0.189 * k],
+    [0.349 - 0.349 * k, 0.686 + 0.314 * k, 0.168 - 0.168 * k],
+    [0.272 - 0.272 * k, 0.534 - 0.534 * k, 0.131 + 0.869 * k],
+  ];
+}
+
+/**
+ * Mixes each pixel toward (its luminance × the tint colour), keeping luminance:
+ * M = (1 − a)·I + a·(ĉ ⊗ lum), where ĉ = colour / lum(colour).
+ */
+function tintMatrix(hex: string, amount: number): Matrix3 {
+  const n = Number.parseInt(hex.replace("#", ""), 16);
+  const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255] as const;
+  const lum = [0.2126, 0.7152, 0.0722] as const;
+  const cl = lum[0] * c[0] + lum[1] * c[1] + lum[2] * c[2];
+  const row = (i: 0 | 1 | 2): [number, number, number] => {
+    const k = c[i] / cl;
+    return [0, 1, 2].map((j) => (i === j ? 1 - amount : 0) + amount * k * lum[j as 0 | 1 | 2]) as [number, number, number];
+  };
+  return [row(0), row(1), row(2)];
+}
+
+const IDENTITY: Matrix3 = [
+  [1, 0, 0],
+  [0, 1, 0],
+  [0, 0, 1],
+];
+
+function multiply(a: Matrix3, b: Matrix3): Matrix3 {
+  const row = (i: 0 | 1 | 2): [number, number, number] => [
+    a[i][0] * b[0][0] + a[i][1] * b[1][0] + a[i][2] * b[2][0],
+    a[i][0] * b[0][1] + a[i][1] * b[1][1] + a[i][2] * b[2][1],
+    a[i][0] * b[0][2] + a[i][1] * b[1][2] + a[i][2] * b[2][2],
+  ];
+  return [row(0), row(1), row(2)];
+}
+
+/** saturate, then sepia, then tint: M = Tint × Sepia × Saturate. */
+function gradeMatrix(grade: Grade): Matrix3 | null {
+  if (grade.saturate === undefined && grade.sepia === undefined && grade.tint === undefined) return null;
+  const tint = grade.tint ? tintMatrix(grade.tint.color, grade.tint.amount) : IDENTITY;
+  return multiply(tint, multiply(sepiaMatrix(grade.sepia ?? 0), saturateMatrix(grade.saturate ?? 1)));
+}
+
+async function main(): Promise<void> {
+  await mkdir(OUT_DIR, { recursive: true });
+  const files = (await readdir(RAW_DIR)).filter((f) => SOURCE_EXT.has(path.extname(f).toLowerCase()));
+
+  // If both name.png and name.webp exist, prefer the PNG (lossless source).
+  const byName = new Map<string, string>();
+  for (const file of files.sort((a, b) => Number(path.extname(b) === ".png") - Number(path.extname(a) === ".png"))) {
+    const name = path.parse(file).name;
+    if (!byName.has(name)) byName.set(name, file);
+  }
+
+  if (byName.size === 0) {
+    console.log(`No source images in ${path.relative(ROOT, RAW_DIR)}`);
+    return;
+  }
+
+  for (const [name, file] of byName) {
+    const meta = await sharp(path.join(RAW_DIR, file)).metadata();
+    const grade = GRADES[name] ?? {};
+    const resize = { width: Math.min(meta.width ?? MAX_WIDTH, MAX_WIDTH), withoutEnlargement: true };
+
+    // sharp runs operations in a fixed internal order, so modulate gets its own
+    // lossless pass to make sure it happens before the matrix grade.
+    let pipeline = sharp(path.join(RAW_DIR, file), { failOn: "error" }).resize(resize);
+    if (grade.modulateSaturation !== undefined) {
+      const modulated = await pipeline.modulate({ saturation: grade.modulateSaturation }).png().toBuffer();
+      pipeline = sharp(modulated);
+    }
+
+    const matrix = gradeMatrix(grade);
+    if (matrix) pipeline = pipeline.recomb(matrix); // RGB only; alpha is untouched
+
+    const webp = await pipeline.clone().webp({ quality: 82, alphaQuality: 90, effort: 6 }).toFile(path.join(OUT_DIR, `${name}.webp`));
+    const avif = await pipeline.clone().avif({ quality: 55, effort: 6 }).toFile(path.join(OUT_DIR, `${name}.avif`));
+
+    const kb = (bytes: number) => `${Math.round(bytes / 1024)} KB`;
+    console.log(
+      `${file} (${meta.width}×${meta.height}${meta.hasAlpha ? ", alpha" : ""}${matrix || grade.modulateSaturation !== undefined ? ", graded" : ""}) → ${name}.webp ${kb(webp.size)}, ${name}.avif ${kb(avif.size)}`,
+    );
+  }
+}
+
+main().catch((error: unknown) => {
+  console.error(error);
+  process.exitCode = 1;
+});

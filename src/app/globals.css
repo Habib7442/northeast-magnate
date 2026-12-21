@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Tokens (docs/DESIGN.md §3) ───────────────────────── */
+:root {
+  /* Ink: backgrounds */
+  --ink-950: #060607;
+  --ink-900: #0b0b0d;
+  --ink-850: #101013;
+  --ink-800: #16161a;
+  --ink-700: #1f1f24;
+
+  /* Night Tea: atmosphere only */
+  --tea-900: #0a1412;
+  --tea-700: #12231f;
+  --tea-500: #1e3a33;
+
+  /* Gold: from the logo */
+  --gold-50: #fbf5e4;
+  --gold-100: #f4e8c8;
+  --gold-300: #e4cd96;
+  --gold-500: #c9a86a;
+  --gold-700: #8c7244;
+  --gold-line: rgba(228, 205, 150, 0.14);
+  --gold-glow: rgba(228, 205, 150, 0.18);
+  --gold-grad: linear-gradient(180deg, #fbf5e4 0%, #e4cd96 48%, #b48f55 100%);
+
+  /* Text */
+  --text-hi: #f3eee2;
+  --text-md: #b8b1a2;
+  --text-lo: #77716a;
+
+  /* Status (tracking pages only) */
+  --ok: #8ccb9f;
+  --warn: #e7be6b;
+  --bad: #e48a7a;
+  --info: #9db7d9;
+
+  /* Layout */
+  --gutter: clamp(20px, 5vw, 80px);
+  --section-y: clamp(96px, 14vh, 200px);
+  --header-h: 72px;
+}
+
+@theme inline {
+  --color-ink-950: var(--ink-950);
+  --color-ink-900: var(--ink-900);
+  --color-ink-850: var(--ink-850);
+  --color-ink-800: var(--ink-800);
+  --color-ink-700: var(--ink-700);
+  --color-tea-900: var(--tea-900);
+  --color-tea-700: var(--tea-700);
+  --color-tea-500: var(--tea-500);
+  --color-gold-50: var(--gold-50);
+  --color-gold-100: var(--gold-100);
+  --color-gold-300: var(--gold-300);
+  --color-gold-500: var(--gold-500);
+  --color-gold-700: var(--gold-700);
+  --color-gold-line: var(--gold-line);
+  --color-gold-glow: var(--gold-glow);
+  --color-text-hi: var(--text-hi);
+  --color-text-md: var(--text-md);
+  --color-text-lo: var(--text-lo);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-info: var(--info);
+
+  --font-serif: var(--font-instrument-serif), "Times New Roman", serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-card: 20px;
+  --radius-input: 14px;
+  --radius-image: 24px;
+
+  --container-site: 1440px;
+
+  --ease-ascent: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ascent-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-glide: cubic-bezier(0.33, 0, 0.2, 1);
+}
+
+/* ───────────────────────── Type scale (DESIGN.md §4) ───────────────────────── */
+@utility display-xl {
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 5.2vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+@utility display-l {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 4.2vw, 4rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+@utility display-m {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+@utility display-s {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+@utility figure-xl {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+@utility body-l {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+@utility body-s {
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+/* Italic gold accent words inside serif headlines */
+@utility accent {
+  font-style: italic;
+  background-image: var(--gold-grad);
+  background-size: 200% 100%;
+  background-position: 0% 0%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* italic glyphs overhang; keep the clip from cutting them */
+  padding-right: 0.06em;
+}
+
+@utility text-gold-grad {
+  background-image: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glass {
+  background: rgba(16, 16, 19, 0.55);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  border: 1px solid var(--gold-line);
+  box-shadow: inset 0 1px 0 rgba(251, 245, 228, 0.06);
+}
+
+@utility site-container {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    background: var(--ink-950);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: var(--ink-950);
+    color: var(--text-md);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--text-hi);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--gold-300);
+    color: var(--ink-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold-300);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Inputs at 16px prevent iOS zoom */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Link underlines: a 1px line that scales in from the left and exits to the right (transform only). */
+.link-underline,
+.link-gold {
+  position: relative;
+}
+.link-underline::after,
+.link-gold::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s var(--ease-glide);
+}
+.link-gold::after {
+  background: var(--gold-300);
+}
+.link-underline:hover::after,
+.link-underline:focus-visible::after,
+.link-gold:hover::after,
+.link-gold:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Dev-only marker for client-confirmable content */
+.is-placeholder-dev {
+  outline: 1px dashed var(--warn);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Animations live in Motion components (src/components/motion, docs/MOTION.md).
+   CSS here only handles short hover/focus transitions (link underlines, colours). */
