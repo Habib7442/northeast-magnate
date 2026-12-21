@@ -8,49 +8,41 @@ import { ButtonLink } from "@/components/ui/Button";
 import { HeroIntro, HeroItem } from "./HeroIntro";
 
 /**
- * Full-scene backgrounds from `pnpm images` (graded to champagne gold, AVIF + WebP).
- * Phones (under 768px) and portrait screens get the tall crop; landscape screens
- * from 768px up get the wide one. The box classes below follow the same split:
- *   base          → mobile image   (phones)
- *   md:portrait   → mobile image   (tablets upright)
- *   md:landscape  → desktop image
+ * Hero photo from `pnpm images` (graded toward champagne gold, AVIF + WebP).
+ * Phones (under 768px) get the tall crop as a full-bleed cover; from 768px the wide
+ * photo sits centred on the hero's bottom edge with masked, feathered edges.
  */
 const BG = {
   desktop: {
-    media: "(min-width: 768px) and (orientation: landscape)",
-    avif: "/images/hero-bg.avif",
-    webp: "/images/hero-bg.webp",
+    media: "(min-width: 768px)",
+    avif: "/images/hero-family.avif",
+    webp: "/images/hero-family.webp",
   },
   mobile: {
-    media: "(max-width: 767px), (orientation: portrait)",
-    avif: "/images/hero-bg-mobile.avif",
-    webp: "/images/hero-bg-mobile.webp",
+    media: "(max-width: 767px)",
+    avif: "/images/hero-family-mobile.avif",
+    webp: "/images/hero-family-mobile.webp",
   },
+  alt: "A happy family celebrating in front of their new home at dusk",
 } as const;
 
 /*
- * Spacing rule: the text must end well above the hills.
- * The image box keeps the image's own aspect ratio and sits on the hero's bottom
- * edge, so the highest ridge is always the same distance above the bottom
- * (ridge at 67.5% of the desktop image, 74% of the mobile image):
- *   phones      the hero is at least 100svh and the leftover space under the text is a
- *               "stage". The image box is sized from the stage: height = (stage − 24px) / 0.26,
- *               so the ridge lands just under the stage top (measured ≥ 32px under the chips,
- *               thanks to the row's 4px padding and the 0.26 vs 0.255 ridge margin) and the
- *               hills fill the rest. The stage is at least 24px + 35svh tall, so the
- *               hills take at least ~35% of the screen; the box is taller than the hero, so
- *               the image covers the full hero height (cover, centre bottom).
- *   md portrait box 100% wide, 2:3 → 0.26 × 1.5w       ≈ 39vw     bottom padding 52px + that (≥ 48px gap)
- *   md landscape box 130% wide, 3:2 → 0.325 × ⅔ × 1.3w ≈ 28.2vw   bottom padding 52px + that (≥ 48px gap)
- * (Each includes 4px of slack.) The ridge can never rise into the text block.
+ * Spacing rule: the girl's raised hands (the photo's highest point) stay at least
+ * 32px below the loan links row. Hands are at 45.5% of the desktop photo's height
+ * (54.5% above its bottom) and 52.2% of the mobile photo's (47.8% above its bottom).
+ *
+ *   md+          The hero's bottom padding is unchanged (portrait 52px + 39vw,
+ *                landscape 52px + 28.2vw). The photo is bottom-aligned at its natural
+ *                3:2 shape, so its hands sit 0.545 × W / 1.5 ≈ 0.363 W above the bottom.
+ *                Landscape: W ≤ (padding − 36px) / 0.363 ≈ 44px + 77.6vw, so
+ *                W = min(1150px, 92vw, 40px + 77vw). Portrait: min(1150px, 92vw) fits.
+ *   phones       The leftover space under the text is a "stage". The photo box is
+ *                sized from it: height = (stage − 28px) × 2, so the hands land at
+ *                least 28px + 4px (chip row padding) below the chips (0.5 is a safe
+ *                round-up of 0.478). The stage is at least 32px + 75vw tall so the
+ *                photo is always at least as wide as the screen (full bleed).
  */
 
-/**
- * Home hero: centred text over a full-scene night-hills photograph. The sky in
- * the image carries the valley glow; overlays keep the text on near-black and
- * blend the bottom edge into the next section. The only motion is the load
- * entrance in HeroIntro (Motion).
- */
 export function Hero() {
   preload(BG.desktop.avif, {
     as: "image",
@@ -77,12 +69,11 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,#060607_0%,rgba(6,6,7,0)_55%)]"
       />
 
-      {/* Blend into the next section (bottom 10% on phones, 20% from md): ends in exactly
-          its background (ink-900, #0B0B0D),
-          with eased stops so the fade has no visible start line. */}
+      {/* Blend into the next section over the bottom 15%: ends in exactly its background
+          (ink-950, #060607), with eased stops so the fade has no visible start line. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[10%] md:h-[20%] bg-[linear-gradient(to_bottom,rgba(11,11,13,0)_0%,rgba(11,11,13,0.25)_30%,rgba(11,11,13,0.62)_60%,rgba(11,11,13,0.9)_84%,#0b0b0d_100%)]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[15%] bg-[linear-gradient(to_bottom,rgba(6,6,7,0)_0%,rgba(6,6,7,0.25)_30%,rgba(6,6,7,0.62)_60%,rgba(6,6,7,0.9)_84%,#060607_100%)]"
       />
 
       <HeroIntro className="site-container flex flex-col items-center text-center">
@@ -150,16 +141,13 @@ export function Hero() {
         </HeroItem>
       </HeroIntro>
 
-      {/* Stage: on phones it takes the space left under the text and holds the image
+      {/* Stage: on phones it takes the space left under the text and holds the photo
           box; from md it collapses (static, zero height) and the box sizes to the section. */}
-      <div
-        aria-hidden
-        className="relative min-h-[calc(24px+35svh)] flex-1 md:static md:min-h-0 md:flex-none"
-      >
-        {/* Background image, bottom-anchored at its own aspect ratio. Where the hero is
-            taller than the image, the near-black sky continues as the section colour.
-            Phones: positioned inside the stage (last child). md+: inside the section. */}
-        <div className="pointer-events-none absolute bottom-0 left-1/2 -z-20 aspect-[2/3] h-[calc((100%-24px)/0.26)] -translate-x-1/2 md:h-auto md:portrait:w-full md:landscape:aspect-[3/2] md:landscape:w-[130%]">
+      <div className="relative min-h-[max(calc(24px+35svh),calc(32px+75vw))] flex-1 md:static md:min-h-0 md:flex-none">
+        {/* Phones: full-bleed cover, bottom-anchored, height from the stage.
+            md+: centred on the bottom edge, natural 3:2 shape, edges feathered with
+            masks (sides 18%, top 25%) so it melts into the #060607 background. */}
+        <div className="pointer-events-none absolute bottom-0 left-1/2 -z-20 aspect-[2/3] h-[calc((100%-28px)*2)] -translate-x-1/2 md:aspect-[3/2] md:h-auto md:w-[min(1150px,92vw)] md:[mask-composite:intersect] md:[mask-image:linear-gradient(to_right,transparent_0%,black_18%,black_82%,transparent_100%),linear-gradient(to_bottom,transparent_0%,black_25%)] md:[-webkit-mask-composite:source-in] md:landscape:w-[min(1150px,92vw,calc(40px+77vw))]">
           <picture>
             <source
               media={BG.mobile.media}
@@ -176,7 +164,7 @@ export function Hero() {
                 <picture> art direction needs a real <img> child. */}
             <img
               src={BG.desktop.webp}
-              alt=""
+              alt={BG.alt}
               width={1536}
               height={1024}
               decoding="async"
@@ -184,8 +172,8 @@ export function Hero() {
               className="absolute inset-0 size-full object-cover object-bottom"
             />
           </picture>
-          {/* Melts the image's top edge into the section colour (no seam on tall screens). */}
-          <div className="absolute inset-x-0 top-0 h-1/4 bg-[linear-gradient(to_bottom,#060607,rgba(6,6,7,0))]" />
+          {/* Phones: melts the photo's top edge into the section colour. */}
+          <div className="absolute inset-x-0 top-0 h-1/4 bg-[linear-gradient(to_bottom,#060607,rgba(6,6,7,0))] md:hidden" />
         </div>
       </div>
     </section>

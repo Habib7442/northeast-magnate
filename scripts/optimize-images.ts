@@ -37,6 +37,36 @@ const GRADES: Record<string, Grade> = {
   // Full-scene hero: soften the orange valley glow into champagne gold.
   "hero-bg": { modulateSaturation: 0.82, tint: { color: CHAMPAGNE, amount: 0.14 } },
   "hero-bg-mobile": { modulateSaturation: 0.82, tint: { color: CHAMPAGNE, amount: 0.14 } },
+  // Hero family photo: gently desaturated and warmed toward the logo's champagne gold.
+  "hero-family": { modulateSaturation: 0.85, tint: { color: CHAMPAGNE, amount: 0.08 } },
+  "hero-family-mobile": { modulateSaturation: 0.85, tint: { color: CHAMPAGNE, amount: 0.08 } },
+  // Loan-type card photos: a touch less saturated to sit with the hero's champagne tone.
+  "loan-home": { modulateSaturation: 0.85 },
+  "loan-property": { modulateSaturation: 0.85 },
+  "loan-business": { modulateSaturation: 0.85 },
+  "loan-personal": { modulateSaturation: 0.85 },
+  "loan-car": { modulateSaturation: 0.85 },
+  "loan-transfer": { modulateSaturation: 0.85 },
+};
+
+/** Encoder quality overrides (default webp 82 / avif 55). The hero photo keeps more detail. */
+const QUALITY: Record<string, { webp: number; avif: number }> = {
+  "hero-family": { webp: 90, avif: 68 },
+  "hero-family-mobile": { webp: 90, avif: 68 },
+};
+
+/**
+ * Images that ship at fixed widths for a srcset, written as `name-<width>.{webp,avif}`.
+ * A width above the source's own width is clamped to the source (never upscaled),
+ * and the file is named by the width it really has.
+ */
+const SIZED: Record<string, readonly number[]> = {
+  "loan-home": [800, 1200],
+  "loan-property": [800, 1200],
+  "loan-business": [800, 1200],
+  "loan-personal": [800, 1200],
+  "loan-car": [800, 1200],
+  "loan-transfer": [800, 1200],
 };
 
 /** CSS saturate() matrix (Filter Effects spec). */
@@ -115,26 +145,34 @@ async function main(): Promise<void> {
   for (const [name, file] of byName) {
     const meta = await sharp(path.join(RAW_DIR, file)).metadata();
     const grade = GRADES[name] ?? {};
-    const resize = { width: Math.min(meta.width ?? MAX_WIDTH, MAX_WIDTH), withoutEnlargement: true };
-
-    // sharp runs operations in a fixed internal order, so modulate gets its own
-    // lossless pass to make sure it happens before the matrix grade.
-    let pipeline = sharp(path.join(RAW_DIR, file), { failOn: "error" }).resize(resize);
-    if (grade.modulateSaturation !== undefined) {
-      const modulated = await pipeline.modulate({ saturation: grade.modulateSaturation }).png().toBuffer();
-      pipeline = sharp(modulated);
-    }
-
-    const matrix = gradeMatrix(grade);
-    if (matrix) pipeline = pipeline.recomb(matrix); // RGB only; alpha is untouched
-
-    const webp = await pipeline.clone().webp({ quality: 82, alphaQuality: 90, effort: 6 }).toFile(path.join(OUT_DIR, `${name}.webp`));
-    const avif = await pipeline.clone().avif({ quality: 55, effort: 6 }).toFile(path.join(OUT_DIR, `${name}.avif`));
-
+    const sourceWidth = meta.width ?? MAX_WIDTH;
+    const sized = SIZED[name];
+    const targets = sized
+      ? [...new Set(sized.map((w) => Math.min(w, sourceWidth)))].map((w) => ({ width: w, out: `${name}-${w}` }))
+      : [{ width: Math.min(sourceWidth, MAX_WIDTH), out: name }];
+    const graded = gradeMatrix(grade) !== null || grade.modulateSaturation !== undefined;
     const kb = (bytes: number) => `${Math.round(bytes / 1024)} KB`;
-    console.log(
-      `${file} (${meta.width}×${meta.height}${meta.hasAlpha ? ", alpha" : ""}${matrix || grade.modulateSaturation !== undefined ? ", graded" : ""}) → ${name}.webp ${kb(webp.size)}, ${name}.avif ${kb(avif.size)}`,
-    );
+
+    for (const target of targets) {
+      // sharp runs operations in a fixed internal order, so modulate gets its own
+      // lossless pass to make sure it happens before the matrix grade.
+      let pipeline = sharp(path.join(RAW_DIR, file), { failOn: "error" }).resize({ width: target.width, withoutEnlargement: true });
+      if (grade.modulateSaturation !== undefined) {
+        const modulated = await pipeline.modulate({ saturation: grade.modulateSaturation }).png().toBuffer();
+        pipeline = sharp(modulated);
+      }
+
+      const matrix = gradeMatrix(grade);
+      if (matrix) pipeline = pipeline.recomb(matrix); // RGB only; alpha is untouched
+
+      const q = QUALITY[name] ?? { webp: 82, avif: 55 };
+      const webp = await pipeline.clone().webp({ quality: q.webp, alphaQuality: 90, effort: 6 }).toFile(path.join(OUT_DIR, `${target.out}.webp`));
+      const avif = await pipeline.clone().avif({ quality: q.avif, effort: 6 }).toFile(path.join(OUT_DIR, `${target.out}.avif`));
+
+      console.log(
+        `${file} (${meta.width}×${meta.height}${meta.hasAlpha ? ", alpha" : ""}${graded ? ", graded" : ""}) → ${target.out}.webp ${kb(webp.size)}, ${target.out}.avif ${kb(avif.size)}`,
+      );
+    }
   }
 }
 

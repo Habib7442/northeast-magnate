@@ -1,0 +1,136 @@
+import Link from "next/link";
+import type { LoanCardWidget, LoanType } from "@/content/site";
+import { LoanIcon, type LoanIconName } from "@/components/brand/loan-icons";
+import { LoanWidget } from "./LoanWidget";
+
+export type LoanCardMedia = {
+  /** Base name of the files from `pnpm images` (`<image>-800` and `<image>-1024`). */
+  image: string;
+  icon: LoanIconName;
+  /** CSS object-position, tuned so the subject sits below the widget. */
+  position: string;
+};
+
+/** Widths written by scripts/optimize-images.ts (1200 is clamped to the 1024px sources). */
+const WIDTHS = [800, 1024] as const;
+
+/** Rendered card width: 78vw swipe row, 2 columns from md, 3 columns from lg (1440px container). */
+const SIZES =
+  "(min-width: 1024px) min(30vw, 420px), (min-width: 768px) 46vw, 78vw";
+
+function srcSet(image: string, ext: "avif" | "webp") {
+  return WIDTHS.map((w) => `/images/${image}-${w}.${ext} ${w}w`).join(", ");
+}
+
+type LoanCardProps = {
+  loan: LoanType;
+  media: LoanCardMedia;
+  phrase: string;
+  widget: LoanCardWidget;
+  /** Total count for the "01 / 06" counter. */
+  total: string;
+  cta: string;
+  reduced: boolean;
+};
+
+/**
+ * One loan type: a 3:4 photo card with a floating glass widget (sample illustration).
+ * The title link is stretched over the whole card (::after), so the widget can hold
+ * its own link (car loan → EMI calculator) without nesting links.
+ *
+ * Hover (pointer devices only, CSS, 0.5s ease-out): photo 1.05, widget lifts 6px,
+ * border gold 40%, arrow 4px right, one diagonal light sweep. Off for reduced motion.
+ */
+export function LoanCard({
+  loan,
+  media,
+  phrase,
+  widget,
+  total,
+  cta,
+  reduced,
+}: LoanCardProps) {
+  return (
+    <article className="group relative isolate flex aspect-[3/4] flex-col overflow-hidden rounded-[20px] border border-gold-line transition-colors duration-500 ease-out before:pointer-events-none before:absolute before:inset-0 before:z-[3] before:-translate-x-[120%] before:bg-[linear-gradient(110deg,transparent_30%,rgba(251,245,228,0.08)_50%,transparent_70%)] hover:border-gold-500/40 hover:before:translate-x-[120%] hover:before:transition-transform hover:before:duration-500 hover:before:ease-out motion-reduce:before:hidden">
+      {/* Pre-sized AVIF + WebP from `pnpm images`; lazy, with sizes for the layout.
+          Below 1024px: the narrow card leaves almost no room to reposition the photo, so it
+          starts 56px down (under the counter row, top edge faded) to keep faces below
+          the widget. */}
+      <picture>
+        <source
+          type="image/avif"
+          srcSet={srcSet(media.image, "avif")}
+          sizes={SIZES}
+        />
+        <img
+          src={`/images/${media.image}-800.webp`}
+          srcSet={srcSet(media.image, "webp")}
+          sizes={SIZES}
+          alt=""
+          width={800}
+          height={1200}
+          loading="lazy"
+          decoding="async"
+          style={{ objectPosition: media.position }}
+          className="absolute inset-0 -z-10 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:group-hover:scale-100 max-lg:top-14 max-lg:[mask-image:linear-gradient(to_bottom,transparent,black_48px)]"
+        />
+      </picture>
+
+      {/* Bottom: transparent → #060607 at 90% */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(6,6,7,0)_0%,rgba(6,6,7,0.9)_100%)]"
+      />
+      {/* Top: #060607 at 70% → transparent at 30%, so the counter and icon always read */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(6,6,7,0.7)_0%,rgba(6,6,7,0)_30%)]"
+      />
+
+      <div className="flex items-start justify-between p-5">
+        <span aria-hidden className="label pt-1 text-text-md">
+          {loan.number} / {total}
+        </span>
+        <span
+          aria-hidden
+          className="glass grid size-10 place-items-center rounded-full text-gold-300"
+        >
+          <LoanIcon name={media.icon} size={18} />
+        </span>
+      </div>
+
+      {/* Widget: centred, 64px from the top (just under the counter row); 72% wide
+          from md, 90% on phones. Clicks fall through to the card link
+          except on the widget's own link. The wrapper does the CSS hover lift. */}
+      <div className="pointer-events-none absolute top-16 left-1/2 z-[2] w-[90%] -translate-x-1/2 transition-transform duration-500 ease-out group-hover:-translate-y-1.5 motion-reduce:group-hover:translate-y-0 md:w-[72%]">
+        <LoanWidget widget={widget} reduced={reduced} />
+      </div>
+
+      <div className="mt-auto p-5 sm:p-6">
+        <h3 className="display-s">
+          <Link
+            href={`/loans/${loan.slug}`}
+            className="after:absolute after:inset-0 after:z-[1] after:rounded-[20px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-gold-300 focus-visible:after:outline-solid"
+          >
+            <span className="text-text-hi">
+              {loan.name.plain}{" "}
+              <span className="accent">{loan.name.accent}</span>
+            </span>{" "}
+            <span className="block text-[#8F887B] max-md:text-[1.25rem] max-md:leading-[1.15]">
+              {phrase}
+            </span>
+          </Link>
+        </h3>
+        <span
+          aria-hidden
+          className="mt-4 inline-flex items-center gap-1.5 font-mono text-[12px] text-gold-300"
+        >
+          {cta}
+          <span className="transition-transform duration-500 ease-out group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0">
+            →
+          </span>
+        </span>
+      </div>
+    </article>
+  );
+}

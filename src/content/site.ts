@@ -38,7 +38,8 @@ export const contact = {
   address: "[[PLACEHOLDER: office address, Silchar, Assam]]",
   hours: "[[PLACEHOLDER: Mon–Sat, 10:00 AM – 7:00 PM]]",
   /** {page} is replaced with the current page title. */
-  whatsappPrefill: "Hi Northeast Magnate, I'd like to know about a loan. (From: {page})",
+  whatsappPrefill:
+    "Hi Northeast Magnate, I'd like to know about a loan. (From: {page})",
 } as const;
 
 export type NavItem = { label: string; href: string };
@@ -103,7 +104,105 @@ export const loanTypes: readonly LoanType[] = [
   },
 ];
 
-export const loanTypesNote = "[[PLACEHOLDER: confirm exact products with the client]]";
+export const loanTypesNote =
+  "[[PLACEHOLDER: confirm exact products with the client]]";
+
+/** Home section 02: loan types header. */
+export const loanTypesSection = {
+  label: "WHAT WE HELP WITH",
+  title: {
+    before: "Every kind of loan.",
+    accent: "One",
+    after: "trusted door.",
+  },
+  intro:
+    "Tell us what you need. We'll find the right bank and handle the paperwork.",
+  allLink: { label: "View all loans", href: "/loans" },
+  cardCta: "Explore",
+  swipeHint: "Swipe",
+  caption: "Card details are sample illustrations.",
+} as const;
+
+/** Filter tabs above the loan cards. `slugs: null` shows every loan type. */
+export const loanTypeTabs = [
+  { id: "all", label: "All", slugs: null },
+  {
+    id: "families",
+    label: "For families",
+    slugs: ["home-loan", "personal-loan", "car-loan", "balance-transfer"],
+  },
+  {
+    id: "business",
+    label: "For business",
+    slugs: ["business-loan", "loan-against-property", "balance-transfer"],
+  },
+] as const;
+
+/** Muted second line of each card title (two-tone, same serif). */
+export const loanCardPhrases: Record<string, string> = {
+  "home-loan": "for the house your family deserves.",
+  "loan-against-property": "unlock the value of what you own.",
+  "business-loan": "to grow your shop or business.",
+  "personal-loan": "for life's big moments.",
+  "car-loan": "drive home with easy EMIs.",
+  "balance-transfer": "pay less on the loan you already have.",
+};
+
+/**
+ * Floating widget on each loan card. SAMPLE ILLUSTRATIONS ONLY, not real figures
+ * or offers; the section shows `loanTypesSection.caption` under the cards.
+ */
+export type LoanCardWidget =
+  | { kind: "amount"; label: string; amount: number; chip: string }
+  | { kind: "progress"; label: string; percent: number; note: string }
+  | { kind: "bars"; label: string; heights: readonly number[] }
+  | { kind: "cycle"; label: string; words: readonly string[] }
+  | {
+      kind: "emi";
+      label: string;
+      amount: number;
+      suffix: string;
+      calculator: { href: string; label: string };
+    }
+  | { kind: "rate"; label: string; old: string; new: string };
+
+export const loanCardWidgets: Record<string, LoanCardWidget> = {
+  "home-loan": {
+    kind: "amount",
+    label: "HOME LOAN · SILCHAR",
+    amount: 2800000,
+    chip: "Sanctioned ✓",
+  },
+  "loan-against-property": {
+    kind: "progress",
+    label: "PROPERTY VALUE",
+    percent: 60,
+    note: "Funds unlocked",
+  },
+  "business-loan": {
+    kind: "bars",
+    label: "SHOP GROWTH",
+    heights: [0.35, 0.55, 0.75, 1],
+  },
+  "personal-loan": {
+    kind: "cycle",
+    label: "FOR YOUR",
+    words: ["Wedding", "Treatment", "Education", "Emergency"],
+  },
+  "car-loan": {
+    kind: "emi",
+    label: "ESTIMATED EMI",
+    amount: 12480,
+    suffix: "/ month",
+    calculator: { href: "/emi-calculator", label: "Open the EMI calculator" },
+  },
+  "balance-transfer": {
+    kind: "rate",
+    label: "YOUR RATE",
+    old: "Old",
+    new: "New",
+  },
+};
 
 export const footer = {
   disclosure:

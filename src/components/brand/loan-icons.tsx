@@ -1,6 +1,6 @@
 import type { SVGProps } from "react";
 
-export type LoanIconName = "house" | "building-key" | "shop" | "car" | "arrows";
+export type LoanIconName = "house" | "building-key" | "shop" | "person" | "car" | "arrows";
 
 type IconProps = SVGProps<SVGSVGElement> & { size?: number };
 
@@ -28,6 +28,12 @@ const paths: Record<LoanIconName, React.ReactNode> = {
       <path d="M3.5 9a2.12 2.12 0 0 0 4.25 0 2.12 2.12 0 0 0 4.25 0 2.12 2.12 0 0 0 4.25 0 2.12 2.12 0 0 0 4.25 0" />
       <path d="M5 11.5V20h14v-8.5" />
       <path d="M10 20v-4.5h4V20" />
+    </>
+  ),
+  person: (
+    <>
+      <circle cx="12" cy="8" r="3.5" />
+      <path d="M5 20.5c0-3.75 3.13-6.5 7-6.5s7 2.75 7 6.5" />
     </>
   ),
   car: (
