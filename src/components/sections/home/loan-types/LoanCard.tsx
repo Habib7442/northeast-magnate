@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useState, type FocusEvent, type PointerEvent } from "react";
 import type { LoanCardWidget, LoanType } from "@/content/site";
 import { LoanIcon, type LoanIconName } from "@/components/brand/loan-icons";
 import { LoanWidget } from "./LoanWidget";
@@ -34,12 +37,16 @@ type LoanCardProps = {
 };
 
 /**
- * One loan type: a 3:4 photo card with a floating glass widget (sample illustration).
- * The title link is stretched over the whole card (::after), so the widget can hold
- * its own link (car loan → EMI calculator) without nesting links.
+ * One loan type: a 3:4 photo card. The title link is stretched over the whole card
+ * (::after), so the widget can hold its own link (car loan → EMI calculator)
+ * without nesting links.
  *
- * Hover (pointer devices only, CSS, 0.5s ease-out): photo 1.05, widget lifts 6px,
- * border gold 40%, arrow 4px right, one diagonal light sweep. Off for reduced motion.
+ * The glass widget (sample illustration) is hidden by default. It shows while the
+ * card is hovered with a mouse or pen, or while keyboard focus (:focus-visible) is
+ * inside the card. Touch devices (hover: none) never show it: it's display:none.
+ *
+ * Hover (CSS, 0.5s ease-out): photo 1.05, border gold 40%, arrow 4px right, one
+ * diagonal light sweep. Off for reduced motion.
  */
 export function LoanCard({
   loan,
@@ -50,8 +57,34 @@ export function LoanCard({
   cta,
   reduced,
 }: LoanCardProps) {
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+
+  const onPointerEnter = (e: PointerEvent) => {
+    if (e.pointerType !== "touch" && matchMedia("(hover: hover)").matches) {
+      setHovered(true);
+    }
+  };
+  const onFocus = (e: FocusEvent) => {
+    if (e.target instanceof HTMLElement && e.target.matches(":focus-visible")) {
+      setFocused(true);
+    }
+  };
+  const onBlur = (e: FocusEvent<HTMLElement>) => {
+    // Still focused if focus only moved to the other link inside this card.
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+      setFocused(false);
+    }
+  };
+
   return (
-    <article className="group relative isolate flex aspect-[3/4] flex-col overflow-hidden rounded-[20px] border border-gold-line transition-colors duration-500 ease-out before:pointer-events-none before:absolute before:inset-0 before:z-[3] before:-translate-x-[120%] before:bg-[linear-gradient(110deg,transparent_30%,rgba(251,245,228,0.08)_50%,transparent_70%)] hover:border-gold-500/40 hover:before:translate-x-[120%] hover:before:transition-transform hover:before:duration-500 hover:before:ease-out motion-reduce:before:hidden">
+    <article
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={onFocus}
+      onBlur={onBlur}
+      className="group relative isolate flex aspect-[3/4] flex-col overflow-hidden rounded-[20px] border border-gold-line transition-colors duration-500 ease-out before:pointer-events-none before:absolute before:inset-0 before:z-[3] before:-translate-x-[120%] before:bg-[linear-gradient(110deg,transparent_30%,rgba(251,245,228,0.08)_50%,transparent_70%)] hover:border-gold-500/40 hover:before:translate-x-[120%] hover:before:transition-transform hover:before:duration-500 hover:before:ease-out motion-reduce:before:hidden"
+    >
       {/* Pre-sized AVIF + WebP from `pnpm images`; lazy, with sizes for the layout.
           Below 1024px: the narrow card leaves almost no room to reposition the photo, so it
           starts 56px down (under the counter row, top edge faded) to keep faces below
@@ -100,10 +133,14 @@ export function LoanCard({
       </div>
 
       {/* Widget: centred, 64px from the top (just under the counter row); 72% wide
-          from md, 90% on phones. Clicks fall through to the card link
-          except on the widget's own link. The wrapper does the CSS hover lift. */}
-      <div className="pointer-events-none absolute top-16 left-1/2 z-[2] w-[90%] -translate-x-1/2 transition-transform duration-500 ease-out group-hover:-translate-y-1.5 motion-reduce:group-hover:translate-y-0 md:w-[72%]">
-        <LoanWidget widget={widget} reduced={reduced} />
+          from md, 90% otherwise. Clicks fall through to the card link except on
+          the widget's own link. Removed entirely on touch devices. */}
+      <div className="pointer-events-none absolute top-16 left-1/2 z-[2] w-[90%] -translate-x-1/2 md:w-[72%] [@media(hover:none)]:hidden">
+        <LoanWidget
+          widget={widget}
+          reduced={reduced}
+          active={hovered || focused}
+        />
       </div>
 
       <div className="mt-auto p-5 sm:p-6">

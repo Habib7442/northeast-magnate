@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { calculateEmi, monthlyEmi, yearlyBreakdown } from "./emi";
 import { amountInWords, formatINR, groupIndian } from "./format";
+import {
+  AMOUNT_LAST_INDEX,
+  AMOUNT_MAX,
+  AMOUNT_MIN,
+  AMOUNT_STEPS,
+  amountAt,
+  nearestAmountIndex,
+} from "./amount-scale";
 
 const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
 
@@ -156,5 +164,57 @@ describe("format", () => {
     expect(amountInWords(50_000_000)).toBe("5 crore");
     expect(amountInWords(50_000)).toBe("50 thousand");
     expect(amountInWords(500)).toBe("500");
+  });
+});
+
+describe("amount scale (stepped slider)", () => {
+  it("has the three step ranges, strictly increasing, no duplicates", () => {
+    expect(AMOUNT_STEPS).toHaveLength(150);
+    expect(AMOUNT_MIN).toBe(50_000);
+    expect(AMOUNT_MAX).toBe(50_000_000);
+    for (let i = 1; i < AMOUNT_STEPS.length; i++) {
+      expect(AMOUNT_STEPS[i]).toBeGreaterThan(AMOUNT_STEPS[i - 1]);
+    }
+    const gaps = (from: number, to: number) =>
+      new Set(
+        AMOUNT_STEPS.slice(1)
+          .map((v, i) => [AMOUNT_STEPS[i], v - AMOUNT_STEPS[i]] as const)
+          .filter(([prev]) => prev >= from && prev < to)
+          .map(([, gap]) => gap),
+      );
+    expect([...gaps(50_000, 1_000_000)]).toEqual([50_000]);
+    expect([...gaps(1_000_000, 10_000_000)]).toEqual([100_000]);
+    expect([...gaps(10_000_000, 50_000_000)]).toEqual([1_000_000]);
+    expect(AMOUNT_STEPS.filter((v) => v === 1_000_000)).toHaveLength(1);
+    expect(AMOUNT_STEPS.filter((v) => v === 10_000_000)).toHaveLength(1);
+  });
+
+  it("maps positions and amounts both ways", () => {
+    expect(amountAt(0)).toBe(50_000);
+    expect(amountAt(AMOUNT_LAST_INDEX)).toBe(50_000_000);
+    expect(amountAt(-5)).toBe(50_000);
+    expect(amountAt(999)).toBe(50_000_000);
+    expect(amountAt(nearestAmountIndex(2_500_000))).toBe(2_500_000);
+    expect(nearestAmountIndex(1_000_000)).toBe(19);
+    expect(nearestAmountIndex(10_000_000)).toBe(109);
+    for (let i = 0; i <= AMOUNT_LAST_INDEX; i++)
+      expect(nearestAmountIndex(amountAt(i))).toBe(i);
+  });
+
+  it("typed amounts snap the thumb to the nearest step", () => {
+    expect(amountAt(nearestAmountIndex(2_523_456))).toBe(2_500_000);
+    expect(amountAt(nearestAmountIndex(2_560_000))).toBe(2_600_000);
+    expect(amountAt(nearestAmountIndex(74_999))).toBe(50_000);
+    expect(amountAt(nearestAmountIndex(75_000))).toBe(50_000); // tie → lower step
+    expect(amountAt(nearestAmountIndex(12_345_678))).toBe(12_000_000);
+    expect(nearestAmountIndex(10)).toBe(0);
+    expect(nearestAmountIndex(9e9)).toBe(AMOUNT_LAST_INDEX);
+  });
+
+  it("₹25 lakh sits about a quarter of the way along the track", () => {
+    expect(nearestAmountIndex(2_500_000) / AMOUNT_LAST_INDEX).toBeCloseTo(
+      0.228,
+      2,
+    );
   });
 });

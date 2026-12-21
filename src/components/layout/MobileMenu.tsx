@@ -51,7 +51,7 @@ export function MobileMenu() {
       id="mobile-menu"
       aria-label="Menu"
       onClose={close}
-      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto bg-ink-950 p-0 text-text-md backdrop:bg-transparent lg:hidden"
+      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none nm-scroll overflow-y-auto bg-ink-950 p-0 text-text-md backdrop:bg-transparent lg:hidden"
     >
       <m.div
         className="site-container flex min-h-dvh flex-col pb-8"

@@ -8,15 +8,18 @@ import { cn } from "@/lib/cn";
 import { useUiStore } from "@/stores/ui";
 import { Logo } from "@/components/brand/Logo";
 import { LiveClock } from "@/components/brand/LiveClock";
-import { WhatsAppIcon } from "@/components/brand/icons";
 import { ButtonLink } from "@/components/ui/Button";
 import { MobileMenu } from "./MobileMenu";
-import { WhatsAppLink } from "./WhatsAppLink";
 
 const SOLID_AFTER = 20;
 
+/** Nav links (and "Track my loan"): Manrope 15px; hover turns them gold-100 and
+ *  draws a 1px underline from left to right (.link-underline, CSS only). */
+const NAV_LINK =
+  "link-underline py-1 text-[15px] font-medium whitespace-nowrap text-text-md transition-colors duration-300 hover:text-gold-100 focus-visible:text-gold-100";
+
 /**
- * Always visible. Transparent at the very top; past 20px it gets a solid ink
+ * Always visible: 64px tall on phones, 72px from lg (--header-h). Transparent at the very top; past 20px it gets a solid ink
  * background and a gold hairline so content never shows through. The solid
  * layer fades in with opacity only (no backdrop-filter).
  */
@@ -49,7 +52,7 @@ export function Header() {
             <ul className="flex items-center gap-7">
               {nav.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="link-underline py-1 text-[15px] font-medium text-text-md transition-colors hover:text-text-hi">
+                  <Link href={item.href} className={NAV_LINK}>
                     {item.label}
                   </Link>
                 </li>
@@ -59,18 +62,17 @@ export function Header() {
 
           <div className="hidden items-center justify-end gap-5 lg:flex">
             <LiveClock className="hidden min-[1440px]:block" />
-            <Link href={navActions.track.href} className="link-underline label py-1 whitespace-nowrap text-text-md transition-colors hover:text-text-hi">
+            <span aria-hidden className="h-4 w-px bg-gold-line" />
+            <Link href={navActions.track.href} className={NAV_LINK}>
               {navActions.track.label}
             </Link>
-            <WhatsAppLink
-              aria-label="Talk on WhatsApp"
-              className="inline-flex size-10 items-center justify-center rounded-full border border-gold-line text-text-hi transition-colors hover:border-gold-500/40 hover:text-gold-100"
+            <ButtonLink
+              href={navActions.callBack.href}
+              size="sm"
+              className="h-10 min-h-10 px-[18px] py-0 text-[14px] font-medium"
             >
-              <WhatsAppIcon size={18} />
-            </WhatsAppLink>
-            <ButtonLink href={navActions.callBack.href} size="sm">
               {navActions.callBack.label}
-              <ArrowRight size={16} strokeWidth={1.5} className="transition-transform duration-300 group-hover/btn:translate-x-0.5" />
+              <ArrowRight size={14} strokeWidth={1.5} className="transition-transform duration-300 group-hover/btn:translate-x-0.5" />
             </ButtonLink>
           </div>
 

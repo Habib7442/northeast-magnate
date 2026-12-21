@@ -101,9 +101,6 @@ export function HowItWorks() {
                   </p>
                 </div>
               </div>
-              <figcaption className="mt-3 body-s text-text-lo">
-                {howItWorks.caption}
-              </figcaption>
             </figure>
           </Reveal>
 

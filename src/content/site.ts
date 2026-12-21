@@ -32,8 +32,8 @@ export const brand = {
 } as const;
 
 export const contact = {
-  phone: "[[PLACEHOLDER: phone]]",
-  whatsapp: "[[PLACEHOLDER: whatsapp number]]",
+  phone: "+91 80111 14412",
+  whatsapp: "+91 80111 14412",
   email: "[[PLACEHOLDER: email]]",
   address: "[[PLACEHOLDER: office address, Silchar, Assam]]",
   hours: "[[PLACEHOLDER: Mon–Sat, 10:00 AM – 7:00 PM]]",
@@ -286,7 +286,7 @@ export const howItWorks = {
   image: {
     alt: "A loan advisor going through a checked list of documents at a desk with a client",
   },
-  /** Floating widget on the photo. SAMPLE ILLUSTRATION ONLY (see caption). */
+  /** Floating widget on the photo. SAMPLE ILLUSTRATION ONLY. */
   widget: {
     label: "YOUR LOAN PROGRESS",
     stages: ["Call", "Compare", "File", "Money"],
@@ -294,7 +294,6 @@ export const howItWorks = {
     done: 3,
     status: "Home Loan · File submitted to bank",
   },
-  caption: "Sample illustration",
   primaryCta: { label: "Get a free call back", href: "/#enquire" },
   secondaryCta: { label: "Talk on WhatsApp" },
 } as const;
@@ -361,7 +360,8 @@ export const emiCalculator = {
   ratesNote:
     "Example rates only. Your actual rate depends on the bank and your profile.",
   limits: {
-    amount: { min: 50_000, max: 50_000_000, step: 10_000 },
+    /** The slider moves in uneven steps (src/lib/amount-scale.ts); a typed amount can be any value in range. */
+    amount: { min: 50_000, max: 50_000_000 },
     rate: { min: 6, max: 24, step: 0.05 },
     years: { min: 1, max: 30, step: 1 },
     months: { min: 6, max: 360, step: 1 },
@@ -391,4 +391,173 @@ export const emiCalculator = {
   cta: { label: "Get a free call back", href: "/#enquire" },
   disclaimer:
     "This is only an estimate. Your final EMI depends on the bank's approval, your profile and the rate offered.",
+} as const;
+
+/* ───────────────────────── Home: why us (bento) ───────────────────────── */
+
+export type CoverageCity = {
+  name: string;
+  lat: number;
+  lon: number;
+  /** Where the label sits next to the marker (nearby cities would collide). */
+  label: "right" | "left" | "top" | "top-right" | "bottom";
+  /**
+   * Crowded spots: the label moves out to this offset (px from the dot) at the end of
+   * a thin gold leader line, on the `label` side of that point.
+   */
+  leader?: { dx: number; dy: number };
+  /** Head office: larger marker with a pulsing ring. */
+  main?: boolean;
+};
+
+/**
+ * [[PLACEHOLDER: Silchar, Guwahati, Karimganj, Hailakandi, Shillong, Agartala, Aizawl, Imphal; confirm]]
+ * Cities shown on the bento map (CONTENT.md "Coverage"). Client to confirm the list.
+ */
+export const coverageCities: readonly CoverageCity[] = [
+  {
+    name: "Silchar",
+    lat: 24.8333,
+    lon: 92.7789,
+    label: "top-right",
+    main: true,
+  },
+  { name: "Guwahati", lat: 26.1445, lon: 91.7362, label: "top" },
+  {
+    name: "Karimganj",
+    lat: 24.8649,
+    lon: 92.3592,
+    label: "left",
+    leader: { dx: -26, dy: -6 },
+  },
+  {
+    name: "Hailakandi",
+    lat: 24.6847,
+    lon: 92.561,
+    label: "left",
+    leader: { dx: -26, dy: 12 },
+  },
+  { name: "Shillong", lat: 25.5788, lon: 91.8933, label: "left" },
+  { name: "Agartala", lat: 23.8315, lon: 91.2868, label: "bottom" },
+  { name: "Aizawl", lat: 23.7271, lon: 92.7176, label: "right" },
+  { name: "Imphal", lat: 24.817, lon: 93.9368, label: "right" },
+];
+
+export const whyUs = {
+  label: "WHY NORTHEAST MAGNATE",
+  title: { before: "Many banks.", accent: "One", after: "honest advisor." },
+  doorstep: {
+    title: "We come to you.",
+    legend: { main: "HEAD OFFICE · SILCHAR", other: "WE VISIT" },
+    body: {
+      before: "Home, shop or office. Our team visits across",
+      placeholder: "[[PLACEHOLDER: districts]]",
+      after: ".",
+    },
+  },
+  lenders: {
+    title: "Many lenders, one form.",
+    body: "Fill your details once. We take them to the right banks.",
+    /** Lender types only. No real bank names or logos until partners are confirmed. */
+    chips: [
+      "BANKS",
+      "NBFCs",
+      "HOUSING FINANCE",
+      "PRIVATE BANKS",
+      "PSU BANKS",
+      "SMALL FINANCE",
+    ],
+  },
+  paperwork: {
+    title: "We chase the paperwork.",
+    body: "We tell you exactly what's needed and collect it ourselves.",
+    checklist: ["PAN card", "Aadhaar card", "Bank statements", "Income proof"],
+  },
+  tracking: {
+    title: "Track it on your phone.",
+    body: "See where your loan stands any time. No need to keep calling.",
+    /** Sample timeline in the phone mockup. `current` is the step in progress. */
+    timeline: [
+      "Enquiry received",
+      "Collecting documents",
+      "Submitted to bank",
+      "Sanctioned",
+    ],
+    current: 2,
+    sampleLabel: "Sample",
+  },
+  privacy: {
+    title: "Your data stays private.",
+    body: "Your documents are stored securely and seen only by your advisor.",
+    chip: "Encrypted · Private",
+    points: [
+      "Stored privately, never public",
+      "Seen only by your advisor",
+      "We never sell your data",
+    ],
+  },
+} as const;
+
+/* ───────────────────────── Home: FAQ ───────────────────────── */
+
+export type FaqItem = { question: string; answer: string };
+
+export const faq = {
+  label: "FAQ",
+  title: { before: "Questions,", accent: "answered." },
+  aside: "Still unsure? Talk to a real person.",
+  cta: { label: "Ask on WhatsApp" },
+  items: [
+    {
+      question: "Are you a bank?",
+      answer:
+        "No. We are a Direct Selling Agent (DSA). We work with banks and NBFCs and help you get a loan from them. The loan itself comes from the bank.",
+    },
+    {
+      question: "Do I have to pay you?",
+      answer:
+        '[[PLACEHOLDER: client to confirm fee policy, e.g. "Our service is free for you. The bank pays us after your loan is disbursed."]]',
+    },
+    {
+      question: "Can you guarantee my loan will be approved?",
+      answer:
+        "No one honestly can. The bank decides. What we do is match you with lenders where your chances are best and make sure your file is complete.",
+    },
+    {
+      question: "What documents will I need?",
+      answer:
+        "It depends on the loan and whether you're salaried or self-employed. Usually ID proof, address proof, income proof and bank statements. Each loan page has a full list.",
+    },
+    {
+      question: "How long does it take?",
+      answer:
+        "Personal loans can take a few days. Home loans and loans against property usually take a few weeks, depending on the bank and property checks.",
+    },
+    {
+      question: "Is my information safe?",
+      answer:
+        "Yes. Your documents are stored privately, and only your advisor and the lender you apply to can see them. We never sell your data.",
+    },
+    {
+      question: "I was rejected by a bank before. Can you still help?",
+      answer:
+        "Often, yes. Different lenders have different rules. Talk to us and we'll tell you honestly what's possible.",
+    },
+    {
+      question: "Do you work outside Silchar?",
+      answer:
+        "Yes, across Assam and the Northeast. Our team can visit you, or we can do most of the work over phone and WhatsApp.",
+    },
+  ] satisfies readonly FaqItem[],
+} as const;
+
+/* ───────────────────────── Home: final CTA ───────────────────────── */
+
+export const finalCta = {
+  title: { before: "Ready to take the", accent: "next step?" },
+  sub: "Talk to a real person today. No pressure, no hidden surprises.",
+  primaryCta: { label: "Get a free call back", href: "/#enquire" },
+  secondaryCta: { label: "Talk on WhatsApp" },
+  phoneLabel: "Or call us",
+  wordmark: "NORTHEAST MAGNATE",
 } as const;

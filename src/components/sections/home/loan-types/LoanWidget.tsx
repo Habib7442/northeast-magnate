@@ -5,7 +5,6 @@ import * as m from "motion/react-m";
 import {
   AnimatePresence,
   animate,
-  useInView,
   type Transition,
   type Variants,
 } from "motion/react";
@@ -14,39 +13,41 @@ import { ArrowDown, Calculator } from "lucide-react";
 import type { LoanCardWidget } from "@/content/site";
 import { EASE_ASCENT } from "@/lib/motion";
 
-/* Variant labels match the card list: "hidden" (first reveal), "enter" (after a
-   filter change), "show". The widget pops in 0.15s after its card. */
-function popVariants(reduced: boolean): Variants {
-  const from = { opacity: 0, y: 10, scale: 0.96 };
+/* The widget shows only while its card is hovered (fine pointers) or has keyboard
+   focus: "on" fades it in and slides it down 12px (0.4s); "off" fades it out
+   (0.25s). Children (bars, progress) inherit the labels, so they refill on every
+   hover. Reduced motion: instant, no movement. */
+function widgetVariants(reduced: boolean): Variants {
   return {
-    hidden: from,
-    enter: from,
-    show: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
+    off: {
+      opacity: 0,
+      y: reduced ? 0 : -12,
       transition: reduced
         ? { duration: 0 }
-        : { delay: 0.15, duration: 0.5, ease: EASE_ASCENT },
+        : { duration: 0.25, ease: "easeOut" },
+    },
+    on: {
+      opacity: 1,
+      y: 0,
+      transition: reduced
+        ? { duration: 0 }
+        : { duration: 0.4, ease: EASE_ASCENT },
     },
   };
 }
 
-/** Bars and progress fill once from 0 (scaleX / scaleY), after the widget lands. */
+/** Bars and progress fill from 0 (scaleX / scaleY) each time the widget shows. They
+ *  reset to 0 only after the 0.25s fade-out, so the fade never shows them shrink. */
 function fillVariants(axis: "x" | "y", reduced: boolean, index = 0): Variants {
-  const transition: Transition = reduced
+  const on: Transition = reduced
     ? { duration: 0 }
-    : { delay: 0.35 + index * 0.08, duration: 0.8, ease: EASE_ASCENT };
+    : { delay: 0.2 + index * 0.08, duration: 0.8, ease: EASE_ASCENT };
+  const off: Transition = { delay: reduced ? 0 : 0.25, duration: 0 };
   return axis === "x"
-    ? {
-        hidden: { scaleX: 0 },
-        enter: { scaleX: 0 },
-        show: { scaleX: 1, transition },
-      }
+    ? { off: { scaleX: 0, transition: off }, on: { scaleX: 1, transition: on } }
     : {
-        hidden: { scaleY: 0 },
-        enter: { scaleY: 0 },
-        show: { scaleY: 1, transition },
+        off: { scaleY: 0, transition: off },
+        on: { scaleY: 1, transition: on },
       };
 }
 
@@ -54,22 +55,28 @@ const rupees = (value: number) =>
   `₹ ${Math.round(value).toLocaleString("en-IN")}`;
 
 /**
- * The final value is what the server renders and what shows by default. Only
- * when the number actually enters the viewport (and motion is allowed) does it
- * drop to 0 and count up once (0.8s). If the trigger never fires, or reduced
- * motion is on, the final value simply stays. Any interrupted run restores it.
+ * Shows the final value by default (also what the server renders). Each time the
+ * widget shows (`play`), it counts up from 0 (0.8s). When it hides, or with
+ * reduced motion, the final value stays.
  */
-function CountUp({ value, reduced }: { value: number; reduced: boolean }) {
+function CountUp({
+  value,
+  reduced,
+  play,
+}: {
+  value: number;
+  reduced: boolean;
+  play: boolean;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || reduced || !inView) return;
+    if (!el || reduced || !play) return;
     el.textContent = rupees(0);
     const controls = animate(0, value, {
       duration: 0.8,
-      delay: 0.3,
+      delay: 0.15,
       ease: EASE_ASCENT,
       onUpdate: (v) => {
         el.textContent = rupees(v);
@@ -79,7 +86,7 @@ function CountUp({ value, reduced }: { value: number; reduced: boolean }) {
       controls.stop();
       el.textContent = rupees(value);
     };
-  }, [inView, reduced, value]);
+  }, [play, reduced, value]);
 
   return (
     <span
@@ -91,34 +98,31 @@ function CountUp({ value, reduced }: { value: number; reduced: boolean }) {
   );
 }
 
-/** Cycles its words every 2.5s while on screen. Reduced motion: stays on the first word. */
+/** Cycles its words every 2.5s while the widget shows. Reduced motion: stays on the first word. */
 function CyclingWord({
   words,
   reduced,
+  play,
 }: {
   words: readonly string[];
   reduced: boolean;
+  play: boolean;
 }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { amount: 0.5 });
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    if (reduced || !inView) return;
+    if (reduced || !play) return;
     const id = window.setInterval(
       () => setIndex((i) => (i + 1) % words.length),
       2500,
     );
     return () => window.clearInterval(id);
-  }, [inView, reduced, words.length]);
+  }, [play, reduced, words.length]);
 
   const word = reduced ? words[0] : words[index];
 
   return (
-    <span
-      ref={ref}
-      className="relative inline-block min-w-[6.5em] overflow-hidden align-bottom"
-    >
+    <span className="relative inline-block min-w-[6.5em] overflow-hidden align-bottom">
       <AnimatePresence mode="wait" initial={false}>
         <m.span
           key={word}
@@ -140,9 +144,11 @@ const LABEL = "label text-[10px] tracking-[0.16em] text-text-md";
 function WidgetBody({
   widget,
   reduced,
+  play,
 }: {
   widget: LoanCardWidget;
   reduced: boolean;
+  play: boolean;
 }) {
   switch (widget.kind) {
     case "amount":
@@ -150,7 +156,7 @@ function WidgetBody({
         <>
           <p className={LABEL}>{widget.label}</p>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-            <CountUp value={widget.amount} reduced={reduced} />
+            <CountUp value={widget.amount} reduced={reduced} play={play} />
             <span className="rounded-full border border-[rgba(134,198,150,0.3)] bg-[rgba(134,198,150,0.12)] px-2.5 py-1 text-[11px] font-medium whitespace-nowrap text-[#A9D8B4]">
               {widget.chip}
             </span>
@@ -197,7 +203,7 @@ function WidgetBody({
         <>
           <p className={LABEL}>{widget.label}</p>
           <p className="mt-1.5">
-            <CyclingWord words={widget.words} reduced={reduced} />
+            <CyclingWord words={widget.words} reduced={reduced} play={play} />
           </p>
         </>
       );
@@ -207,7 +213,7 @@ function WidgetBody({
           <div>
             <p className={LABEL}>{widget.label}</p>
             <p className="mt-2 flex items-baseline gap-1.5">
-              <CountUp value={widget.amount} reduced={reduced} />
+              <CountUp value={widget.amount} reduced={reduced} play={play} />
               <span className="text-[13px] text-text-md">{widget.suffix}</span>
             </p>
           </div>
@@ -254,23 +260,28 @@ function WidgetBody({
 }
 
 /**
- * Floating glass widget on a loan card (sample illustration). Positioned by the
- * card; the wrapper there handles the CSS hover lift, this handles the pop-in.
+ * Floating glass widget on a loan card (sample illustration). Hidden by default;
+ * `active` (card hovered with a fine pointer, or keyboard focus inside it) shows
+ * it. Positioned by the card.
  */
 export function LoanWidget({
   widget,
   reduced,
+  active,
 }: {
   widget: LoanCardWidget;
   reduced: boolean;
+  active: boolean;
 }) {
   return (
     <m.div
       data-widget
-      variants={popVariants(reduced)}
+      initial="off"
+      animate={active ? "on" : "off"}
+      variants={widgetVariants(reduced)}
       className="rounded-[20px] border border-gold-line bg-[rgba(16,16,19,0.72)] px-4 py-3.5 shadow-[inset_0_1px_0_rgba(251,245,228,0.07)] backdrop-blur-[10px]"
     >
-      <WidgetBody widget={widget} reduced={reduced} />
+      <WidgetBody widget={widget} reduced={reduced} play={active} />
     </m.div>
   );
 }

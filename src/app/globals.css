@@ -38,7 +38,12 @@
   /* Layout */
   --gutter: clamp(20px, 5vw, 80px);
   --section-y: clamp(96px, 14vh, 200px);
-  --header-h: 72px;
+  --header-h: 64px;
+}
+@media (min-width: 64rem) {
+  :root {
+    --header-h: 72px;
+  }
 }
 
 @theme inline {
@@ -199,8 +204,8 @@
   }
 
   ::selection {
-    background: var(--gold-300);
-    color: var(--ink-950);
+    background: rgba(228, 205, 150, 0.25);
+    color: #f3eee2;
   }
 
   :focus-visible {
@@ -265,3 +270,109 @@
 
 /* Animations live in Motion components (src/components/motion, docs/MOTION.md).
    CSS here only handles short hover/focus transitions (link underlines, colours). */
+
+/* Bento map (why us): Silchar's ring. The one looping animation in that section.
+   Paused unless the map is on screen (data-playing, set by CoverageMap). */
+@keyframes ne-pulse {
+  0% {
+    opacity: 0.8;
+    scale: 0.6;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.8;
+  }
+}
+.ne-pulse {
+  opacity: 0;
+  animation: ne-pulse 2.4s ease-out infinite paused;
+}
+.ne-pulse[data-playing] {
+  animation-play-state: running;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ne-pulse {
+    animation: none;
+  }
+}
+
+/* ───────────────────────── Scrollbars (pure CSS) ─────────────────────────
+   Pointer devices only: phones and tablets keep their own overlay scrollbars.
+   Firefox gets scrollbar-width / scrollbar-color. Those are scoped to browsers
+   without ::-webkit-scrollbar, because in Chrome 121+ they would switch off the
+   ::-webkit-scrollbar styles (used by Chrome, Edge and Safari). */
+@media (hover: hover) and (pointer: fine) {
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: #8c7244 #060607;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060607;
+    border-left: 1px solid rgba(228, 205, 150, 0.08);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #e4cd96, #8c7244);
+    border: 2px solid #060607;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #f4e8c8, #c9a86a);
+  }
+  ::-webkit-scrollbar-thumb:active {
+    background: #f4e8c8;
+  }
+  ::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+  ::-webkit-scrollbar-corner {
+    background: #060607;
+  }
+}
+
+/* Inner scroll areas (EMI breakdown, mobile menu, dialogs, sheets): a 6px bar,
+   same gold, transparent track. The thumb's 1px transparent border (clipped)
+   leaves a 4px bar floating in the track. */
+@utility nm-scroll {
+  @media (hover: hover) and (pointer: fine) {
+    @supports not selector(::-webkit-scrollbar) {
+      scrollbar-width: thin;
+      scrollbar-color: #8c7244 transparent;
+    }
+    &::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    &::-webkit-scrollbar-track {
+      background: transparent;
+      border-left: 0;
+    }
+    &::-webkit-scrollbar-thumb {
+      border: 1px solid transparent;
+      background-clip: padding-box;
+    }
+    &::-webkit-scrollbar-thumb:active {
+      background: #f4e8c8;
+      background-clip: padding-box;
+    }
+    &::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+  }
+}
+
+/* Horizontal swipe rows (loan cards, chips, tabs): no visible scrollbar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

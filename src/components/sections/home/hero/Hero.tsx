@@ -5,6 +5,7 @@ import { hero } from "@/content/site";
 import { WhatsAppIcon } from "@/components/brand/icons";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
 import { ButtonLink } from "@/components/ui/Button";
+import { HeroBeam } from "./HeroBeam";
 import { HeroIntro, HeroItem } from "./HeroIntro";
 
 /**
@@ -76,6 +77,10 @@ export function Hero() {
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[15%] bg-[linear-gradient(to_bottom,rgba(6,6,7,0)_0%,rgba(6,6,7,0.25)_30%,rgba(6,6,7,0.62)_60%,rgba(6,6,7,0.9)_84%,#060607_100%)]"
       />
 
+      {/* Lamplight from just under the header onto the headline (above the photo and
+          overlays, below the text). */}
+      <HeroBeam />
+
       <HeroIntro className="site-container flex flex-col items-center text-center">
         <HeroItem
           as="p"
@@ -115,7 +120,7 @@ export function Hero() {
           aria-label="Popular loans"
           className="-mx-[var(--gutter)] mt-5 self-stretch md:mx-0 md:mt-7 md:self-center"
         >
-          <ul className="flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-2 overflow-x-auto px-[var(--gutter)] py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:items-center md:justify-center md:gap-x-3 md:gap-y-0 md:overflow-visible md:px-0 md:py-0">
+          <ul className="no-scrollbar flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-2 overflow-x-auto px-[var(--gutter)] py-1 md:flex-wrap md:items-center md:justify-center md:gap-x-3 md:gap-y-0 md:overflow-visible md:px-0 md:py-0">
             {hero.links.map((link, i) => (
               <li
                 key={link.href}

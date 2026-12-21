@@ -111,7 +111,7 @@ export function LoanTypesGrid({ cta }: { cta: string }) {
   return (
     <LazyMotion features={loadFeatures} strict>
       {/* Tab switcher: a pill track; the active tab's background slides (layoutId). */}
-      <div className="-mx-[var(--gutter)] mt-10 flex overflow-x-auto px-[var(--gutter)] [scrollbar-width:none] md:mt-12 [&::-webkit-scrollbar]:hidden">
+      <div className="no-scrollbar -mx-[var(--gutter)] mt-10 flex overflow-x-auto px-[var(--gutter)] md:mt-12">
         <div
           role="group"
           aria-label="Filter loan types"
@@ -158,7 +158,7 @@ export function LoanTypesGrid({ cta }: { cta: string }) {
         id="loan-cards"
         // The row scrolls horizontally on phones; layout animations must account for it.
         layoutScroll
-        className="relative -mx-[var(--gutter)] mt-8 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-5 overflow-x-auto px-[var(--gutter)] [scrollbar-width:none] md:mx-0 md:mt-10 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
+        className="no-scrollbar relative -mx-[var(--gutter)] mt-8 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-5 overflow-x-auto px-[var(--gutter)] md:mx-0 md:mt-10 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-3"
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.2 }}

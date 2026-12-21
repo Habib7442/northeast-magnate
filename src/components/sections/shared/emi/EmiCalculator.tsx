@@ -10,6 +10,11 @@ import {
 } from "motion/react";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { emiCalculator, type EmiPreset } from "@/content/site";
+import {
+  AMOUNT_LAST_INDEX,
+  amountAt,
+  nearestAmountIndex,
+} from "@/lib/amount-scale";
 import { calculateEmi } from "@/lib/emi";
 import { amountInWords, formatINR, groupIndian } from "@/lib/format";
 import { EASE_ASCENT } from "@/lib/motion";
@@ -123,7 +128,7 @@ export function EmiCalculator() {
           <div
             role="group"
             aria-label="Loan type"
-            className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:-mx-8 sm:px-8 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden"
+            className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:-mx-8 sm:px-8 md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
           >
             {PRESETS.map((p) => {
               const active = p.id === preset;
@@ -188,11 +193,11 @@ export function EmiCalculator() {
               <Slider
                 thumbLabel={labels.amount}
                 valueText={formatINR(amount)}
-                min={limits.amount.min}
-                max={limits.amount.max}
-                step={limits.amount.step}
-                value={[amount]}
-                onValueChange={([v]) => setAmount(v)}
+                min={0}
+                max={AMOUNT_LAST_INDEX}
+                step={1}
+                value={[nearestAmountIndex(amount)]}
+                onValueChange={([i]) => setAmount(amountAt(i))}
               />
             </SliderRow>
 

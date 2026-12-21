@@ -11,8 +11,8 @@ Put all copy in `src/content/site.ts` (typed objects) so it's easy to edit or tr
 - **Brand:** Northeast Magnate
 - **Tagline:** We Serve Mankind
 - **Since:** 2025
-- **Phone:** [[PLACEHOLDER: phone]]
-- **WhatsApp:** [[PLACEHOLDER: whatsapp number]]
+- **Phone:** +91 80111 14412
+- **WhatsApp:** +91 80111 14412
 - **Email:** [[PLACEHOLDER: email]]
 - **Address:** [[PLACEHOLDER: office address, Silchar, Assam]]
 - **Hours:** [[PLACEHOLDER: Mon–Sat, 10:00 AM – 7:00 PM]]
@@ -116,7 +116,7 @@ Footer links: Lending partners · Privacy policy · Terms · Grievance · Contac
 - Title: Ready to take the *next step?*
 - Sub: Talk to a real person today. No pressure, no hidden surprises.
 - CTAs: Get a free call back · Talk on WhatsApp
-- Big phone: [[PLACEHOLDER: phone]]
+- Big phone: +91 80111 14412
 
 ---
 

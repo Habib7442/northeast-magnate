@@ -31,7 +31,7 @@ export function EmiBreakdown({ principal, annualRate, months }: EmiInput) {
   const { columns } = emiCalculator.breakdown;
 
   return (
-    <div className="max-h-[320px] overflow-auto overscroll-contain rounded-[14px] border border-gold-line [scrollbar-color:#1f1f24_transparent] [scrollbar-width:thin]">
+    <div className="max-h-[320px] overflow-auto overscroll-contain rounded-[14px] border border-gold-line nm-scroll">
       <table className="w-full min-w-[420px] border-collapse font-mono text-[12px] tabular-nums">
         <caption className="sr-only">Yearly repayment breakdown</caption>
         <thead className="sticky top-0 bg-ink-900">
