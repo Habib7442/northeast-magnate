@@ -41,6 +41,8 @@ export const metadata: Metadata = {
     siteName: brand.name,
     locale: "en_IN",
   },
+  // The default image is app/opengraph-image.png / twitter-image.png (pnpm og).
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

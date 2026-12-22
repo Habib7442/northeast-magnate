@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { emiCalculator, seo } from "@/content/site";
+import { defaultOgImage } from "@/lib/seo";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { EmiCalculator } from "@/components/sections/shared/emi/EmiCalculator";
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     title: seo.emiCalculator.title,
     description: seo.emiCalculator.description,
     url: "/emi-calculator",
+    images: [defaultOgImage],
   },
 };
 

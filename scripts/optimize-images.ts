@@ -13,6 +13,8 @@ const ROOT = process.cwd();
 const RAW_DIR = path.join(ROOT, "public/images/raw");
 const OUT_DIR = path.join(ROOT, "public/images");
 const SOURCE_EXT = new Set([".png", ".webp", ".jpg", ".jpeg"]);
+/** Sources handled by their own script (og-image → `pnpm og`). */
+const SKIP = new Set(["og-image"]);
 const MAX_WIDTH = 2880;
 
 type Matrix3 = [[number, number, number], [number, number, number], [number, number, number]];
@@ -129,7 +131,9 @@ function gradeMatrix(grade: Grade): Matrix3 | null {
 
 async function main(): Promise<void> {
   await mkdir(OUT_DIR, { recursive: true });
-  const files = (await readdir(RAW_DIR)).filter((f) => SOURCE_EXT.has(path.extname(f).toLowerCase()));
+  const files = (await readdir(RAW_DIR)).filter(
+    (f) => SOURCE_EXT.has(path.extname(f).toLowerCase()) && !SKIP.has(path.parse(f).name),
+  );
 
   // If both name.png and name.webp exist, prefer the PNG (lossless source).
   const byName = new Map<string, string>();
