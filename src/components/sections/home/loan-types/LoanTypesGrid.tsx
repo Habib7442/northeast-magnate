@@ -17,6 +17,7 @@ import {
 } from "@/content/site";
 import { EASE_ASCENT, staggerVariants } from "@/lib/motion";
 import { LoanCard, type LoanCardMedia } from "./LoanCard";
+import { LoanHelpCard } from "./LoanHelpCard";
 
 /** Layout animations (layoutId, layout) need Motion's `domLayout` features; they load
  *  lazily for this section only. The rest of the site stays on `domAnimation`. */
@@ -42,6 +43,11 @@ const MEDIA: Record<string, LoanCardMedia> = {
     position: "center 0%",
   },
   "car-loan": { image: "loan-car", icon: "car", position: "center 55%" },
+  "vehicle-refinance": {
+    image: "loan-refinance",
+    icon: "car-refresh",
+    position: "center 55%",
+  },
   "balance-transfer": {
     image: "loan-transfer",
     icon: "arrows",
@@ -152,13 +158,14 @@ export function LoanTypesGrid({ cta }: { cta: string }) {
         </div>
       </div>
 
-      {/* Cards: phones a scroll-snap swipe row, md 2 columns, lg 3 columns. */}
+      {/* Cards: phones a scroll-snap swipe row, md 2 columns, xl 4 columns (7 loans +
+          the "Not sure" card fill two rows). */}
       <m.ul
         ref={rowRef}
         id="loan-cards"
         // The row scrolls horizontally on phones; layout animations must account for it.
         layoutScroll
-        className="no-scrollbar relative -mx-[var(--gutter)] mt-8 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-5 overflow-x-auto px-[var(--gutter)] md:mx-0 md:mt-10 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-3"
+        className="no-scrollbar relative -mx-[var(--gutter)] mt-8 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-5 overflow-x-auto px-[var(--gutter)] md:mx-0 md:mt-10 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:px-0 xl:grid-cols-4"
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.2 }}
@@ -196,6 +203,19 @@ export function LoanTypesGrid({ cta }: { cta: string }) {
               </m.li>
             );
           })}
+          {/* Not a loan: always last, under every tab. */}
+          <m.li
+            key="loan-help"
+            layout={!reduced}
+            initial={filtered ? "enter" : undefined}
+            animate={filtered ? "show" : undefined}
+            exit={reduced ? EXIT_REDUCED : EXIT}
+            variants={variants}
+            transition={{ layout: reduced ? INSTANT : SPRING }}
+            className="w-[78vw] shrink-0 snap-start md:w-auto"
+          >
+            <LoanHelpCard />
+          </m.li>
         </AnimatePresence>
       </m.ul>
     </LazyMotion>

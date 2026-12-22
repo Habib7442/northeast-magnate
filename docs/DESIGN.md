@@ -130,8 +130,9 @@ Every section below the hero uses `<Reveal>` / `<RevealStagger>` (MOTION.md §2)
 
 ### 03 · Loan types
 - Title: "Every kind of loan. *One* trusted door."
-- **Desktop**: a 3 × 2 grid of tall cards (aspect 3:4). **Mobile**: a native horizontal swipe carousel (CSS scroll-snap, peeking next card), no JS.
-- Each card: editorial photo (graded dark, gradient to black at the bottom), `01 / 06` in Geist Mono, loan name in display-s with its italic word, one line on who it's for, a thin gold line-art icon top right, and "Explore →".
+- **Desktop (1280px+)**: a 4 × 2 grid of tall cards (aspect 3:4): seven loans plus a "Not sure *which* loan?" card. **Tablet**: 2 columns. **Mobile**: a native horizontal swipe carousel (CSS scroll-snap, peeking next card), no JS; the "Not sure" card is last.
+- Each card: editorial photo (graded dark, gradient to black at the bottom), `01 / 07` in Geist Mono, loan name in display-s with its italic word, one line on who it's for, a thin gold line-art icon top right, and "Explore →".
+- The "Not sure" card (always last, under every tab): same size and frame, no photo. `#0B0B0D` with a soft gold radial glow at the top, a thin gold line-art question mark (64px) in the centre, the title, a muted line and a gold pill "Get a free call back →" that opens the enquiry form.
 - Hover (desktop): the image scales to 1.04 (transform) and the arrow nudges right. Cards reveal with a small stagger.
 
 ### 04 · How it works: "The Climb"

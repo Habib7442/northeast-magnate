@@ -53,7 +53,17 @@ Footer links: Lending partners · Privacy policy · Terms · Grievance · Contac
 | 03 | Business *Loan* | Grow your shop, buy stock, or open a second branch. | business-loan |
 | 04 | Personal *Loan* | For a wedding, treatment, education or anything urgent. | personal-loan |
 | 05 | Car *Loan* | Drive home a new or used car with easy monthly payments. | car-loan |
-| 06 | Balance *Transfer* | Already paying a loan? Move it to a lower rate, and top up if needed. | balance-transfer |
+| 06 | Vehicle *Refinance* | Already own a car or commercial vehicle? Use it to raise funds, or move your vehicle loan to better terms. | vehicle-refinance |
+| 07 | Balance *Transfer* | Already paying a loan? Move it to a lower rate, and top up if needed. | balance-transfer |
+
+Card muted line (Vehicle Refinance): raise funds on the vehicle you own.
+Card hover widget (Vehicle Refinance): label `VEHICLE VALUE` · ₹ 3,50,000 · chip "Funds available". Sample illustration only.
+Tabs: Vehicle Refinance shows under both "For families" and "For business".
+
+Card 08 (not a loan, always last, under every tab):
+- Title: Not sure *which* loan?
+- Line: Tell us your need. We'll suggest the right one.
+- Button: Get a free call back → (opens the enquiry form)
 
 [[PLACEHOLDER: confirm exact products with the client]]
 
@@ -70,6 +80,7 @@ Footer links: Lending partners · Privacy policy · Terms · Grievance · Contac
 - Title: Know your EMI *before* you apply.
 - Labels: Loan amount · Interest rate (per year) · Loan tenure
 - Results: Monthly EMI · Total interest · Total amount payable
+- Chips (example rates only): Home ₹25,00,000 · 8.5% · 20 yrs / Personal ₹5,00,000 · 12% · 5 yrs / Business ₹10,00,000 · 14% · 5 yrs / Car ₹8,00,000 · 9.5% · 7 yrs / Refinance ₹3,00,000 · 12% · 3 yrs / Property ₹20,00,000 · 10% · 15 yrs
 - Toggle: See yearly breakdown
 - CTA: Get a free call back
 - Disclaimer: This is only an estimate. Your final EMI depends on the bank's approval, your profile and the rate offered.
@@ -132,7 +143,24 @@ Footer links: Lending partners · Privacy policy · Terms · Grievance · Contac
 - FAQ (4): Can I get a home loan to build on my own land? / How much can I borrow? / Can my spouse be a co-applicant? / Can I transfer my existing home loan?
 - Form title: Get help with your home loan
 
-Write similar, **unique** copy for the other five loan types following this structure. Keep it specific to each product. No copy-pasting between pages.
+### Loan page: Vehicle Refinance
+
+- Breadcrumb: Loans / Vehicle Refinance
+- Headline: Your vehicle can do *more* for you.
+- Sub: Raise funds against the car or commercial vehicle you already own, or move your existing vehicle loan to better terms. We find the right lender and handle the paperwork.
+- Who it's for: Car owners who need funds · Taxi and commercial vehicle owners · Business owners with company vehicles · Anyone paying a high-rate vehicle loan
+- Documents tab "Salaried": PAN card · Aadhaar card · RC book (registration certificate) · Valid vehicle insurance · Last 3 months' salary slips · Last 6 months' bank statements
+- Documents tab "Self-employed": PAN card · Aadhaar card · RC book · Valid vehicle insurance · ITR (2 years) · Last 12 months' bank statements · Business proof
+- Note under documents: The lender will check your vehicle's age and value. The exact list depends on the bank.
+- FAQ (4):
+  - **How much can I get against my vehicle?** It depends on what your vehicle is worth today, how old it is, and your income. The lender values the vehicle and decides the amount. We'll tell you honestly what to expect before you apply.
+  - **Can I refinance a commercial vehicle like a taxi or truck?** Yes. Many lenders refinance taxis, pickups and trucks. They look at the vehicle's age and condition, and at how much it earns for you.
+  - **My vehicle loan isn't fully paid yet. Can I still refinance?** Often, yes. The new lender pays off your current loan and you continue with them. Most lenders want to see some months of regular EMIs first. Your current bank may charge a fee to close the loan early, so we'll check together whether the move is worth it.
+  - **Will the vehicle stay with me?** Yes. You keep using it as usual. The lender's name is added to your RC until the loan is repaid, and then it is removed.
+- EMI calculator prefilled: ₹3,00,000 · 12% · 3 years (the "Refinance" chip)
+- Form title: Get help with your vehicle refinance
+
+Write similar, **unique** copy for the other loan types following this structure. Keep it specific to each product. No copy-pasting between pages.
 
 ## City page template (example: Home Loan in Silchar)
 

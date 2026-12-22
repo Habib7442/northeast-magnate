@@ -97,8 +97,14 @@ export const loanTypes: readonly LoanType[] = [
     line: "Drive home a new or used car with easy monthly payments.",
   },
   {
-    slug: "balance-transfer",
+    slug: "vehicle-refinance",
     number: "06",
+    name: { plain: "Vehicle", accent: "Refinance" },
+    line: "Already own a car or commercial vehicle? Use it to raise funds, or move your vehicle loan to better terms.",
+  },
+  {
+    slug: "balance-transfer",
+    number: "07",
     name: { plain: "Balance", accent: "Transfer" },
     line: "Already paying a loan? Move it to a lower rate, and top up if needed.",
   },
@@ -128,12 +134,23 @@ export const loanTypeTabs = [
   {
     id: "families",
     label: "For families",
-    slugs: ["home-loan", "personal-loan", "car-loan", "balance-transfer"],
+    slugs: [
+      "home-loan",
+      "personal-loan",
+      "car-loan",
+      "vehicle-refinance",
+      "balance-transfer",
+    ],
   },
   {
     id: "business",
     label: "For business",
-    slugs: ["business-loan", "loan-against-property", "balance-transfer"],
+    slugs: [
+      "business-loan",
+      "loan-against-property",
+      "vehicle-refinance",
+      "balance-transfer",
+    ],
   },
 ] as const;
 
@@ -144,6 +161,7 @@ export const loanCardPhrases: Record<string, string> = {
   "business-loan": "to grow your shop or business.",
   "personal-loan": "for life's big moments.",
   "car-loan": "drive home with easy EMIs.",
+  "vehicle-refinance": "raise funds on the vehicle you own.",
   "balance-transfer": "pay less on the loan you already have.",
 };
 
@@ -195,6 +213,12 @@ export const loanCardWidgets: Record<string, LoanCardWidget> = {
     suffix: "/ month",
     calculator: { href: "/emi-calculator", label: "Open the EMI calculator" },
   },
+  "vehicle-refinance": {
+    kind: "amount",
+    label: "VEHICLE VALUE",
+    amount: 350000,
+    chip: "Funds available",
+  },
   "balance-transfer": {
     kind: "rate",
     label: "YOUR RATE",
@@ -202,6 +226,16 @@ export const loanCardWidgets: Record<string, LoanCardWidget> = {
     new: "New",
   },
 };
+
+/**
+ * Last card in the loan grid (under every tab): not a loan, a prompt to ask for
+ * a call back. No photo.
+ */
+export const loanHelpCard = {
+  title: { before: "Not sure", accent: "which", after: "loan?" },
+  line: "Tell us your need. We'll suggest the right one.",
+  cta: { label: "Get a free call back", href: "/#enquire" },
+} as const;
 
 export const footer = {
   disclosure:
@@ -301,7 +335,7 @@ export const howItWorks = {
 /* ───────────────────────── EMI calculator ───────────────────────── */
 
 export type EmiPreset = {
-  id: "home" | "personal" | "business" | "car" | "property";
+  id: "home" | "personal" | "business" | "car" | "refinance" | "property";
   label: string;
   /** Loan slug sent with the enquiry. */
   slug: string;
@@ -347,6 +381,14 @@ export const emiCalculator = {
       amount: 800_000,
       rate: 9.5,
       years: 7,
+    },
+    {
+      id: "refinance",
+      label: "Refinance",
+      slug: "vehicle-refinance",
+      amount: 300_000,
+      rate: 12,
+      years: 3,
     },
     {
       id: "property",
@@ -561,3 +603,82 @@ export const finalCta = {
   phoneLabel: "Or call us",
   wordmark: "NORTHEAST MAGNATE",
 } as const;
+
+/* ───────────────────────── Loan pages ───────────────────────── */
+
+/** Copy for one /loans/[slug] page (CONTENT.md "Loan page template"). */
+export type LoanPage = {
+  breadcrumb: string;
+  headline: { before: string; accent: string; after: string };
+  sub: string;
+  whoFor: readonly string[];
+  documents: {
+    salaried: readonly string[];
+    selfEmployed: readonly string[];
+    note: string;
+  };
+  faq: readonly FaqItem[];
+  formTitle: string;
+  /** EMI calculator chip the page opens on (amount, rate and tenure come from it). */
+  emiPreset: EmiPreset["id"];
+};
+
+/** By loan slug. The other loan types are added with the loan page template (phase 4). */
+export const loanPages: Partial<Record<string, LoanPage>> = {
+  "vehicle-refinance": {
+    breadcrumb: "Vehicle Refinance",
+    headline: { before: "Your vehicle can do", accent: "more", after: "for you." },
+    sub: "Raise funds against the car or commercial vehicle you already own, or move your existing vehicle loan to better terms. We find the right lender and handle the paperwork.",
+    whoFor: [
+      "Car owners who need funds",
+      "Taxi and commercial vehicle owners",
+      "Business owners with company vehicles",
+      "Anyone paying a high-rate vehicle loan",
+    ],
+    documents: {
+      salaried: [
+        "PAN card",
+        "Aadhaar card",
+        "RC book (registration certificate)",
+        "Valid vehicle insurance",
+        "Last 3 months' salary slips",
+        "Last 6 months' bank statements",
+      ],
+      selfEmployed: [
+        "PAN card",
+        "Aadhaar card",
+        "RC book",
+        "Valid vehicle insurance",
+        "ITR (2 years)",
+        "Last 12 months' bank statements",
+        "Business proof",
+      ],
+      note: "The lender will check your vehicle's age and value. The exact list depends on the bank.",
+    },
+    faq: [
+      {
+        question: "How much can I get against my vehicle?",
+        answer:
+          "It depends on what your vehicle is worth today, how old it is, and your income. The lender values the vehicle and decides the amount. We'll tell you honestly what to expect before you apply.",
+      },
+      {
+        question: "Can I refinance a commercial vehicle like a taxi or truck?",
+        answer:
+          "Yes. Many lenders refinance taxis, pickups and trucks. They look at the vehicle's age and condition, and at how much it earns for you.",
+      },
+      {
+        question:
+          "My vehicle loan isn't fully paid yet. Can I still refinance?",
+        answer:
+          "Often, yes. The new lender pays off your current loan and you continue with them. Most lenders want to see some months of regular EMIs first. Your current bank may charge a fee to close the loan early, so we'll check together whether the move is worth it.",
+      },
+      {
+        question: "Will the vehicle stay with me?",
+        answer:
+          "Yes. You keep using it as usual. The lender's name is added to your RC until the loan is repaid, and then it is removed.",
+      },
+    ],
+    formTitle: "Get help with your vehicle refinance",
+    emiPreset: "refinance",
+  },
+};

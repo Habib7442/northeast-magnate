@@ -35,7 +35,7 @@ $$;
 ## 2. Enums
 
 ```sql
-create type loan_type as enum ('home_loan','loan_against_property','business_loan','personal_loan','car_loan','balance_transfer','other');
+create type loan_type as enum ('home_loan','loan_against_property','business_loan','personal_loan','car_loan','vehicle_refinance','balance_transfer','other');
 create type application_status as enum ('enquiry','collecting_documents','submitted_to_lender','under_review','sanctioned','disbursed','closed','rejected');
 create type document_status as enum ('pending','uploaded','verified','rejected');
 create type lead_source as enum ('website','tracking','walk_in','referral','field','phone','whatsapp','other');

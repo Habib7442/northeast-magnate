@@ -47,6 +47,7 @@ Most local DSAs in Assam have no proper website — just IndiaMART listings or a
 /loans/business-loan
 /loans/personal-loan
 /loans/car-loan
+/loans/vehicle-refinance
 /loans/balance-transfer
 /emi-calculator           Standalone calculator page (SEO)
 /about
@@ -74,7 +75,7 @@ Loan types and cities are **placeholders until the client confirms**. Keep them 
 - Header: a small "Track my loan" text link (→ `/track`) for existing customers. Not a main CTA.
 - Loan types, how it works, EMI calculator, why choose us, lender partners, proof, coverage map, FAQ, final CTA.
 
-**F2. Loan type pages** (one template, six pages), each with:
+**F2. Loan type pages** (one template, seven pages), each with:
 - Hero with loan name, one-line promise, and CTA.
 - Who it's for (3–4 profiles: salaried, self-employed, business owner, etc.).
 - Document checklist, with tabs for salaried vs self-employed.

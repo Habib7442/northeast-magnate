@@ -1,6 +1,6 @@
 import type { SVGProps } from "react";
 
-export type LoanIconName = "house" | "building-key" | "shop" | "person" | "car" | "arrows";
+export type LoanIconName = "house" | "building-key" | "shop" | "person" | "car" | "car-refresh" | "arrows";
 
 type IconProps = SVGProps<SVGSVGElement> & { size?: number };
 
@@ -44,6 +44,16 @@ const paths: Record<LoanIconName, React.ReactNode> = {
       <circle cx="17" cy="16.5" r="2" />
     </>
   ),
+  "car-refresh": (
+    <>
+      <path d="M4 18.5H2.5v-3l1.4-3.2c.2-.4.5-.6.9-.6h8.4c.4 0 .7.2.9.6l1.4 3.2v3H14" />
+      <path d="M2.5 15.5h13M7 18.5h4" />
+      <circle cx="5.5" cy="18.5" r="1.5" />
+      <circle cx="12.5" cy="18.5" r="1.5" />
+      <path d="M21.5 7a3.5 3.5 0 1 1-1.03-2.47" />
+      <path d="M18.5 4.5h2v-2" />
+    </>
+  ),
   arrows: (
     <>
       <path d="M4 8.5h15.5L16 5" />
@@ -67,6 +77,27 @@ export function LoanIcon({ name, size = 22, ...props }: IconProps & { name: Loan
       {...props}
     >
       {paths[name]}
+    </svg>
+  );
+}
+
+/** Thin line-art question mark for the "Not sure which loan?" card (64px, 1.5px stroke). */
+export function QuestionMarkArt({ size = 64, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 64 64"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      {...props}
+    >
+      <path d="M23 24a9 9 0 1 1 13.5 7.8C33.8 33.3 32 35.6 32 38.5V41" />
+      <circle cx="32" cy="47.5" r="0.9" fill="currentColor" />
     </svg>
   );
 }

@@ -17,9 +17,9 @@ export type LoanCardMedia = {
 /** Widths written by scripts/optimize-images.ts (1200 is clamped to the 1024px sources). */
 const WIDTHS = [800, 1024] as const;
 
-/** Rendered card width: 78vw swipe row, 2 columns from md, 3 columns from lg (1440px container). */
+/** Rendered card width: 78vw swipe row, 2 columns from md, 4 columns from xl (1440px container). */
 const SIZES =
-  "(min-width: 1024px) min(30vw, 420px), (min-width: 768px) 46vw, 78vw";
+  "(min-width: 1280px) min(22vw, 330px), (min-width: 768px) 46vw, 78vw";
 
 function srcSet(image: string, ext: "avif" | "webp") {
   return WIDTHS.map((w) => `/images/${image}-${w}.${ext} ${w}w`).join(", ");
@@ -30,7 +30,7 @@ type LoanCardProps = {
   media: LoanCardMedia;
   phrase: string;
   widget: LoanCardWidget;
-  /** Total count for the "01 / 06" counter. */
+  /** Total count for the "01 / 07" counter. */
   total: string;
   cta: string;
   reduced: boolean;
@@ -153,7 +153,7 @@ export function LoanCard({
               {loan.name.plain}{" "}
               <span className="accent">{loan.name.accent}</span>
             </span>{" "}
-            <span className="block text-[#8F887B] max-md:text-[1.25rem] max-md:leading-[1.15]">
+            <span className="block text-[#8F887B] max-md:text-[1.25rem] max-md:leading-[1.15] xl:text-[1.25rem] xl:leading-[1.15]">
               {phrase}
             </span>
           </Link>

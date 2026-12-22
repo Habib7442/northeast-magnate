@@ -43,6 +43,7 @@ const GRADES: Record<string, Grade> = {
   "loan-business": { modulateSaturation: 0.85 },
   "loan-personal": { modulateSaturation: 0.85 },
   "loan-car": { modulateSaturation: 0.85 },
+  "loan-refinance": { modulateSaturation: 0.85 },
   "loan-transfer": { modulateSaturation: 0.85 },
   // How it works: advisor photo, same gentle desaturation as the loan cards.
   "how-advisor": { modulateSaturation: 0.85 },
@@ -65,6 +66,7 @@ const SIZED: Record<string, readonly number[]> = {
   "loan-business": [800, 1200],
   "loan-personal": [800, 1200],
   "loan-car": [800, 1200],
+  "loan-refinance": [800, 1200],
   "loan-transfer": [800, 1200],
 };
 
