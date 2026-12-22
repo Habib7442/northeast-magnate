@@ -23,8 +23,9 @@ export function LoanDocuments({
 
   return (
     <section
+      id="documents"
       aria-labelledby="documents-title"
-      className="bg-ink-950 pb-[clamp(80px,12vh,160px)]"
+      className="scroll-mt-[calc(var(--header-h)+24px)] bg-ink-950 pb-[clamp(80px,12vh,160px)]"
     >
       <div className="site-container">
         <Reveal>

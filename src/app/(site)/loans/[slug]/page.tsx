@@ -23,6 +23,7 @@ import { LoanSteps } from "@/components/sections/loan/LoanSteps";
 import { LoanEmi } from "@/components/sections/loan/LoanEmi";
 import { LoanEnquiry } from "@/components/sections/loan/LoanEnquiry";
 import { OtherLoans } from "@/components/sections/loan/OtherLoans";
+import { ScrollToHash } from "@/components/sections/loan/ScrollToHash";
 
 /** One page per loan type in site.ts. */
 export function generateStaticParams() {
@@ -175,6 +176,8 @@ async function LoanTop({ params }: { params: Params }) {
       <LoanHero loan={loan} page={page} whatsappPrefill={whatsappPrefill} />
       <LoanProfiles profiles={page.profiles} />
       <LoanDocuments documents={page.documents} whatsappPrefill={whatsappPrefill} />
+      {/* After the documents (#documents, linked from /loans) are in the page. */}
+      <ScrollToHash />
     </>
   );
 }

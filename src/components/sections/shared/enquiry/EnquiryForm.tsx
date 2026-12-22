@@ -96,7 +96,17 @@ function Select({
  * insert into `enquiries`). Until that backend exists, a valid submit only shows
  * the thank-you state; nothing is sent or stored.
  */
-export function EnquiryForm({ loan = "" }: { loan?: string }) {
+export function EnquiryForm({
+  loan = "",
+  optionalLoan,
+}: {
+  loan?: string;
+  /**
+   * Contact page: the loan type is optional and the list gets this extra option
+   * (e.g. "General question"). Left empty, the enquiry is sent with its value.
+   */
+  optionalLoan?: { value: string; label: string };
+}) {
   const id = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
@@ -146,7 +156,7 @@ export function EnquiryForm({ loan = "" }: { loan?: string }) {
       name,
       mobile,
       city: city === CITY_OTHER ? cityOther : city,
-      loanType,
+      loanType: loanType || optionalLoan?.value || "",
       amount: digits ? Number(digits) : undefined,
       callTime: callTime || undefined,
       message: message.trim() || undefined,
@@ -291,7 +301,9 @@ export function EnquiryForm({ loan = "" }: { loan?: string }) {
       </div>
 
       <div>
-        <Label htmlFor={fid("loanType")}>{copy.fields.loanType}</Label>
+        <Label htmlFor={fid("loanType")} optional={Boolean(optionalLoan)}>
+          {copy.fields.loanType}
+        </Label>
         <Select
           id={fid("loanType")}
           name="loanType"
@@ -303,9 +315,10 @@ export function EnquiryForm({ loan = "" }: { loan?: string }) {
           className={loanType ? undefined : "text-text-lo"}
           {...invalid("loanType")}
         >
-          <option value="" disabled>
+          <option value="" disabled={!optionalLoan}>
             {copy.placeholders.loanType}
           </option>
+          {optionalLoan && <option value={optionalLoan.value}>{optionalLoan.label}</option>}
           {loanTypes.map((l) => (
             <option key={l.slug} value={l.slug}>
               {loanName(l)}

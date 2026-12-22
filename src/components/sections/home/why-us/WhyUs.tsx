@@ -17,7 +17,7 @@ import { CoverageMap } from "./CoverageMap";
  * One bento card. Hover (pointer devices, CSS only): border to gold 35% and a soft
  * radial glow at the top (opacity transition).
  */
-function Card({
+export function Card({
   className,
   children,
 }: {

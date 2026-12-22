@@ -319,6 +319,41 @@ Card 08 (not a loan, always last, under every tab):
 
 Every loan page's copy is unique; don't reuse sentences between pages.
 
+## Loans overview (/loans)
+
+- SEO title: All Loans | Home, Business, Personal & More | Northeast Magnate
+- SEO description: Home, property, business, personal, car, vehicle refinance and balance transfer loans. Compare banks and NBFCs with one advisor in Assam and the Northeast.
+- Hero: breadcrumb "Home / Loans" · label "■ ALL LOANS" · headline "Find the right loan for your *next step.*" · sub "Seven kinds of loans, many banks, one advisor who does the running around for you." · buttons "Get a free call back →" and "Talk on WhatsApp"
+- All loans grid: same tabs and cards as the home page (All · For families · For business), with the "Not sure which loan?" card last.
+- Quick guide: label "■ QUICK GUIDE" · title "Not sure? Start with *what you need.*"
+  - I want to buy, build or extend a house → Home Loan
+  - I need funds and I own land or a house → Loan Against Property
+  - I want to grow my shop or business → Business Loan
+  - I need money for a wedding, treatment or emergency → Personal Loan
+  - I want to buy a new or used car → Car Loan
+  - I need funds and I own a car or commercial vehicle → Vehicle Refinance
+  - I'm paying a loan and want better terms → Balance Transfer
+- At a glance: label "■ AT A GLANCE" · columns Loan · Best for · Needs security? · Typical documents ("6 documents · View list", linking to the loan page's documents section)
+
+  | Loan | Best for | Needs security? |
+  |---|---|---|
+  | Home Loan | Buying, building or extending a home | Yes, the property |
+  | Loan Against Property | Raising funds on land or a house you own | Yes, your property |
+  | Business Loan | Stock, growth or a new branch | Depends on the lender |
+  | Personal Loan | A wedding, treatment, studies or an emergency | Usually no |
+  | Car Loan | A new or used car | Yes, the car |
+  | Vehicle Refinance | Raising funds on a car or commercial vehicle you own | Yes, your vehicle |
+  | Balance Transfer | Moving a loan you're paying to better terms | Same as your current loan |
+
+  Note: "General guide only. Every bank has its own rules, and we'll tell you exactly what applies to you."
+- Help panel: "Still deciding? Tell us your situation in one message and we'll suggest the right loan." · "Get a free call back →" · "Talk on WhatsApp"
+- FAQ:
+  - **Can I apply for more than one loan?** Yes, you can hold more than one loan, for example a home loan and a car loan. Each bank looks at the EMIs you already pay before saying yes to a new one. Tell us everything you're paying today and we'll tell you honestly what is likely to work.
+  - **What's the difference between a home loan and a loan against property?** A home loan is for buying, building or extending a home, and the money goes into that home. A loan against property uses a house or land you already own as security, and you can use the money for other needs, such as your business or your children's studies.
+  - **Does checking my options affect my credit score?** Talking to us and comparing options doesn't. A bank usually checks your credit report when you formally apply, and many applications in a short time can lower your score. That's why we shortlist first and apply only where you're likely to fit.
+  - **How do I know which bank is best for me?** It depends on your income, your documents, the loan amount and what you're offering as security. No single bank is best for everyone. We compare the options that fit your situation and explain the differences in plain words, so the final choice is yours.
+- Final CTA: same as the home page.
+
 ## City page template (example: Home Loan in Silchar)
 
 - Headline: Home loans in Silchar, *handled locally.*
@@ -328,6 +363,25 @@ Every loan page's copy is unique; don't reuse sentences between pages.
 
 ## About
 
+- SEO title: About Northeast Magnate | Loan Advisor in Silchar, Assam
+- SEO description: Northeast Magnate is a loan advisor (DSA) in Silchar, Assam, started in 2025. We compare banks and NBFCs, prepare your file and stay with you until the loan is paid out.
+- Breadcrumb: Home / About
+- Sub: Northeast Magnate was started in 2025 with a simple idea: getting a loan should feel like having someone on your side, not like a fight with paperwork.
+- Buttons: Get a free call back → · Talk on WhatsApp
+- Photo chip: `■ EST. 2025 · SILCHAR, ASSAM`
+- Our story label: `■ OUR STORY` · facts: FOUNDED · 2025 / BASED IN · SILCHAR / SERVING · ASSAM & THE NORTHEAST
+- How we work label: `■ HOW WE WORK` · title: We sit between you and the bank, *on your side.*
+  - You: You tell us what you need.
+  - Northeast Magnate: We find the right bank, prepare and submit your file, and follow up.
+  - The bank: Approves and gives the loan.
+  - Note: We are a Direct Selling Agent (DSA), not a lender. The bank makes the final decision.
+- Values label: `■ WHAT WE STAND FOR`
+  - Honesty first. We tell you what's possible, even when it's not what you hoped.
+  - Plain words. No jargon, no fine print surprises. We explain every step.
+  - We show up. At your home, your shop or your office, wherever suits you.
+  - Your data is sacred. Your documents are private and never sold.
+- Team label: `■ THE TEAM` · title: Real people. *Local faces.* (hidden until real photos arrive)
+- Registration panel: `■ REGISTRATION` · registration text · footer disclosure · Lending partners · Grievance
 - Headline: We serve *mankind.* One family at a time.
 - Story: [[PLACEHOLDER: founder story, why the firm was started in 2025]]
 - What a DSA does: **You** tell us what you need → **We** find the right bank and prepare your file → **The bank** approves and pays the loan. We stay with you the whole way.
@@ -340,6 +394,17 @@ Every loan page's copy is unique; don't reuse sentences between pages.
 - Headline: Let's *talk.*
 - Sub: Call, WhatsApp or drop by the office. We usually reply within a few working hours.
 - Form title: Send us a message
+- SEO title: Contact Northeast Magnate | Silchar, Assam
+- SEO description: Call, WhatsApp or visit our office in Silchar, Assam. Talk to a loan advisor about home, business, personal and other loans.
+- Contact rows: CALL US · WHATSAPP · EMAIL
+- Photo chip: office hours · OPEN NOW / CLOSED
+- Form: loan type optional, extra option "General question"
+- Office card: Visit the office · ADDRESS · OFFICE HOURS · Get directions · "Have a complaint? Reach our grievance officer:" (name · email) · How we handle complaints →
+- Map: Show map (Google Maps loads only after the click)
+- FAQ:
+  - **Where is your office?** Our office is in Silchar, Assam. The address, office hours and a directions link are on this page. Please call before you visit, so the right person is there to meet you.
+  - **Can you visit me instead?** Often, yes. Our team can meet you at your home, shop or office in and around Silchar. If you're further away, call us and we'll tell you what's possible.
+  - **What should I keep ready before calling?** Nothing is needed for the first call. If it's handy, know roughly how much you need, what it's for and your monthly income. Documents come later, and we'll tell you exactly which ones.
 
 ## Track my loan
 

@@ -36,6 +36,8 @@ type LoanCardProps = {
   reduced: boolean;
   /** `sizes` for the photo. Default: the home grid's layout. */
   sizes?: string;
+  /** Phones: a 4:3 card instead of 3:4 (the /loans page's one-column list). */
+  wideOnPhones?: boolean;
 };
 
 /**
@@ -59,6 +61,7 @@ export function LoanCard({
   cta,
   reduced,
   sizes = SIZES,
+  wideOnPhones = false,
 }: LoanCardProps) {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -86,7 +89,7 @@ export function LoanCard({
       onPointerLeave={() => setHovered(false)}
       onFocus={onFocus}
       onBlur={onBlur}
-      className="group relative isolate flex aspect-[3/4] flex-col overflow-hidden rounded-[20px] border border-gold-line transition-colors duration-500 ease-out before:pointer-events-none before:absolute before:inset-0 before:z-[3] before:-translate-x-[120%] before:bg-[linear-gradient(110deg,transparent_30%,rgba(251,245,228,0.08)_50%,transparent_70%)] hover:border-gold-500/40 hover:before:translate-x-[120%] hover:before:transition-transform hover:before:duration-500 hover:before:ease-out motion-reduce:before:hidden"
+      className={`group relative isolate flex flex-col ${wideOnPhones ? "aspect-[4/3] md:aspect-[3/4]" : "aspect-[3/4]"} overflow-hidden rounded-[20px] border border-gold-line transition-colors duration-500 ease-out before:pointer-events-none before:absolute before:inset-0 before:z-[3] before:-translate-x-[120%] before:bg-[linear-gradient(110deg,transparent_30%,rgba(251,245,228,0.08)_50%,transparent_70%)] hover:border-gold-500/40 hover:before:translate-x-[120%] hover:before:transition-transform hover:before:duration-500 hover:before:ease-out motion-reduce:before:hidden`}
     >
       {/* Pre-sized AVIF + WebP from `pnpm images`; lazy, with sizes for the layout.
           Below 1024px: the narrow card leaves almost no room to reposition the photo, so it
@@ -108,7 +111,13 @@ export function LoanCard({
           loading="lazy"
           decoding="async"
           style={{ objectPosition: media.position }}
-          className="absolute inset-0 -z-10 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:group-hover:scale-100 max-lg:top-14 max-lg:[mask-image:linear-gradient(to_bottom,transparent,black_48px)]"
+          className={`absolute inset-0 -z-10 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:group-hover:scale-100 max-lg:top-14 max-lg:[mask-image:linear-gradient(to_bottom,transparent,black_48px)] ${
+            // Wide phone card: no widget on touch, so the photo fills the card and the
+            // subject sits in the upper third, clear of the title.
+            wideOnPhones
+              ? "max-md:top-0 max-md:[mask-image:none] max-md:![object-position:50%_30%]"
+              : ""
+          }`}
         />
       </picture>
 

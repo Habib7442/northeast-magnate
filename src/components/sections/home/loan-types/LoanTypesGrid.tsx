@@ -56,7 +56,22 @@ function cardVariants(reduced: boolean): Variants {
   };
 }
 
-export function LoanTypesGrid({ cta }: { cta: string }) {
+/** Photo `sizes` for the stacked layout: one column under 768px, then as the home grid. */
+const STACK_SIZES =
+  "(min-width: 1280px) min(22vw, 330px), (min-width: 768px) 46vw, calc(100vw - 40px)";
+
+export function LoanTypesGrid({
+  cta,
+  layout = "swipe",
+}: {
+  cta: string;
+  /**
+   * Phones only. "swipe" (home): a scroll-snap row of 3:4 cards. "stack" (/loans):
+   * one column of 4:3 cards. Tablet and desktop are the same grid either way.
+   */
+  layout?: "swipe" | "stack";
+}) {
+  const stack = layout === "stack";
   const reduced = useReducedMotion() ?? false;
   const [tab, setTab] = useState<TabId>("all");
   const [filtered, setFiltered] = useState(false);
@@ -134,8 +149,12 @@ export function LoanTypesGrid({ cta }: { cta: string }) {
         ref={rowRef}
         id="loan-cards"
         // The row scrolls horizontally on phones; layout animations must account for it.
-        layoutScroll
-        className="no-scrollbar relative -mx-[var(--gutter)] mt-8 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-5 overflow-x-auto px-[var(--gutter)] md:mx-0 md:mt-10 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:px-0 xl:grid-cols-4"
+        layoutScroll={!stack}
+        className={
+          stack
+            ? "relative mt-8 grid grid-cols-1 gap-5 md:mt-10 md:grid-cols-2 xl:grid-cols-4"
+            : "no-scrollbar relative -mx-[var(--gutter)] mt-8 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-5 overflow-x-auto px-[var(--gutter)] md:mx-0 md:mt-10 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:px-0 xl:grid-cols-4"
+        }
         initial="hidden"
         whileInView="show"
         // Reveal once the list's top is 15% up from the bottom of the viewport. A
@@ -162,9 +181,10 @@ export function LoanTypesGrid({ cta }: { cta: string }) {
                 exit={reduced ? EXIT_REDUCED : EXIT}
                 variants={variants}
                 transition={{ layout: reduced ? INSTANT : SPRING }}
-                className="w-[78vw] shrink-0 snap-start md:w-auto"
+                className={stack ? undefined : "w-[78vw] shrink-0 snap-start md:w-auto"}
               >
                 <LoanCard
+                  {...(stack ? { sizes: STACK_SIZES, wideOnPhones: true } : {})}
                   loan={loan}
                   media={media}
                   phrase={loanCardPhrases[loan.slug] ?? ""}
@@ -185,9 +205,9 @@ export function LoanTypesGrid({ cta }: { cta: string }) {
             exit={reduced ? EXIT_REDUCED : EXIT}
             variants={variants}
             transition={{ layout: reduced ? INSTANT : SPRING }}
-            className="w-[78vw] shrink-0 snap-start md:w-auto"
+            className={stack ? undefined : "w-[78vw] shrink-0 snap-start md:w-auto"}
           >
-            <LoanHelpCard />
+            <LoanHelpCard wideOnPhones={stack} />
           </m.li>
         </AnimatePresence>
       </m.ul>

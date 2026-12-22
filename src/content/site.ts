@@ -18,6 +18,8 @@ export const flags = {
   showPartners: false,
   showTestimonials: false,
   showStats: false,
+  /** About page team grid: off until the client sends real names and photos. */
+  showTeam: false,
 } as const;
 
 export const brand = {
@@ -40,6 +42,43 @@ export const contact = {
   /** {page} is replaced with the current page title. */
   whatsappPrefill:
     "Hi Northeast Magnate, I'd like to know about a loan. (From: {page})",
+} as const;
+
+export type Weekday =
+  | "Monday"
+  | "Tuesday"
+  | "Wednesday"
+  | "Thursday"
+  | "Friday"
+  | "Saturday"
+  | "Sunday";
+
+/** Opening hours in IST, 24-hour "HH:MM". */
+export type OpeningHours = { days: readonly Weekday[]; opens: string; closes: string };
+
+/**
+ * Company details beyond `contact`. Read them through getSiteSettings()
+ * (src/lib/settings.ts), never directly in a page.
+ */
+export const companyDetails = {
+  registration: "[[PLACEHOLDER: registration / GSTIN]]",
+  grievanceOfficer: {
+    name: "[[PLACEHOLDER: grievance officer name]]",
+    email: "[[PLACEHOLDER: grievance officer email]]",
+  },
+  /** Google Maps link to the office ("Get directions"). */
+  mapUrl: "[[PLACEHOLDER: Google Maps link to the office]]",
+  /**
+   * [[PLACEHOLDER: confirm]] The same hours as `contact.hours`, as data, for the
+   * "Open now" status and the LocalBusiness schema. Update both together.
+   */
+  schedule: [
+    {
+      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "10:00",
+      closes: "19:00",
+    },
+  ] satisfies readonly OpeningHours[],
 } as const;
 
 export type NavItem = { label: string; href: string };
@@ -1223,6 +1262,264 @@ export const loanPages: Record<string, LoanPage> = {
 };
 
 /* ───────────────────────── Enquiry form ───────────────────────── */
+
+/* ───────────────────────── About (/about) ───────────────────────── */
+
+export type AboutValueIcon = "honesty" | "words" | "visit" | "privacy";
+
+export type TeamMember = {
+  name: string;
+  role: string;
+  /** Base name of the files from `pnpm images`, or null for no photo yet. */
+  photo: string | null;
+};
+
+/** Copy for the About page (CONTENT.md "About"). */
+export const aboutPage = {
+  seo: {
+    title: "About Northeast Magnate | Loan Advisor in Silchar, Assam",
+    description:
+      "Northeast Magnate is a loan advisor (DSA) in Silchar, Assam, started in 2025. We compare banks and NBFCs, prepare your file and stay with you until the loan is paid out.",
+  },
+  hero: {
+    headline: { before: "We serve", accent: "mankind.", after: "One family at a time." },
+    sub: "Northeast Magnate was started in 2025 with a simple idea: getting a loan should feel like having someone on your side, not like a fight with paperwork.",
+    primaryCta: { label: "Get a free call back", href: "/#enquire" },
+    secondaryCta: { label: "Talk on WhatsApp" },
+    chip: "EST. 2025 · SILCHAR, ASSAM",
+    imageAlt: "A Northeast Magnate advisor",
+  },
+  story: {
+    label: "OUR STORY",
+    text: "[[PLACEHOLDER: founder story, why the firm was started in 2025]]",
+    facts: [
+      { label: "FOUNDED", value: "2025" },
+      { label: "BASED IN", value: "SILCHAR" },
+      { label: "SERVING", value: "ASSAM & THE NORTHEAST" },
+    ],
+  },
+  dsa: {
+    label: "HOW WE WORK",
+    title: { before: "We sit between you and the bank,", accent: "on your side." },
+    nodes: [
+      { title: "You", line: "You tell us what you need." },
+      {
+        title: "Northeast Magnate",
+        line: "We find the right bank, prepare and submit your file, and follow up.",
+      },
+      { title: "The bank", line: "Approves and gives the loan." },
+    ],
+    note: "We are a Direct Selling Agent (DSA), not a lender. The bank makes the final decision.",
+  },
+  values: {
+    label: "WHAT WE STAND FOR",
+    title: "What we stand for",
+    items: [
+      {
+        icon: "honesty",
+        title: "Honesty first.",
+        line: "We tell you what's possible, even when it's not what you hoped.",
+      },
+      {
+        icon: "words",
+        title: "Plain words.",
+        line: "No jargon, no fine print surprises. We explain every step.",
+      },
+      {
+        icon: "visit",
+        title: "We show up.",
+        line: "At your home, your shop or your office, wherever suits you.",
+      },
+      {
+        icon: "privacy",
+        title: "Your data is sacred.",
+        line: "Your documents are private and never sold.",
+      },
+    ] satisfies readonly { icon: AboutValueIcon; title: string; line: string }[],
+  },
+  team: {
+    label: "THE TEAM",
+    title: { before: "Real people.", accent: "Local faces." },
+    /** [[PLACEHOLDER: names, roles, photos]] Hidden while flags.showTeam is false. */
+    members: [
+      { name: "[[PLACEHOLDER: name]]", role: "[[PLACEHOLDER: role]]", photo: null },
+      { name: "[[PLACEHOLDER: name]]", role: "[[PLACEHOLDER: role]]", photo: null },
+      { name: "[[PLACEHOLDER: name]]", role: "[[PLACEHOLDER: role]]", photo: null },
+    ] satisfies readonly TeamMember[],
+  },
+  registration: {
+    label: "REGISTRATION",
+    registrationLabel: "Registration",
+    links: [
+      { label: "Lending partners", href: "/#partners" },
+      { label: "Grievance", href: "/grievance" },
+    ],
+  },
+  whatsappPrefill:
+    "Hi Northeast Magnate, I'd like to know about a loan. (From: {page})",
+} as const;
+
+/* ───────────────────────── Contact (/contact) ───────────────────────── */
+
+/** Copy for the Contact page (CONTENT.md "Contact"). */
+export const contactPage = {
+  seo: {
+    title: "Contact Northeast Magnate | Silchar, Assam",
+    description:
+      "Call, WhatsApp or visit our office in Silchar, Assam. Talk to a loan advisor about home, business, personal and other loans.",
+  },
+  hero: {
+    headline: { before: "Let's", accent: "talk." },
+    sub: "Call, WhatsApp or drop by the office. We usually reply within a few working hours.",
+    rows: { call: "CALL US", whatsapp: "WHATSAPP", email: "EMAIL" },
+    imageAlt: "The Northeast Magnate office at night, lights on",
+    status: { open: "OPEN NOW", closed: "CLOSED" },
+  },
+  whatsappPrefill:
+    "Hi Northeast Magnate, I have a question. (From: {page})",
+  form: {
+    title: "Send us a message",
+    general: { value: "general", label: "General question" },
+  },
+  details: {
+    title: "Visit the office",
+    address: "ADDRESS",
+    hours: "OFFICE HOURS",
+    directions: "Get directions",
+    grievance: {
+      text: "Have a complaint? Reach our grievance officer:",
+      link: { label: "How we handle complaints", href: "/grievance" },
+    },
+  },
+  map: {
+    label: "Office location map",
+    button: "Show map",
+    iframeTitle: "Map showing the Northeast Magnate office in Silchar, Assam",
+  },
+  faq: [
+    {
+      question: "Where is your office?",
+      answer:
+        "Our office is in Silchar, Assam. The address, office hours and a directions link are on this page. Please call before you visit, so the right person is there to meet you.",
+    },
+    {
+      question: "Can you visit me instead?",
+      answer:
+        "Often, yes. Our team can meet you at your home, shop or office in and around Silchar. If you're further away, call us and we'll tell you what's possible.",
+    },
+    {
+      question: "What should I keep ready before calling?",
+      answer:
+        "Nothing is needed for the first call. If it's handy, know roughly how much you need, what it's for and your monthly income. Documents come later, and we'll tell you exactly which ones.",
+    },
+  ] as const satisfies readonly FaqItem[],
+} as const;
+
+/* ───────────────────────── Loans overview (/loans) ───────────────────────── */
+
+/** Copy for the /loans page (CONTENT.md "Loans overview"). */
+export const loansOverview = {
+  seo: {
+    title: "All Loans | Home, Business, Personal & More | Northeast Magnate",
+    description:
+      "Home, property, business, personal, car, vehicle refinance and balance transfer loans. Compare banks and NBFCs with one advisor in Assam and the Northeast.",
+  },
+  hero: {
+    label: "ALL LOANS",
+    headline: { before: "Find the right loan for your", accent: "next step." },
+    sub: "Seven kinds of loans, many banks, one advisor who does the running around for you.",
+    primaryCta: { label: "Get a free call back", href: "/#enquire" },
+    secondaryCta: { label: "Talk on WhatsApp" },
+  },
+  grid: { title: "All loans" },
+  guide: {
+    label: "QUICK GUIDE",
+    title: { before: "Not sure? Start with", accent: "what you need." },
+    rows: [
+      { need: "I want to buy, build or extend a house", slug: "home-loan" },
+      { need: "I need funds and I own land or a house", slug: "loan-against-property" },
+      { need: "I want to grow my shop or business", slug: "business-loan" },
+      { need: "I need money for a wedding, treatment or emergency", slug: "personal-loan" },
+      { need: "I want to buy a new or used car", slug: "car-loan" },
+      { need: "I need funds and I own a car or commercial vehicle", slug: "vehicle-refinance" },
+      { need: "I'm paying a loan and want better terms", slug: "balance-transfer" },
+    ],
+  },
+  compare: {
+    label: "AT A GLANCE",
+    title: "Compare loans at a glance",
+    columns: {
+      loan: "Loan",
+      bestFor: "Best for",
+      security: "Needs security?",
+      documents: "Typical documents",
+    },
+    /** Short "Best for" lines, condensed from each loan's line in `loanTypes`. */
+    rows: {
+      "home-loan": {
+        bestFor: "Buying, building or extending a home",
+        security: "Yes, the property",
+      },
+      "loan-against-property": {
+        bestFor: "Raising funds on land or a house you own",
+        security: "Yes, your property",
+      },
+      "business-loan": {
+        bestFor: "Stock, growth or a new branch",
+        security: "Depends on the lender",
+      },
+      "personal-loan": {
+        bestFor: "A wedding, treatment, studies or an emergency",
+        security: "Usually no",
+      },
+      "car-loan": {
+        bestFor: "A new or used car",
+        security: "Yes, the car",
+      },
+      "vehicle-refinance": {
+        bestFor: "Raising funds on a car or commercial vehicle you own",
+        security: "Yes, your vehicle",
+      },
+      "balance-transfer": {
+        bestFor: "Moving a loan you're paying to better terms",
+        security: "Same as your current loan",
+      },
+    } as Record<string, { bestFor: string; security: string }>,
+    /** {count} is the number of documents (or a range, e.g. "6–7"). */
+    documentsCount: "{count} documents",
+    documentsLink: "View list",
+    note: "General guide only. Every bank has its own rules, and we'll tell you exactly what applies to you.",
+  },
+  help: {
+    title: "Still deciding? Tell us your situation in one message and we'll suggest the right loan.",
+    primaryCta: { label: "Get a free call back", href: "/#enquire" },
+    secondaryCta: { label: "Talk on WhatsApp" },
+  },
+  whatsappPrefill:
+    "Hi Northeast Magnate, I'd like help choosing the right loan. (From: {page})",
+  faq: [
+    {
+      question: "Can I apply for more than one loan?",
+      answer:
+        "Yes, you can hold more than one loan, for example a home loan and a car loan. Each bank looks at the EMIs you already pay before saying yes to a new one. Tell us everything you're paying today and we'll tell you honestly what is likely to work.",
+    },
+    {
+      question: "What's the difference between a home loan and a loan against property?",
+      answer:
+        "A home loan is for buying, building or extending a home, and the money goes into that home. A loan against property uses a house or land you already own as security, and you can use the money for other needs, such as your business or your children's studies.",
+    },
+    {
+      question: "Does checking my options affect my credit score?",
+      answer:
+        "Talking to us and comparing options doesn't. A bank usually checks your credit report when you formally apply, and many applications in a short time can lower your score. That's why we shortlist first and apply only where you're likely to fit.",
+    },
+    {
+      question: "How do I know which bank is best for me?",
+      answer:
+        "It depends on your income, your documents, the loan amount and what you're offering as security. No single bank is best for everyone. We compare the options that fit your situation and explain the differences in plain words, so the final choice is yours.",
+    },
+  ] as const satisfies readonly FaqItem[],
+} as const;
 
 export const enquiryForm = {
   fields: {

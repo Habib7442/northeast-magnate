@@ -18,8 +18,10 @@ export function normalizeWhatsappNumber(raw: string): string | null {
 export function whatsappHref(
   pageTitle: string,
   template: string = contact.whatsappPrefill,
+  /** The number to message. Default: `contact.whatsapp`. */
+  whatsapp: string = contact.whatsapp,
 ): string {
-  const number = normalizeWhatsappNumber(contact.whatsapp);
+  const number = normalizeWhatsappNumber(whatsapp);
   const text = encodeURIComponent(template.replace("{page}", pageTitle));
   return number
     ? `https://wa.me/${number}?text=${text}`

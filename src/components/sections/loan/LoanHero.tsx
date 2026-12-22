@@ -17,7 +17,7 @@ import { LoanHeroCard } from "./LoanHeroCard";
  * mask only; no animation, blur or blend modes). Sits over the text column on
  * desktop, centred on phones.
  */
-function LoanHeroBeam() {
+export function LoanHeroBeam() {
   return (
     <div
       aria-hidden
