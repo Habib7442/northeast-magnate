@@ -26,7 +26,13 @@ export const enquirySchema = z.object({
     .pipe(z.string().regex(MOBILE_PATTERN, errors.mobile)),
   city: z.string().trim().min(1, errors.city).max(80),
   loanType: z.string().min(1, errors.loanType).max(40),
-  amount: z.number().int().positive().max(500_000_000).optional(),
+  // Optional: an empty field is sent as undefined and passes.
+  amount: z
+    .number()
+    .int(errors.amount)
+    .positive(errors.amount)
+    .max(500_000_000, errors.amount)
+    .optional(),
   callTime: z.string().max(40).optional(),
   message: z.string().trim().max(1000).optional(),
   consent: z.literal(true, { error: errors.consent }),

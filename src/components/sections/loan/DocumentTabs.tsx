@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
 import * as m from "motion/react-m";
 import {
   AnimatePresence,
@@ -21,6 +21,10 @@ const INSTANT: Transition = { duration: 0 };
 /**
  * Salaried / self-employed tabs (same gold sliding pill as the loan-type tabs),
  * then a two-column checklist. Switching tabs cross-fades the list (opacity only).
+ *
+ * WAI-ARIA tabs: a tablist of tabs with aria-selected, each tied to the one
+ * visible tabpanel. Roving focus: only the selected tab is in the Tab order;
+ * Left/Right arrows (wrapping), Home and End move to a tab and select it.
  */
 export function DocumentTabs({
   tabs,
@@ -31,6 +35,31 @@ export function DocumentTabs({
 }) {
   const reduced = useReducedMotion() ?? false;
   const [active, setActive] = useState<0 | 1>(0);
+  const id = useId();
+  const tabId = (i: number) => `${id}-tab-${i}`;
+  const panelId = `${id}-panel`;
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const select = (i: 0 | 1) => {
+    setActive(i);
+    tabRefs.current[i]?.focus();
+  };
+  const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
+    const last = tabs.length - 1;
+    const next =
+      e.key === "ArrowRight"
+        ? (active + 1) % tabs.length
+        : e.key === "ArrowLeft"
+          ? (active - 1 + tabs.length) % tabs.length
+          : e.key === "Home"
+            ? 0
+            : e.key === "End"
+              ? last
+              : null;
+    if (next === null) return;
+    e.preventDefault();
+    select(next as 0 | 1);
+  };
   const fade: Transition = reduced
     ? INSTANT
     : { duration: 0.25, ease: EASE_ASCENT };
@@ -38,7 +67,7 @@ export function DocumentTabs({
   return (
     <LazyMotion features={loadFeatures} strict>
       <div
-        role="group"
+        role="tablist"
         aria-label="Show documents for"
         className="inline-flex rounded-full border border-gold-line bg-ink-850 p-1"
       >
@@ -47,10 +76,17 @@ export function DocumentTabs({
           return (
             <button
               key={label}
+              ref={(el) => {
+                tabRefs.current[i] = el;
+              }}
               type="button"
-              aria-pressed={isActive}
-              aria-controls="document-list"
+              role="tab"
+              id={tabId(i)}
+              aria-selected={isActive}
+              aria-controls={panelId}
+              tabIndex={isActive ? 0 : -1}
               onClick={() => setActive(i as 0 | 1)}
+              onKeyDown={onKeyDown}
               className={`relative isolate rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 sm:px-5 ${
                 isActive ? "text-text-hi" : "text-text-md hover:text-text-hi"
               }`}
@@ -76,11 +112,16 @@ export function DocumentTabs({
         })}
       </div>
 
-      <div id="document-list" aria-live="polite" className="mt-8">
+      <div
+        role="tabpanel"
+        id={panelId}
+        aria-labelledby={tabId(active)}
+        tabIndex={0}
+        className="mt-8 rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-300"
+      >
         <AnimatePresence mode="wait" initial={false}>
           <m.ul
             key={active}
-            aria-label={tabs[active]}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

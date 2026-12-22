@@ -138,7 +138,10 @@ export function LoanTypesGrid({ cta }: { cta: string }) {
         className="no-scrollbar relative -mx-[var(--gutter)] mt-8 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-5 overflow-x-auto px-[var(--gutter)] md:mx-0 md:mt-10 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:px-0 xl:grid-cols-4"
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
+        // Reveal once the list's top is 15% up from the bottom of the viewport. A
+        // ratio (e.g. 0.2) can't be reached when the 2-column list (4 rows) is far
+        // taller than a short viewport (landscape phones, small laptop windows).
+        viewport={{ once: true, amount: "some", margin: "0px 0px -15% 0px" }}
         variants={staggerVariants(0.06, reduced)}
       >
         <AnimatePresence mode="popLayout">

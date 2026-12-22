@@ -1261,5 +1261,6 @@ export const enquiryForm = {
     consent: "Please accept to continue.",
     city: "Please choose your city or district.",
     loanType: "Please choose a loan type.",
+    amount: "Please enter an amount up to ₹50 crore, or leave it empty.",
   },
 } as const;

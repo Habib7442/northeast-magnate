@@ -17,7 +17,7 @@ import { cn } from "@/lib/cn";
 import { enquirySchema } from "@/lib/validators";
 import { useUiStore } from "@/stores/ui";
 
-type FieldName = "name" | "mobile" | "city" | "loanType" | "consent";
+type FieldName = "name" | "mobile" | "city" | "loanType" | "amount" | "consent";
 type Errors = Partial<Record<FieldName, string>>;
 
 /** Order used to focus the first invalid field. */
@@ -26,6 +26,7 @@ const FIELD_ORDER: readonly FieldName[] = [
   "mobile",
   "city",
   "loanType",
+  "amount",
   "consent",
 ];
 
@@ -234,7 +235,8 @@ export function EnquiryForm({ loan = "" }: { loan?: string }) {
             type="tel"
             inputMode="numeric"
             autoComplete="tel-national"
-            maxLength={14}
+            // Room for formatted input such as "+91 98765 43210"; the schema validates.
+            maxLength={20}
             value={mobile}
             onChange={(e) => {
               setMobile(e.target.value);
@@ -334,10 +336,13 @@ export function EnquiryForm({ loan = "" }: { loan?: string }) {
             onChange={(e) => {
               const digits = e.target.value.replace(/\D/g, "").slice(0, 10);
               setAmount(digits ? groupIndian(Number(digits)) : "");
+              clear("amount");
             }}
             className={cn(inputCls, "pl-9 font-mono")}
+            {...invalid("amount")}
           />
         </div>
+        <FieldError id={errId("amount")} message={errors.amount} />
       </div>
 
       <div>
