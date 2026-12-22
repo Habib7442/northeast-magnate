@@ -7,7 +7,10 @@ import { FinalCtaPanel } from "./FinalCtaPanel";
  * fill, static, centred on the panel's bottom edge so the panel hides its top
  * half. The wordmark is hidden on phones.
  */
-export function FinalCta() {
+export function FinalCta({
+  ctaHref,
+  whatsappPrefill,
+}: { ctaHref?: string; whatsappPrefill?: string } = {}) {
   return (
     <section
       aria-labelledby="final-cta-title"
@@ -21,7 +24,7 @@ export function FinalCta() {
           >
             {finalCta.wordmark}
           </p>
-          <FinalCtaPanel />
+          <FinalCtaPanel ctaHref={ctaHref} whatsappPrefill={whatsappPrefill} />
         </div>
       </div>
     </section>

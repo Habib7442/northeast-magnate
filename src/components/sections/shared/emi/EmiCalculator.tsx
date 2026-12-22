@@ -18,6 +18,7 @@ import {
 import { calculateEmi } from "@/lib/emi";
 import { amountInWords, formatINR, groupIndian } from "@/lib/format";
 import { EASE_ASCENT } from "@/lib/motion";
+import { useUiStore } from "@/stores/ui";
 import { ButtonLink } from "@/components/ui/Button";
 import { Slider } from "@/components/ui/slider";
 import { EmiBreakdown } from "./EmiBreakdown";
@@ -33,6 +34,14 @@ const INSTANT: Transition = { duration: 0 };
 
 type Unit = "years" | "months";
 type PresetId = EmiPreset["id"];
+
+/** Starting values. `preset` selects that chip; null starts with no chip selected. */
+export type EmiStart = {
+  preset: PresetId | null;
+  amount: number;
+  rate: number;
+  years: number;
+};
 
 const { limits, labels, result: resultLabels } = emiCalculator;
 const PRESETS: readonly EmiPreset[] = emiCalculator.presets;
@@ -78,13 +87,27 @@ function SliderRow({
  * semicircle gauge with the EMI, totals, an optional yearly breakdown and a
  * prefilled call-back link. All state lives here, so moving a slider re-renders
  * only the calculator. The EMI and gauge update at once; the table is debounced.
+ *
+ * On a loan page, `start` sets the loan's example values, `loanSlug` is the loan
+ * sent when no chip is selected, and `enquiryOnPage` points the call-back button
+ * at the page's own form (#enquire) and prefills its loan type and amount.
  */
-export function EmiCalculator() {
+export function EmiCalculator({
+  start,
+  loanSlug,
+  enquiryOnPage = false,
+}: {
+  start?: EmiStart;
+  loanSlug?: string;
+  enquiryOnPage?: boolean;
+} = {}) {
   const reduced = useReducedMotion() ?? false;
-  const [preset, setPreset] = useState<PresetId>(DEFAULT.id);
-  const [amount, setAmount] = useState<number>(DEFAULT.amount);
-  const [rate, setRate] = useState<number>(DEFAULT.rate);
-  const [months, setMonths] = useState<number>(DEFAULT.years * 12);
+  const setEnquiryPrefill = useUiStore((s) => s.setEnquiryPrefill);
+  const initial = start ?? { ...DEFAULT, preset: DEFAULT.id };
+  const [preset, setPreset] = useState<PresetId | null>(initial.preset);
+  const [amount, setAmount] = useState<number>(initial.amount);
+  const [rate, setRate] = useState<number>(initial.rate);
+  const [months, setMonths] = useState<number>(initial.years * 12);
   const [unit, setUnit] = useState<Unit>("years");
   const [open, setOpen] = useState(false);
 
@@ -117,8 +140,11 @@ export function EmiCalculator() {
   const tenureText = (v: number) =>
     `${v} ${unit === "years" ? (v === 1 ? "year" : "years") : v === 1 ? "month" : "months"}`;
 
-  const slug = PRESETS.find((p) => p.id === preset)?.slug ?? DEFAULT.slug;
-  const ctaHref = `/?loan=${slug}&amount=${Math.round(amount)}${emiCalculator.cta.href.slice(1)}`;
+  const slug =
+    PRESETS.find((p) => p.id === preset)?.slug ?? loanSlug ?? DEFAULT.slug;
+  const ctaHref = enquiryOnPage
+    ? "#enquire"
+    : `/?loan=${slug}&amount=${Math.round(amount)}${emiCalculator.cta.href.slice(1)}`;
 
   return (
     <LazyMotion features={loadFeatures} strict>
@@ -128,7 +154,7 @@ export function EmiCalculator() {
           <div
             role="group"
             aria-label="Loan type"
-            className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:-mx-8 sm:px-8 md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
+            className="no-scrollbar -mx-5 flex flex-nowrap gap-2 overflow-x-auto px-5 pb-1 sm:-mx-8 sm:px-8 md:mx-0 md:px-0"
           >
             {PRESETS.map((p) => {
               const active = p.id === preset;
@@ -138,7 +164,7 @@ export function EmiCalculator() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => choosePreset(p)}
-                  className={`relative isolate shrink-0 rounded-full border px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 ${
+                  className={`relative isolate h-9 shrink-0 rounded-full border px-[14px] py-0 text-[13px] font-medium whitespace-nowrap transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 ${
                     active
                       ? "border-transparent text-text-hi"
                       : "border-gold-line text-text-md hover:border-gold-500/30 hover:text-text-hi"
@@ -365,7 +391,16 @@ export function EmiCalculator() {
           </AnimatePresence>
 
           <div className="mt-7">
-            <ButtonLink href={ctaHref} className="w-full sm:w-auto">
+            <ButtonLink
+              href={ctaHref}
+              className="w-full sm:w-auto"
+              onClick={
+                enquiryOnPage
+                  ? () =>
+                      setEnquiryPrefill({ loan: slug, amount: Math.round(amount) })
+                  : undefined
+              }
+            >
               {emiCalculator.cta.label}{" "}
               <ArrowRight size={18} strokeWidth={1.5} />
             </ButtonLink>

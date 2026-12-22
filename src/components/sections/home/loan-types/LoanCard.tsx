@@ -21,7 +21,7 @@ const WIDTHS = [800, 1024] as const;
 const SIZES =
   "(min-width: 1280px) min(22vw, 330px), (min-width: 768px) 46vw, 78vw";
 
-function srcSet(image: string, ext: "avif" | "webp") {
+export function srcSet(image: string, ext: "avif" | "webp") {
   return WIDTHS.map((w) => `/images/${image}-${w}.${ext} ${w}w`).join(", ");
 }
 
@@ -34,6 +34,8 @@ type LoanCardProps = {
   total: string;
   cta: string;
   reduced: boolean;
+  /** `sizes` for the photo. Default: the home grid's layout. */
+  sizes?: string;
 };
 
 /**
@@ -56,6 +58,7 @@ export function LoanCard({
   total,
   cta,
   reduced,
+  sizes = SIZES,
 }: LoanCardProps) {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -93,12 +96,12 @@ export function LoanCard({
         <source
           type="image/avif"
           srcSet={srcSet(media.image, "avif")}
-          sizes={SIZES}
+          sizes={sizes}
         />
         <img
           src={`/images/${media.image}-800.webp`}
           srcSet={srcSet(media.image, "webp")}
-          sizes={SIZES}
+          sizes={sizes}
           alt=""
           width={800}
           height={1200}

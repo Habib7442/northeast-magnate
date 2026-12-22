@@ -143,12 +143,145 @@ Card 08 (not a loan, always last, under every tab):
 - FAQ (4): Can I get a home loan to build on my own land? / How much can I borrow? / Can my spouse be a co-applicant? / Can I transfer my existing home loan?
 - Form title: Get help with your home loan
 
-### Loan page: Vehicle Refinance
+### Shared on every loan page
 
-- Breadcrumb: Loans / Vehicle Refinance
+- Breadcrumb: Loans / {loan name}
+- Buttons: Get a free call back → (opens the form on the page, loan preselected) · Talk on WhatsApp
+- WhatsApp message: "Hi Northeast Magnate, I'd like help with a {loan}. (From: {page})"
+- Under the photo: Sample illustration
+- Who it's for: `■ WHO IT'S FOR` · Made for people *like you.*
+- Documents: `■ DOCUMENTS YOU'LL NEED` · Simple paperwork. *We'll guide you.* · tabs Salaried / Self-employed
+- Help card: **Don't have everything? That's okay.** Send what you have and we'll tell you what's missing. Button: Send on WhatsApp
+- How it works: `■ HOW IT WORKS` (the home page steps)
+- Form: `■ GET A CALL BACK` · Get help with your {loan}
+- `■ OTHER LOANS`: three related loan cards
+
+### Loan page: Home Loan (/loans/home-loan)
+
+- SEO title: **Home Loan in Assam | Compare Banks | Northeast Magnate**
+- SEO description: Buying a flat, building on your land or adding a floor? We compare home loans from banks and NBFCs, prepare your file and follow up until disbursal.
+- Headline: A home for your family, *without the stress.*
+- Sub: Buying a flat, building on your land, or adding a floor? We find the right bank and handle the paperwork.
+- Who it's for:
+  - **Salaried employees**: Government, private or bank staff with a steady monthly salary.
+  - **Self-employed & business owners**: Shop owners, traders and professionals who file their returns.
+  - **Families building on their own land**: Already have the plot? Borrow for the construction, in stages.
+  - **NRIs with family in Assam**: Working abroad and buying or building a home back here.
+- Documents tab "Salaried": PAN card · Aadhaar card · Last 3 months' salary slips · Last 6 months' bank statements · Form 16 / ITR (2 years) · Property documents
+- Documents tab "Self-employed": PAN card · Aadhaar card · ITR with computation (3 years) · Last 12 months' bank statements · Business proof (trade licence / GST) · Property documents
+- Note under documents: The exact list depends on the bank. We'll tell you exactly what's needed for your case.
+- FAQ (4):
+  - **Can I get a home loan to build on my own land?** Yes. Most banks give construction loans when the land is in your name and its papers are clear. The money is usually released in parts as the building goes up.
+  - **How much can I borrow?** It depends on your income, the EMIs you already pay, your age and the property's value. Banks also expect you to put in part of the cost yourself. We'll work out a realistic figure with you before you apply.
+  - **Can my spouse be a co-applicant?** Yes, and it often helps. An earning spouse can raise the amount you qualify for. If the property is jointly owned, the co-owner usually has to join the loan too.
+  - **Can I transfer my existing home loan?** Yes. This is called a balance transfer: another bank takes over your loan on its own terms. We'll compare and tell you whether the switch is worth the charges.
+- EMI calculator prefilled: ₹25,00,000 · 8.5% · 20 years (the "Home" chip)
+- Other loans: Loan Against Property · Balance Transfer · Personal Loan
+- Form title: Get help with your home loan
+
+### Loan page: Loan Against Property (/loans/loan-against-property)
+
+- SEO title: **Loan Against Property in Assam | Compare Lenders | Northeast Magnate**
+- SEO description: Raise funds against your house, shop or land in Assam. We compare banks and NBFCs, check your property papers and stay with you until the money arrives.
+- Headline: Your property can open *new doors.*
+- Sub: Use the house, shop or building you own to raise funds for your business, your children's studies or a big family need. You keep living in it or using it. We find a lender that fits and look after the papers.
+- Who it's for:
+  - **Business owners**: Need working capital or money to expand, repaid over more years.
+  - **Homeowners**: Own a house in your name and need a larger sum for the family.
+  - **Landlords**: Own a rented shop or flat? The rent can often count as income.
+  - **Salaried professionals**: Need more than an unsecured loan can give, at a gentler EMI.
+- Documents tab "Salaried": PAN card · Aadhaar card · Last 3 months' salary slips · Last 6 months' bank statements · Form 16 (2 years) · Property papers (sale deed, mutation, land records) · Latest property tax receipt
+- Documents tab "Self-employed": PAN card · Aadhaar card · ITR with computation (3 years) · Last 12 months' bank statements · Business proof (trade licence / GST) · Property papers (sale deed, mutation, land records) · Latest property tax receipt
+- Note under documents: Lenders send someone to value the property and a lawyer to check its papers. Clear, up-to-date land records make this smoother.
+- FAQ (4):
+  - **What kind of property can I use?** Usually a house, flat, shop or commercial building in your name with clear papers. Some lenders also accept residential plots. Farm land is generally not accepted.
+  - **Can I keep living in the house?** Yes. The property stays yours and you carry on using it. The lender keeps the original papers until the last EMI is paid, then hands them back.
+  - **Does the property have to be in my name?** It must belong to you or to a co-applicant. If several people own it together, all of them usually sign the loan.
+  - **What can I use the money for?** Most genuine needs: business, education, a wedding, medical bills or clearing costlier debts. The lender will ask the purpose, and a few uses, such as buying shares, aren't allowed.
+- EMI calculator prefilled: ₹20,00,000 · 10% · 15 years (the "Property" chip)
+- Other loans: Business Loan · Home Loan · Balance Transfer
+- Form title: Get help with your loan against property
+
+### Loan page: Business Loan (/loans/business-loan)
+
+- SEO title: **Business Loan in Assam | For Shops & Small Businesses | Northeast Magnate**
+- SEO description: Funds for stock, machinery or a new branch. We match shops, traders and small firms in Assam with a suitable bank or NBFC and prepare a complete file.
+- Headline: Room for your business *to grow.*
+- Sub: Stock for the festive season, a new machine, or a second branch? We match your business with lenders who understand it, and get your papers in order.
+- Who it's for:
+  - **Shop owners and traders**: Grocery, hardware, cloth or medical shops with a regular counter.
+  - **Small manufacturers**: Units that need a machine, raw material or a bigger shed.
+  - **Doctors and professionals**: Clinics and practices buying equipment or setting up a new room.
+  - **Contractors and transporters**: Firms that wait on payments and need cash to keep work moving.
+- Documents tab "Proprietor": PAN card · Aadhaar card · GST registration or trade licence · ITR with computation (2 years) · Last 12 months' current account statements · Proof of business address
+- Documents tab "Partnership / company": PAN of the firm or company · KYC of all partners or directors · Partnership deed, or MOA and AOA · GST returns (last 12 months) · Audited financials (2 years) · Last 12 months' bank statements
+- Note under documents: Lenders look closely at how long the business has been running and how money moves through its account.
+- FAQ (4):
+  - **Do I need to give security?** Not always. Many lenders give smaller business loans without security, judging your turnover and bank statements instead. Larger amounts may need property as cover.
+  - **My business is small and doesn't file GST. Can I still apply?** Some lenders work with small businesses that have only a trade licence and bank records. The choice is narrower, but it isn't zero. Tell us about your business and we'll be straight about your chances.
+  - **How is this different from a loan against property?** A business loan is judged mainly on what your business earns and usually runs for a few years. A loan against property is backed by your building, so it can be larger and spread over longer.
+  - **Can I start a new business with a loan?** It's harder. Most lenders want to see a business that is already trading. For a brand-new venture, a government scheme or a loan against property is often the more realistic route.
+- EMI calculator prefilled: ₹10,00,000 · 14% · 5 years (the "Business" chip)
+- Other loans: Loan Against Property · Vehicle Refinance · Personal Loan
+- Form title: Get help with your business loan
+
+### Loan page: Personal Loan (/loans/personal-loan)
+
+- SEO title: **Personal Loan in Assam | Compare Banks & NBFCs | Northeast Magnate**
+- SEO description: For a wedding, treatment, studies or an urgent need. No property needed. We compare personal loans from banks and NBFCs and keep the paperwork light.
+- Headline: Help for the moments *that matter.*
+- Sub: A wedding in the family, a hospital bill, college fees, or simply a cushion when money is tight. No property needed. We compare lenders and keep the paperwork light.
+- Who it's for:
+  - **Government and PSU staff**: A steady service record is something lenders look on well.
+  - **Private-sector employees**: Working at an established company, with salary paid into your bank.
+  - **Self-employed professionals**: Doctors, lawyers and consultants with a few years of returns filed.
+  - **Families facing a big expense**: A wedding, an operation or an admission that needs money now.
+- Documents tab "Salaried": PAN card · Aadhaar card · Last 3 months' salary slips · Last 3 months' salary account statements · Employee ID card · Recent passport-size photo
+- Documents tab "Self-employed": PAN card · Aadhaar card · ITR (2 years) · Last 6 months' bank statements · Proof of office or practice · Professional registration, if you have one
+- Note under documents: No security is needed. Your credit score and income matter most, so keep your other EMIs and card bills paid on time.
+- FAQ (4):
+  - **What credit score do I need?** There's no single cut-off; each lender sets its own. A higher score gives you more choice. If yours is low, tell us. We'll explain what's possible and what could help.
+  - **Do I need a guarantor or security?** Usually not. A personal loan is given on your income and repayment record. Now and then a lender may ask for a co-applicant.
+  - **Can I repay early?** Most lenders allow it, though some charge a fee, especially in the first months. We'll show you the prepayment terms before you sign anything.
+  - **Will applying to many lenders hurt my score?** Lots of applications in a short time can pull your score down. That's one reason to come to us: we shortlist first and apply only where you fit.
+- EMI calculator prefilled: ₹5,00,000 · 12% · 5 years (the "Personal" chip)
+- Other loans: Home Loan · Car Loan · Balance Transfer
+- Form title: Get help with your personal loan
+
+### Loan page: Car Loan (/loans/car-loan)
+
+- SEO title: **Car Loan in Assam | New & Used Cars | Northeast Magnate**
+- SEO description: Buying a new or used car? We compare car loans from banks and NBFCs, coordinate with your dealer and keep you updated until you drive home.
+- Headline: The keys to your next car, *sorted.*
+- Sub: New from the showroom or a good used car from a seller you trust. We compare lenders, coordinate with your dealer, and keep you posted until you drive out.
+- Who it's for:
+  - **First-time car buyers**: Moving up from a two-wheeler and want each step explained simply.
+  - **Monthly salary earners**: Looking for an EMI that sits comfortably inside the budget.
+  - **Traders and shopkeepers**: Buying a car for the family, or one to run the business with.
+  - **Used car buyers**: Found a good second-hand car and need the financing arranged.
+- Documents tab "Salaried": PAN card · Aadhaar card · Last 3 months' salary slips · Last 6 months' bank statements · Proforma invoice from the dealer · Address proof, if different from Aadhaar
+- Documents tab "Self-employed": PAN card · Aadhaar card · ITR (2 years) · Last 12 months' bank statements · Proforma invoice from the dealer · Business address proof
+- Note under documents: Buying used? The lender will also want the car's RC, its insurance and a valuation report.
+- FAQ (4):
+  - **Can I get a loan for a used car?** Yes. Several lenders finance used cars, depending on the car's age and condition. The amount is based on what the car is worth, not the asking price.
+  - **How much do I need to pay as down payment?** It varies with the lender, the car and your profile. Some finance most of the on-road price; others want a bigger share from you. A larger down payment means a smaller EMI.
+  - **Can I buy from any dealer?** For a new car, almost any authorised dealer works. For a used one, lenders may prefer known dealers, or ask for extra checks on a private sale.
+  - **Will the car be in my name?** Yes, it's registered to you from day one. The RC also notes the lender's interest. Once you finish paying, you get a no-objection letter and have that note taken off.
+- EMI calculator prefilled: ₹8,00,000 · 9.5% · 7 years (the "Car" chip)
+- Other loans: Vehicle Refinance · Personal Loan · Home Loan
+- Form title: Get help with your car loan
+
+### Loan page: Vehicle Refinance (/loans/vehicle-refinance)
+
+- SEO title: **Vehicle Refinance in Assam | Cars, Taxis & Trucks | Northeast Magnate**
+- SEO description: Raise funds on the car, taxi or truck you own, or move your vehicle loan to better terms. We find the lender and handle the paperwork across Assam.
 - Headline: Your vehicle can do *more* for you.
 - Sub: Raise funds against the car or commercial vehicle you already own, or move your existing vehicle loan to better terms. We find the right lender and handle the paperwork.
-- Who it's for: Car owners who need funds · Taxi and commercial vehicle owners · Business owners with company vehicles · Anyone paying a high-rate vehicle loan
+- Who it's for:
+  - **Car owners who need funds**: Your car is paid off, or nearly, and you need money for something else.
+  - **Taxi and commercial vehicle owners**: A taxi, pickup or truck can back a loan for repairs or another vehicle.
+  - **Business owners with company vehicles**: Vehicles in the firm's name can help raise working capital.
+  - **Anyone paying a high-rate vehicle loan**: Moving to a lender with better terms could ease your monthly outgo.
 - Documents tab "Salaried": PAN card · Aadhaar card · RC book (registration certificate) · Valid vehicle insurance · Last 3 months' salary slips · Last 6 months' bank statements
 - Documents tab "Self-employed": PAN card · Aadhaar card · RC book · Valid vehicle insurance · ITR (2 years) · Last 12 months' bank statements · Business proof
 - Note under documents: The lender will check your vehicle's age and value. The exact list depends on the bank.
@@ -158,9 +291,33 @@ Card 08 (not a loan, always last, under every tab):
   - **My vehicle loan isn't fully paid yet. Can I still refinance?** Often, yes. The new lender pays off your current loan and you continue with them. Most lenders want to see some months of regular EMIs first. Your current bank may charge a fee to close the loan early, so we'll check together whether the move is worth it.
   - **Will the vehicle stay with me?** Yes. You keep using it as usual. The lender's name is added to your RC until the loan is repaid, and then it is removed.
 - EMI calculator prefilled: ₹3,00,000 · 12% · 3 years (the "Refinance" chip)
+- Other loans: Car Loan · Business Loan · Balance Transfer
 - Form title: Get help with your vehicle refinance
 
-Write similar, **unique** copy for the other loan types following this structure. Keep it specific to each product. No copy-pasting between pages.
+### Loan page: Balance Transfer (/loans/balance-transfer)
+
+- SEO title: **Loan Balance Transfer in Assam | Switch Lenders | Northeast Magnate**
+- SEO description: Paying too much on an existing loan? We check whether switching is worth it after charges, then handle the move to a new lender, with a top-up if you need one.
+- Headline: Your loan, *on fairer terms.*
+- Sub: Already paying a home, property or personal loan? If another lender offers better terms, we help you move it, with a top-up if you need extra funds. We check the numbers first, so you only switch when it's worth it.
+- Who it's for:
+  - **Home loan borrowers**: Your rate hasn't come down while new borrowers are offered less.
+  - **Property loan borrowers**: Want a longer tenure, a lighter EMI or simply better service.
+  - **Personal loan borrowers**: Carrying a costly personal loan you'd like to make lighter.
+  - **Anyone who needs a top-up**: Want extra funds added on top of the balance you're moving.
+- Documents tab "Salaried": PAN card · Aadhaar card · Last 3 months' salary slips · Last 6 months' bank statements · Statement of your current loan · Foreclosure letter from your current lender · Property papers (home and property loans)
+- Documents tab "Self-employed": PAN card · Aadhaar card · ITR with computation (2 years) · Last 12 months' bank statements · Statement of your current loan · Foreclosure letter from your current lender · Property papers (home and property loans)
+- Note under documents: A new lender will want to see a clean record of EMIs on the loan you're moving. Missed payments make a switch harder.
+- FAQ (4):
+  - **When is a balance transfer worth it?** When what you save over the remaining years is clearly more than the cost of switching: processing fees, legal and valuation charges, and any foreclosure fee. We do this sum with you before anything is filed.
+  - **What is a top-up loan?** Extra money the new lender adds on top of the balance it takes over. It's repaid with the same EMI schedule and can work out cheaper than a separate personal loan.
+  - **Will my current bank try to stop me?** It can't stop you, but it may offer you a lower rate to stay. If it does, that might be the simplest win of all. We'll help you compare both options honestly.
+  - **What happens to my property papers?** When the old loan is closed, your current lender hands the original papers over to the new one. We follow up on this handover so nothing is left hanging.
+- EMI calculator prefilled: ₹20,00,000 · 9% · 15 years (no chip selected)
+- Other loans: Home Loan · Loan Against Property · Personal Loan
+- Form title: Get help with your balance transfer
+
+Every loan page's copy is unique; don't reuse sentences between pages.
 
 ## City page template (example: Home Loan in Silchar)
 
@@ -213,7 +370,10 @@ Write similar, **unique** copy for the other loan types following this structure
 - Consent: I agree that Northeast Magnate may contact me about my enquiry, and I have read the [privacy policy].
 - Button: Request a call back
 - Success: Thank you, {firstName}! Our team will call you soon. Want a faster reply? Message us on WhatsApp.
-- Errors: Please enter a valid 10-digit mobile number. · Please tell us your name. · Please accept to continue.
+- Errors: Please enter a valid 10-digit mobile number. · Please tell us your name. · Please accept to continue. · Please choose your city or district. · Please choose a loan type.
+- Placeholders: Choose your city · Choose a loan · Any time; optional fields are marked "Optional"
+- City list: the coverage cities, plus "Other" (shows a text field). Loan type list: every loan, plus "Not sure yet"
+- Best time to call: Morning · Afternoon · Evening
 
 ## SEO meta (examples)
 

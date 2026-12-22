@@ -16,44 +16,14 @@ import {
   loanTypes,
 } from "@/content/site";
 import { EASE_ASCENT, staggerVariants } from "@/lib/motion";
-import { LoanCard, type LoanCardMedia } from "./LoanCard";
+import { LoanCard } from "./LoanCard";
+import { LOAN_MEDIA as MEDIA } from "./media";
 import { LoanHelpCard } from "./LoanHelpCard";
 
 /** Layout animations (layoutId, layout) need Motion's `domLayout` features; they load
  *  lazily for this section only. The rest of the site stays on `domAnimation`. */
 const loadFeatures = () =>
   import("./motion-features").then((mod) => mod.default);
-
-/** Photo (from `pnpm images`), line icon and photo position for each loan type, by slug. */
-const MEDIA: Record<string, LoanCardMedia> = {
-  "home-loan": { image: "loan-home", icon: "house", position: "center 60%" },
-  "loan-against-property": {
-    image: "loan-property",
-    icon: "building-key",
-    position: "center 55%",
-  },
-  "business-loan": {
-    image: "loan-business",
-    icon: "shop",
-    position: "center 0%",
-  },
-  "personal-loan": {
-    image: "loan-personal",
-    icon: "person",
-    position: "center 0%",
-  },
-  "car-loan": { image: "loan-car", icon: "car", position: "center 55%" },
-  "vehicle-refinance": {
-    image: "loan-refinance",
-    icon: "car-refresh",
-    position: "center 55%",
-  },
-  "balance-transfer": {
-    image: "loan-transfer",
-    icon: "arrows",
-    position: "center 55%",
-  },
-};
 
 type TabId = (typeof loanTypeTabs)[number]["id"];
 

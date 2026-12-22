@@ -604,36 +604,499 @@ export const finalCta = {
   wordmark: "NORTHEAST MAGNATE",
 } as const;
 
-/* ───────────────────────── Loan pages ───────────────────────── */
 
-/** Copy for one /loans/[slug] page (CONTENT.md "Loan page template"). */
+/* ───────────────────────── Loan pages (/loans/[slug]) ───────────────────────── */
+
+/** Line icons for the "Who it's for" cards (mapped to components in LoanProfiles). */
+export type ProfileIcon =
+  | "briefcase"
+  | "store"
+  | "land"
+  | "globe"
+  | "building"
+  | "house"
+  | "factory"
+  | "stethoscope"
+  | "truck"
+  | "landmark"
+  | "heart"
+  | "users"
+  | "car"
+  | "taxi"
+  | "trending-down"
+  | "wallet"
+  | "plus";
+
+export type LoanProfile = { icon: ProfileIcon; title: string; line: string };
+
+/** Copy for one loan page (CONTENT.md "Loan pages"). */
 export type LoanPage = {
-  breadcrumb: string;
+  seo: { title: string; description: string };
   headline: { before: string; accent: string; after: string };
   sub: string;
-  whoFor: readonly string[];
+  profiles: readonly [LoanProfile, LoanProfile, LoanProfile, LoanProfile];
   documents: {
+    /** Tab labels. Default "Salaried" / "Self-employed". */
+    tabs?: readonly [string, string];
     salaried: readonly string[];
     selfEmployed: readonly string[];
     note: string;
   };
-  faq: readonly FaqItem[];
-  formTitle: string;
-  /** EMI calculator chip the page opens on (amount, rate and tenure come from it). */
-  emiPreset: EmiPreset["id"];
+  faq: readonly [FaqItem, FaqItem, FaqItem, FaqItem];
+  /**
+   * EMI calculator start values. `preset` selects that chip; null (no matching
+   * chip) starts with no chip selected. EXAMPLE VALUES ONLY.
+   */
+  emi:
+    | { preset: EmiPreset["id"] }
+    | { preset: null; amount: number; rate: number; years: number };
+  /** The three "Other loans" cards. */
+  related: readonly [string, string, string];
 };
 
-/** By loan slug. The other loan types are added with the loan page template (phase 4). */
-export const loanPages: Partial<Record<string, LoanPage>> = {
+/** Template strings shared by every loan page. {loan} is the loan's name. */
+export const loanPageCopy = {
+  breadcrumbRoot: { label: "Loans", href: "/loans" },
+  primaryCta: { label: "Get a free call back", href: "#enquire" },
+  secondaryCta: { label: "Talk on WhatsApp" },
+  whatsappPrefill:
+    "Hi Northeast Magnate, I'd like help with a {loan}. (From: {page})",
+  sampleCaption: "Sample illustration",
+  profiles: {
+    label: "WHO IT'S FOR",
+    title: { before: "Made for people", accent: "like you." },
+  },
+  documents: {
+    label: "DOCUMENTS YOU'LL NEED",
+    title: { before: "Simple paperwork.", accent: "We'll guide you." },
+    tabs: ["Salaried", "Self-employed"] as const,
+    help: {
+      title: "Don't have everything? That's okay.",
+      body: "Send what you have and we'll tell you what's missing.",
+      cta: "Send on WhatsApp",
+    },
+  },
+  steps: { label: "HOW IT WORKS" },
+  enquiry: {
+    label: "GET A CALL BACK",
+    title: "Get help with your {loan}",
+  },
+  otherLoans: { label: "OTHER LOANS" },
+} as const;
+
+/** Loan name as plain text, e.g. "Home Loan". */
+export function loanName(loan: LoanType): string {
+  return `${loan.name.plain} ${loan.name.accent}`;
+}
+
+export const loanPages: Record<string, LoanPage> = {
+  "home-loan": {
+    seo: {
+      title: "Home Loan in Assam | Compare Banks | Northeast Magnate",
+      description:
+        "Buying a flat, building on your land or adding a floor? We compare home loans from banks and NBFCs, prepare your file and follow up until disbursal.",
+    },
+    headline: { before: "A home for your family,", accent: "without the stress.", after: "" },
+    sub: "Buying a flat, building on your land, or adding a floor? We find the right bank and handle the paperwork.",
+    profiles: [
+      {
+        icon: "briefcase",
+        title: "Salaried employees",
+        line: "Government, private or bank staff with a steady monthly salary.",
+      },
+      {
+        icon: "store",
+        title: "Self-employed & business owners",
+        line: "Shop owners, traders and professionals who file their returns.",
+      },
+      {
+        icon: "land",
+        title: "Families building on their own land",
+        line: "Already have the plot? Borrow for the construction, in stages.",
+      },
+      {
+        icon: "globe",
+        title: "NRIs with family in Assam",
+        line: "Working abroad and buying or building a home back here.",
+      },
+    ],
+    documents: {
+      salaried: [
+        "PAN card",
+        "Aadhaar card",
+        "Last 3 months' salary slips",
+        "Last 6 months' bank statements",
+        "Form 16 / ITR (2 years)",
+        "Property documents",
+      ],
+      selfEmployed: [
+        "PAN card",
+        "Aadhaar card",
+        "ITR with computation (3 years)",
+        "Last 12 months' bank statements",
+        "Business proof (trade licence / GST)",
+        "Property documents",
+      ],
+      note: "The exact list depends on the bank. We'll tell you exactly what's needed for your case.",
+    },
+    faq: [
+      {
+        question: "Can I get a home loan to build on my own land?",
+        answer:
+          "Yes. Most banks give construction loans when the land is in your name and its papers are clear. The money is usually released in parts as the building goes up.",
+      },
+      {
+        question: "How much can I borrow?",
+        answer:
+          "It depends on your income, the EMIs you already pay, your age and the property's value. Banks also expect you to put in part of the cost yourself. We'll work out a realistic figure with you before you apply.",
+      },
+      {
+        question: "Can my spouse be a co-applicant?",
+        answer:
+          "Yes, and it often helps. An earning spouse can raise the amount you qualify for. If the property is jointly owned, the co-owner usually has to join the loan too.",
+      },
+      {
+        question: "Can I transfer my existing home loan?",
+        answer:
+          "Yes. This is called a balance transfer: another bank takes over your loan on its own terms. We'll compare and tell you whether the switch is worth the charges.",
+      },
+    ],
+    emi: { preset: "home" },
+    related: ["loan-against-property", "balance-transfer", "personal-loan"],
+  },
+
+  "loan-against-property": {
+    seo: {
+      title: "Loan Against Property in Assam | Compare Lenders | Northeast Magnate",
+      description:
+        "Raise funds against your house, shop or land in Assam. We compare banks and NBFCs, check your property papers and stay with you until the money arrives.",
+    },
+    headline: { before: "Your property can open", accent: "new doors.", after: "" },
+    sub: "Use the house, shop or building you own to raise funds for your business, your children's studies or a big family need. You keep living in it or using it. We find a lender that fits and look after the papers.",
+    profiles: [
+      {
+        icon: "store",
+        title: "Business owners",
+        line: "Need working capital or money to expand, repaid over more years.",
+      },
+      {
+        icon: "house",
+        title: "Homeowners",
+        line: "Own a house in your name and need a larger sum for the family.",
+      },
+      {
+        icon: "building",
+        title: "Landlords",
+        line: "Own a rented shop or flat? The rent can often count as income.",
+      },
+      {
+        icon: "briefcase",
+        title: "Salaried professionals",
+        line: "Need more than an unsecured loan can give, at a gentler EMI.",
+      },
+    ],
+    documents: {
+      salaried: [
+        "PAN card",
+        "Aadhaar card",
+        "Last 3 months' salary slips",
+        "Last 6 months' bank statements",
+        "Form 16 (2 years)",
+        "Property papers (sale deed, mutation, land records)",
+        "Latest property tax receipt",
+      ],
+      selfEmployed: [
+        "PAN card",
+        "Aadhaar card",
+        "ITR with computation (3 years)",
+        "Last 12 months' bank statements",
+        "Business proof (trade licence / GST)",
+        "Property papers (sale deed, mutation, land records)",
+        "Latest property tax receipt",
+      ],
+      note: "Lenders send someone to value the property and a lawyer to check its papers. Clear, up-to-date land records make this smoother.",
+    },
+    faq: [
+      {
+        question: "What kind of property can I use?",
+        answer:
+          "Usually a house, flat, shop or commercial building in your name with clear papers. Some lenders also accept residential plots. Farm land is generally not accepted.",
+      },
+      {
+        question: "Can I keep living in the house?",
+        answer:
+          "Yes. The property stays yours and you carry on using it. The lender keeps the original papers until the last EMI is paid, then hands them back.",
+      },
+      {
+        question: "Does the property have to be in my name?",
+        answer:
+          "It must belong to you or to a co-applicant. If several people own it together, all of them usually sign the loan.",
+      },
+      {
+        question: "What can I use the money for?",
+        answer:
+          "Most genuine needs: business, education, a wedding, medical bills or clearing costlier debts. The lender will ask the purpose, and a few uses, such as buying shares, aren't allowed.",
+      },
+    ],
+    emi: { preset: "property" },
+    related: ["business-loan", "home-loan", "balance-transfer"],
+  },
+
+  "business-loan": {
+    seo: {
+      title: "Business Loan in Assam | For Shops & Small Businesses | Northeast Magnate",
+      description:
+        "Funds for stock, machinery or a new branch. We match shops, traders and small firms in Assam with a suitable bank or NBFC and prepare a complete file.",
+    },
+    headline: { before: "Room for your business", accent: "to grow.", after: "" },
+    sub: "Stock for the festive season, a new machine, or a second branch? We match your business with lenders who understand it, and get your papers in order.",
+    profiles: [
+      {
+        icon: "store",
+        title: "Shop owners and traders",
+        line: "Grocery, hardware, cloth or medical shops with a regular counter.",
+      },
+      {
+        icon: "factory",
+        title: "Small manufacturers",
+        line: "Units that need a machine, raw material or a bigger shed.",
+      },
+      {
+        icon: "stethoscope",
+        title: "Doctors and professionals",
+        line: "Clinics and practices buying equipment or setting up a new room.",
+      },
+      {
+        icon: "truck",
+        title: "Contractors and transporters",
+        line: "Firms that wait on payments and need cash to keep work moving.",
+      },
+    ],
+    documents: {
+      tabs: ["Proprietor", "Partnership / company"],
+      salaried: [
+        "PAN card",
+        "Aadhaar card",
+        "GST registration or trade licence",
+        "ITR with computation (2 years)",
+        "Last 12 months' current account statements",
+        "Proof of business address",
+      ],
+      selfEmployed: [
+        "PAN of the firm or company",
+        "KYC of all partners or directors",
+        "Partnership deed, or MOA and AOA",
+        "GST returns (last 12 months)",
+        "Audited financials (2 years)",
+        "Last 12 months' bank statements",
+      ],
+      note: "Lenders look closely at how long the business has been running and how money moves through its account.",
+    },
+    faq: [
+      {
+        question: "Do I need to give security?",
+        answer:
+          "Not always. Many lenders give smaller business loans without security, judging your turnover and bank statements instead. Larger amounts may need property as cover.",
+      },
+      {
+        question: "My business is small and doesn't file GST. Can I still apply?",
+        answer:
+          "Some lenders work with small businesses that have only a trade licence and bank records. The choice is narrower, but it isn't zero. Tell us about your business and we'll be straight about your chances.",
+      },
+      {
+        question: "How is this different from a loan against property?",
+        answer:
+          "A business loan is judged mainly on what your business earns and usually runs for a few years. A loan against property is backed by your building, so it can be larger and spread over longer.",
+      },
+      {
+        question: "Can I start a new business with a loan?",
+        answer:
+          "It's harder. Most lenders want to see a business that is already trading. For a brand-new venture, a government scheme or a loan against property is often the more realistic route.",
+      },
+    ],
+    emi: { preset: "business" },
+    related: ["loan-against-property", "vehicle-refinance", "personal-loan"],
+  },
+
+  "personal-loan": {
+    seo: {
+      title: "Personal Loan in Assam | Compare Banks & NBFCs | Northeast Magnate",
+      description:
+        "For a wedding, treatment, studies or an urgent need. No property needed. We compare personal loans from banks and NBFCs and keep the paperwork light.",
+    },
+    headline: { before: "Help for the moments", accent: "that matter.", after: "" },
+    sub: "A wedding in the family, a hospital bill, college fees, or simply a cushion when money is tight. No property needed. We compare lenders and keep the paperwork light.",
+    profiles: [
+      {
+        icon: "landmark",
+        title: "Government and PSU staff",
+        line: "A steady service record is something lenders look on well.",
+      },
+      {
+        icon: "briefcase",
+        title: "Private-sector employees",
+        line: "Working at an established company, with salary paid into your bank.",
+      },
+      {
+        icon: "stethoscope",
+        title: "Self-employed professionals",
+        line: "Doctors, lawyers and consultants with a few years of returns filed.",
+      },
+      {
+        icon: "heart",
+        title: "Families facing a big expense",
+        line: "A wedding, an operation or an admission that needs money now.",
+      },
+    ],
+    documents: {
+      salaried: [
+        "PAN card",
+        "Aadhaar card",
+        "Last 3 months' salary slips",
+        "Last 3 months' salary account statements",
+        "Employee ID card",
+        "Recent passport-size photo",
+      ],
+      selfEmployed: [
+        "PAN card",
+        "Aadhaar card",
+        "ITR (2 years)",
+        "Last 6 months' bank statements",
+        "Proof of office or practice",
+        "Professional registration, if you have one",
+      ],
+      note: "No security is needed. Your credit score and income matter most, so keep your other EMIs and card bills paid on time.",
+    },
+    faq: [
+      {
+        question: "What credit score do I need?",
+        answer:
+          "There's no single cut-off; each lender sets its own. A higher score gives you more choice. If yours is low, tell us. We'll explain what's possible and what could help.",
+      },
+      {
+        question: "Do I need a guarantor or security?",
+        answer:
+          "Usually not. A personal loan is given on your income and repayment record. Now and then a lender may ask for a co-applicant.",
+      },
+      {
+        question: "Can I repay early?",
+        answer:
+          "Most lenders allow it, though some charge a fee, especially in the first months. We'll show you the prepayment terms before you sign anything.",
+      },
+      {
+        question: "Will applying to many lenders hurt my score?",
+        answer:
+          "Lots of applications in a short time can pull your score down. That's one reason to come to us: we shortlist first and apply only where you fit.",
+      },
+    ],
+    emi: { preset: "personal" },
+    related: ["home-loan", "car-loan", "balance-transfer"],
+  },
+
+  "car-loan": {
+    seo: {
+      title: "Car Loan in Assam | New & Used Cars | Northeast Magnate",
+      description:
+        "Buying a new or used car? We compare car loans from banks and NBFCs, coordinate with your dealer and keep you updated until you drive home.",
+    },
+    headline: { before: "The keys to your next car,", accent: "sorted.", after: "" },
+    sub: "New from the showroom or a good used car from a seller you trust. We compare lenders, coordinate with your dealer, and keep you posted until you drive out.",
+    profiles: [
+      {
+        icon: "users",
+        title: "First-time car buyers",
+        line: "Moving up from a two-wheeler and want each step explained simply.",
+      },
+      {
+        icon: "briefcase",
+        title: "Monthly salary earners",
+        line: "Looking for an EMI that sits comfortably inside the budget.",
+      },
+      {
+        icon: "store",
+        title: "Traders and shopkeepers",
+        line: "Buying a car for the family, or one to run the business with.",
+      },
+      {
+        icon: "car",
+        title: "Used car buyers",
+        line: "Found a good second-hand car and need the financing arranged.",
+      },
+    ],
+    documents: {
+      salaried: [
+        "PAN card",
+        "Aadhaar card",
+        "Last 3 months' salary slips",
+        "Last 6 months' bank statements",
+        "Proforma invoice from the dealer",
+        "Address proof, if different from Aadhaar",
+      ],
+      selfEmployed: [
+        "PAN card",
+        "Aadhaar card",
+        "ITR (2 years)",
+        "Last 12 months' bank statements",
+        "Proforma invoice from the dealer",
+        "Business address proof",
+      ],
+      note: "Buying used? The lender will also want the car's RC, its insurance and a valuation report.",
+    },
+    faq: [
+      {
+        question: "Can I get a loan for a used car?",
+        answer:
+          "Yes. Several lenders finance used cars, depending on the car's age and condition. The amount is based on what the car is worth, not the asking price.",
+      },
+      {
+        question: "How much do I need to pay as down payment?",
+        answer:
+          "It varies with the lender, the car and your profile. Some finance most of the on-road price; others want a bigger share from you. A larger down payment means a smaller EMI.",
+      },
+      {
+        question: "Can I buy from any dealer?",
+        answer:
+          "For a new car, almost any authorised dealer works. For a used one, lenders may prefer known dealers, or ask for extra checks on a private sale.",
+      },
+      {
+        question: "Will the car be in my name?",
+        answer:
+          "Yes, it's registered to you from day one. The RC also notes the lender's interest. Once you finish paying, you get a no-objection letter and have that note taken off.",
+      },
+    ],
+    emi: { preset: "car" },
+    related: ["vehicle-refinance", "personal-loan", "home-loan"],
+  },
+
   "vehicle-refinance": {
-    breadcrumb: "Vehicle Refinance",
+    seo: {
+      title: "Vehicle Refinance in Assam | Cars, Taxis & Trucks | Northeast Magnate",
+      description:
+        "Raise funds on the car, taxi or truck you own, or move your vehicle loan to better terms. We find the lender and handle the paperwork across Assam.",
+    },
     headline: { before: "Your vehicle can do", accent: "more", after: "for you." },
     sub: "Raise funds against the car or commercial vehicle you already own, or move your existing vehicle loan to better terms. We find the right lender and handle the paperwork.",
-    whoFor: [
-      "Car owners who need funds",
-      "Taxi and commercial vehicle owners",
-      "Business owners with company vehicles",
-      "Anyone paying a high-rate vehicle loan",
+    profiles: [
+      {
+        icon: "car",
+        title: "Car owners who need funds",
+        line: "Your car is paid off, or nearly, and you need money for something else.",
+      },
+      {
+        icon: "taxi",
+        title: "Taxi and commercial vehicle owners",
+        line: "A taxi, pickup or truck can back a loan for repairs or another vehicle.",
+      },
+      {
+        icon: "truck",
+        title: "Business owners with company vehicles",
+        line: "Vehicles in the firm's name can help raise working capital.",
+      },
+      {
+        icon: "trending-down",
+        title: "Anyone paying a high-rate vehicle loan",
+        line: "Moving to a lender with better terms could ease your monthly outgo.",
+      },
     ],
     documents: {
       salaried: [
@@ -667,8 +1130,7 @@ export const loanPages: Partial<Record<string, LoanPage>> = {
           "Yes. Many lenders refinance taxis, pickups and trucks. They look at the vehicle's age and condition, and at how much it earns for you.",
       },
       {
-        question:
-          "My vehicle loan isn't fully paid yet. Can I still refinance?",
+        question: "My vehicle loan isn't fully paid yet. Can I still refinance?",
         answer:
           "Often, yes. The new lender pays off your current loan and you continue with them. Most lenders want to see some months of regular EMIs first. Your current bank may charge a fee to close the loan early, so we'll check together whether the move is worth it.",
       },
@@ -678,7 +1140,126 @@ export const loanPages: Partial<Record<string, LoanPage>> = {
           "Yes. You keep using it as usual. The lender's name is added to your RC until the loan is repaid, and then it is removed.",
       },
     ],
-    formTitle: "Get help with your vehicle refinance",
-    emiPreset: "refinance",
+    emi: { preset: "refinance" },
+    related: ["car-loan", "business-loan", "balance-transfer"],
+  },
+
+  "balance-transfer": {
+    seo: {
+      title: "Loan Balance Transfer in Assam | Switch Lenders | Northeast Magnate",
+      description:
+        "Paying too much on an existing loan? We check whether switching is worth it after charges, then handle the move to a new lender, with a top-up if you need one.",
+    },
+    headline: { before: "Your loan,", accent: "on fairer terms.", after: "" },
+    sub: "Already paying a home, property or personal loan? If another lender offers better terms, we help you move it, with a top-up if you need extra funds. We check the numbers first, so you only switch when it's worth it.",
+    profiles: [
+      {
+        icon: "house",
+        title: "Home loan borrowers",
+        line: "Your rate hasn't come down while new borrowers are offered less.",
+      },
+      {
+        icon: "building",
+        title: "Property loan borrowers",
+        line: "Want a longer tenure, a lighter EMI or simply better service.",
+      },
+      {
+        icon: "wallet",
+        title: "Personal loan borrowers",
+        line: "Carrying a costly personal loan you'd like to make lighter.",
+      },
+      {
+        icon: "plus",
+        title: "Anyone who needs a top-up",
+        line: "Want extra funds added on top of the balance you're moving.",
+      },
+    ],
+    documents: {
+      salaried: [
+        "PAN card",
+        "Aadhaar card",
+        "Last 3 months' salary slips",
+        "Last 6 months' bank statements",
+        "Statement of your current loan",
+        "Foreclosure letter from your current lender",
+        "Property papers (home and property loans)",
+      ],
+      selfEmployed: [
+        "PAN card",
+        "Aadhaar card",
+        "ITR with computation (2 years)",
+        "Last 12 months' bank statements",
+        "Statement of your current loan",
+        "Foreclosure letter from your current lender",
+        "Property papers (home and property loans)",
+      ],
+      note: "A new lender will want to see a clean record of EMIs on the loan you're moving. Missed payments make a switch harder.",
+    },
+    faq: [
+      {
+        question: "When is a balance transfer worth it?",
+        answer:
+          "When what you save over the remaining years is clearly more than the cost of switching: processing fees, legal and valuation charges, and any foreclosure fee. We do this sum with you before anything is filed.",
+      },
+      {
+        question: "What is a top-up loan?",
+        answer:
+          "Extra money the new lender adds on top of the balance it takes over. It's repaid with the same EMI schedule and can work out cheaper than a separate personal loan.",
+      },
+      {
+        question: "Will my current bank try to stop me?",
+        answer:
+          "It can't stop you, but it may offer you a lower rate to stay. If it does, that might be the simplest win of all. We'll help you compare both options honestly.",
+      },
+      {
+        question: "What happens to my property papers?",
+        answer:
+          "When the old loan is closed, your current lender hands the original papers over to the new one. We follow up on this handover so nothing is left hanging.",
+      },
+    ],
+    emi: { preset: null, amount: 2_000_000, rate: 9, years: 15 },
+    related: ["home-loan", "loan-against-property", "personal-loan"],
   },
 };
+
+/* ───────────────────────── Enquiry form ───────────────────────── */
+
+export const enquiryForm = {
+  fields: {
+    name: "Full name",
+    mobile: "Mobile number",
+    city: "City / district",
+    loanType: "Loan type",
+    amount: "Approximate amount",
+    callTime: "Best time to call",
+    message: "Anything else?",
+  },
+  optional: "Optional",
+  placeholders: {
+    city: "Choose your city",
+    loanType: "Choose a loan",
+    callTime: "Any time",
+  },
+  cityOther: "Other",
+  loanOther: { value: "other", label: "Not sure yet" },
+  callTimes: ["Morning", "Afternoon", "Evening"],
+  consent: {
+    before:
+      "I agree that Northeast Magnate may contact me about my enquiry, and I have read the",
+    link: { label: "privacy policy", href: "/privacy-policy" },
+    after: ".",
+  },
+  submit: "Request a call back",
+  success: {
+    title: "Thank you, {firstName}!",
+    body: "Our team will call you soon. Want a faster reply?",
+    cta: "Message us on WhatsApp",
+  },
+  errors: {
+    mobile: "Please enter a valid 10-digit mobile number.",
+    name: "Please tell us your name.",
+    consent: "Please accept to continue.",
+    city: "Please choose your city or district.",
+    loanType: "Please choose a loan type.",
+  },
+} as const;

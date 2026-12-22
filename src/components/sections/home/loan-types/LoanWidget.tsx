@@ -145,10 +145,12 @@ function WidgetBody({
   widget,
   reduced,
   play,
+  loop,
 }: {
   widget: LoanCardWidget;
   reduced: boolean;
   play: boolean;
+  loop: boolean;
 }) {
   switch (widget.kind) {
     case "amount":
@@ -203,7 +205,11 @@ function WidgetBody({
         <>
           <p className={LABEL}>{widget.label}</p>
           <p className="mt-1.5">
-            <CyclingWord words={widget.words} reduced={reduced} play={play} />
+            <CyclingWord
+              words={widget.words}
+              reduced={reduced}
+              play={play && loop}
+            />
           </p>
         </>
       );
@@ -262,16 +268,19 @@ function WidgetBody({
 /**
  * Floating glass widget on a loan card (sample illustration). Hidden by default;
  * `active` (card hovered with a fine pointer, or keyboard focus inside it) shows
- * it. Positioned by the card.
+ * it. Positioned by the card. `loop={false}` keeps the cycling word on its first
+ * word (for widgets that stay on screen, like the loan page hero).
  */
 export function LoanWidget({
   widget,
   reduced,
   active,
+  loop = true,
 }: {
   widget: LoanCardWidget;
   reduced: boolean;
   active: boolean;
+  loop?: boolean;
 }) {
   return (
     <m.div
@@ -281,7 +290,12 @@ export function LoanWidget({
       variants={widgetVariants(reduced)}
       className="rounded-[20px] border border-gold-line bg-[rgba(16,16,19,0.72)] px-4 py-3.5 shadow-[inset_0_1px_0_rgba(251,245,228,0.07)] backdrop-blur-[10px]"
     >
-      <WidgetBody widget={widget} reduced={reduced} play={active} />
+      <WidgetBody
+        widget={widget}
+        reduced={reduced}
+        play={active}
+        loop={loop}
+      />
     </m.div>
   );
 }

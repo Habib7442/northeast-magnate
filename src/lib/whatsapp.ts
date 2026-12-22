@@ -10,15 +10,17 @@ export function normalizeWhatsappNumber(raw: string): string | null {
 }
 
 /**
- * wa.me link with the prefilled message from CONTENT.md.
+ * wa.me link with a prefilled message (default: the one from CONTENT.md).
+ * {page} in the template is replaced with the page title.
  * Falls back to wa.me without a number (opens WhatsApp's own picker)
  * while the real number is still a placeholder.
  */
-export function whatsappHref(pageTitle: string): string {
+export function whatsappHref(
+  pageTitle: string,
+  template: string = contact.whatsappPrefill,
+): string {
   const number = normalizeWhatsappNumber(contact.whatsapp);
-  const text = encodeURIComponent(
-    contact.whatsappPrefill.replace("{page}", pageTitle),
-  );
+  const text = encodeURIComponent(template.replace("{page}", pageTitle));
   return number
     ? `https://wa.me/${number}?text=${text}`
     : `https://wa.me/?text=${text}`;

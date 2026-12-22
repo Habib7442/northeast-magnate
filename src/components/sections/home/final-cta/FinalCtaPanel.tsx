@@ -24,8 +24,15 @@ const CONTENT_DELAY = 0.45;
  * line at the top centre and a soft radial wash under it. On enter, once: the
  * line scales in from the centre, the wash fades in, then the mark, title, text,
  * buttons and phone fade and rise one after another (0.08s).
+ * `ctaHref` overrides the call-back link (loan pages use their own #enquire form).
  */
-export function FinalCtaPanel() {
+export function FinalCtaPanel({
+  ctaHref = finalCta.primaryCta.href,
+  whatsappPrefill,
+}: {
+  ctaHref?: string;
+  whatsappPrefill?: string;
+}) {
   const reduced = useReducedMotion() ?? false;
   const tel = telHref(contact.phone);
   const timing = (t: Transition): Transition => (reduced ? { duration: 0 } : t);
@@ -113,11 +120,13 @@ export function FinalCtaPanel() {
           variants={item}
           className="mt-9 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:justify-center"
         >
-          <ButtonLink href={finalCta.primaryCta.href}>
+          <ButtonLink href={ctaHref}>
             {finalCta.primaryCta.label}{" "}
             <ArrowRight size={18} strokeWidth={1.5} />
           </ButtonLink>
-          <WhatsAppLink className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-gold-line bg-ink-950/60 px-6 py-3 font-semibold text-text-hi transition-colors duration-300 hover:border-gold-500/40">
+          <WhatsAppLink
+            prefill={whatsappPrefill}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-gold-line bg-ink-950/60 px-6 py-3 font-semibold text-text-hi transition-colors duration-300 hover:border-gold-500/40">
             <WhatsAppIcon /> {finalCta.secondaryCta.label}
           </WhatsAppLink>
         </m.div>
