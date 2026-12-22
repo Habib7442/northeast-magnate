@@ -38,7 +38,7 @@ export default async function ContactPage() {
       <JsonLd data={localBusinessSchema(site, settings)} />
       <ContactHero settings={settings} />
       <ContactForm settings={settings} />
-      <OfficeMap embedUrl={settings.mapEmbedUrl} />
+      <OfficeMap embedUrl={settings.mapEmbedUrl} mapUrl={settings.mapUrl} />
       <Faq items={contactPage.faq} whatsappPrefill={contactPage.whatsappPrefill} />
     </>
   );

@@ -1394,6 +1394,7 @@ export const contactPage = {
   map: {
     label: "Office location map",
     button: "Show map",
+    external: "Open in Google Maps",
     iframeTitle: "Map showing the Northeast Magnate office in Silchar, Assam",
   },
   faq: [

@@ -400,7 +400,7 @@ Every loan page's copy is unique; don't reuse sentences between pages.
 - Photo chip: office hours · OPEN NOW / CLOSED
 - Form: loan type optional, extra option "General question"
 - Office card: Visit the office · ADDRESS · OFFICE HOURS · Get directions · "Have a complaint? Reach our grievance officer:" (name · email) · How we handle complaints →
-- Map: Show map (Google Maps loads only after the click)
+- Map: Show map (Google Maps loads only after the click) · then "Open in Google Maps" stays on the frame
 - FAQ:
   - **Where is your office?** Our office is in Silchar, Assam. The address, office hours and a directions link are on this page. Please call before you visit, so the right person is there to meet you.
   - **Can you visit me instead?** Often, yes. Our team can meet you at your home, shop or office in and around Silchar. If you're further away, call us and we'll tell you what's possible.

@@ -131,6 +131,10 @@ export function EnquiryForm({
         if (!prefill || prefill === prev.enquiryPrefill) return;
         setLoanType(prefill.loan);
         setAmount(groupIndian(prefill.amount));
+        // The new values replace whatever was flagged; other fields keep their errors.
+        setErrors((e) => ({ ...e, loanType: undefined, amount: undefined }));
+        // A new calculation is a new enquiry: reopen the form if it was already sent.
+        setSentTo(null);
       }),
     [],
   );

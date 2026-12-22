@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { coverageCities, contactPage } from "@/content/site";
 import projection from "@/content/ne-map.json";
 
@@ -19,8 +19,12 @@ const pin = office
  * asks: first a static dark placeholder (the dotted NE map, a gold pin, "Show
  * map"); on click, the Google Maps iframe. The dark style (CSS filter) goes on
  * the wrapper only once the iframe has loaded; the iframe fades in.
+ *
+ * An iframe's load event fires even when Google refuses or fails to draw the
+ * map (blocked, offline, CSP), and onError never fires for that. So once the map
+ * is requested, an "Open in Google Maps" link stays on the frame for good.
  */
-export function OfficeMap({ embedUrl }: { embedUrl: string }) {
+export function OfficeMap({ embedUrl, mapUrl }: { embedUrl: string; mapUrl: string }) {
   const { map } = contactPage;
   const [show, setShow] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -75,6 +79,18 @@ export function OfficeMap({ embedUrl }: { embedUrl: string }) {
                 className={`size-full border-0 transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"}`}
               />
             </div>
+          )}
+
+          {show && (
+            <a
+              href={mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute right-4 bottom-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-gold-line bg-ink-950/85 px-5 py-2.5 text-sm font-semibold text-text-hi transition-colors duration-300 hover:border-gold-500/40"
+            >
+              {map.external} <ArrowUpRight size={16} strokeWidth={1.5} />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
           )}
         </div>
       </div>

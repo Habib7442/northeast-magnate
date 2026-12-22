@@ -10,7 +10,13 @@ import { useEffect } from "react";
  */
 export function ScrollToHash() {
   useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1));
+    const raw = window.location.hash.slice(1);
+    let id = raw;
+    try {
+      id = decodeURIComponent(raw);
+    } catch {
+      // Malformed percent sequence: use the hash as written.
+    }
     if (id) document.getElementById(id)?.scrollIntoView({ block: "start" });
   }, []);
   return null;
