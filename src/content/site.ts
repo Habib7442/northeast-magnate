@@ -81,20 +81,25 @@ export const companyDetails = {
   ] satisfies readonly OpeningHours[],
 } as const;
 
-export type NavItem = { label: string; href: string };
+/** `more`: under 1280px these move into the header's "More" dropdown. */
+export type NavItem = { label: string; href: string; more?: boolean };
 
 export const nav: readonly NavItem[] = [
+  { label: "Home", href: "/" },
   { label: "Loans", href: "/loans" },
-  { label: "How it works", href: "/#how-it-works" },
   { label: "EMI Calculator", href: "/emi-calculator" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Free Consultation", href: "/free-consultation" },
+  { label: "FAQ", href: "/faq" },
+  { label: "About", href: "/about", more: true },
+  { label: "Contact", href: "/contact", more: true },
 ];
 
 export const navActions = {
+  /** In the footer and on /login only (not in the main nav). */
   track: { label: "Track my loan", href: "/track" },
-  login: { label: "Login", href: "/login" },
-  callBack: { label: "Get a call back", href: "/#enquire" },
+  login: { label: "Login / Register", href: "/login" },
+  consult: { label: "Book free consultation", href: "/free-consultation" },
+  more: "More",
 } as const;
 
 /** Name split so the accent word can be set in italic gold ("Construction *Equipment* Loan"). */
@@ -378,7 +383,7 @@ export const loanCardWidgets: Record<string, LoanCardWidget> = {
 export const loanHelpCard = {
   title: { before: "Not sure", accent: "which", after: "loan?" },
   line: "Tell us your need. We'll suggest the right one.",
-  cta: { label: "Get a free call back", href: "/#enquire" },
+  cta: { label: "Book free consultation", href: "/free-consultation" },
 } as const;
 
 export const footer = {
@@ -391,8 +396,10 @@ export const footer = {
       { label: "About", href: "/about" },
       { label: "How it works", href: "/#how-it-works" },
       { label: "EMI Calculator", href: "/emi-calculator" },
+      { label: "Free consultation", href: "/free-consultation" },
+      { label: "FAQ", href: "/faq" },
       { label: "Track my loan", href: "/track" },
-      { label: "Login", href: "/login" },
+      { label: "Login / Register", href: "/login" },
       { label: "Contact", href: "/contact" },
     ],
     /** After the eight loan types in the Loans column. */
@@ -415,7 +422,7 @@ export const seo = {
       "Home, business, personal and property loans from top banks. We compare lenders, handle your documents and follow up until disbursal.",
   },
   emiCalculator: {
-    title: "EMI Calculator",
+    title: "EMI Calculator for Home, Personal & Business Loans",
     description:
       "Work out your monthly EMI, total interest and yearly repayment for a home, personal, business, car or property loan. Free, instant, no sign-up.",
   },
@@ -430,7 +437,7 @@ export const hero = {
     line2: { plain: "your life", accent: "upward." },
   },
   sub: "We compare banks for you, prepare your file, and follow up until the money reaches your account. Across Assam and the Northeast.",
-  primaryCta: { label: "Get a free call back", href: "/#enquire" },
+  primaryCta: { label: "Book free consultation", href: "/free-consultation" },
   secondaryCta: { label: "Talk on WhatsApp" },
   /** Static row of quick links under the buttons. */
   links: [
@@ -475,7 +482,7 @@ export const howItWorks = {
     done: 3,
     status: "Home Loan · File submitted to bank",
   },
-  primaryCta: { label: "Get a free call back", href: "/#enquire" },
+  primaryCta: { label: "Book free consultation", href: "/free-consultation" },
   secondaryCta: { label: "Talk on WhatsApp" },
 } as const;
 
@@ -610,7 +617,7 @@ export const emiCalculator = {
       balance: "Balance",
     },
   },
-  cta: { label: "Get a free call back", href: "/#enquire" },
+  cta: { label: "Book free consultation", href: "/free-consultation" },
   disclaimer:
     "This is only an estimate. Your final EMI depends on the bank's approval, your profile and the rate offered.",
 } as const;
@@ -778,7 +785,7 @@ export const faq = {
 export const finalCta = {
   title: { before: "Ready to take the", accent: "next step?" },
   sub: "Talk to a real person today. No pressure, no hidden surprises.",
-  primaryCta: { label: "Get a free call back", href: "/#enquire" },
+  primaryCta: { label: "Book free consultation", href: "/free-consultation" },
   secondaryCta: { label: "Talk on WhatsApp" },
   phoneLabel: "Or call us",
   wordmark: "NORTHEAST MAGNATE",
@@ -848,7 +855,7 @@ export type LoanPage = {
 /** Template strings shared by every loan page. {loan} is the loan's name. */
 export const loanPageCopy = {
   breadcrumbRoot: { label: "Loans", href: "/loans" },
-  primaryCta: { label: "Get a free call back", href: "#enquire" },
+  primaryCta: { label: "Book free consultation", href: "/free-consultation" },
   secondaryCta: { label: "Talk on WhatsApp" },
   whatsappPrefill:
     "Hi Northeast Magnate, I'd like help with a {loan}. (From: {page})",
@@ -868,7 +875,7 @@ export const loanPageCopy = {
   },
   steps: { label: "HOW IT WORKS" },
   enquiry: {
-    label: "GET A CALL BACK",
+    label: "FREE CONSULTATION",
     title: "Get help with your {loan}",
   },
   otherLoans: { label: "OTHER LOANS" },
@@ -1799,7 +1806,7 @@ export const aboutPage = {
   hero: {
     headline: { before: "We serve", accent: "mankind.", after: "One family at a time." },
     sub: "Northeast Magnate was started in 2025 with a simple idea: getting a loan should feel like having someone on your side, not like a fight with paperwork.",
-    primaryCta: { label: "Get a free call back", href: "/#enquire" },
+    primaryCta: { label: "Book free consultation", href: "/free-consultation" },
     secondaryCta: { label: "Talk on WhatsApp" },
     chip: "EST. 2025 · SILCHAR, ASSAM",
     imageAlt: "A Northeast Magnate advisor",
@@ -1944,7 +1951,7 @@ export const loansOverview = {
     label: "ALL LOANS",
     headline: { before: "Find the right loan for your", accent: "next step." },
     sub: "Eight kinds of loans, help with the one you already have, and one advisor who does the running around for you.",
-    primaryCta: { label: "Get a free call back", href: "/#enquire" },
+    primaryCta: { label: "Book free consultation", href: "/free-consultation" },
     secondaryCta: { label: "Talk on WhatsApp" },
   },
   grid: { title: "All loans" },
@@ -2021,7 +2028,7 @@ export const loansOverview = {
   },
   help: {
     title: "Still deciding? Tell us your situation in one message and we'll suggest the right loan.",
-    primaryCta: { label: "Get a free call back", href: "/#enquire" },
+    primaryCta: { label: "Book free consultation", href: "/free-consultation" },
     secondaryCta: { label: "Talk on WhatsApp" },
   },
   whatsappPrefill:
@@ -2090,3 +2097,224 @@ export const enquiryForm = {
     amount: "Please enter an amount up to ₹50 crore, or leave it empty.",
   },
 } as const;
+
+/* ───────────────────────── Free consultation (/free-consultation) ───────────────────────── */
+
+/** Time slots offered for appointments (values are stored in enquiries.preferred_slot). */
+export const consultationSlots = [
+  { value: "10-12", label: "10–12" },
+  { value: "12-14", label: "12–2" },
+  { value: "14-16", label: "2–4" },
+  { value: "16-19", label: "4–7" },
+] as const;
+
+/** How the appointment happens (values are stored in enquiries.meeting_type). */
+export const meetingTypes = [
+  { value: "phone", label: "Phone call" },
+  { value: "office", label: "Office visit" },
+  { value: "visit", label: "Home/shop visit" },
+] as const;
+
+export const freeConsultationPage = {
+  path: "/free-consultation",
+  seo: {
+    title: "Free Loan Consultation | Book a Call or Appointment | Northeast Magnate",
+    description:
+      "Talk to a loan expert for free. Ask us to call you now, or book a time that suits you: phone, office visit or a visit to your home or shop. No charges, no obligation.",
+  },
+  hero: {
+    label: "FREE CONSULTATION",
+    title: { before: "Talk to a loan expert,", accent: "free." },
+    sub: "Book a time that suits you, or ask us to call you right away. No charges, no obligation.",
+  },
+  tabs: {
+    label: "How would you like to talk?",
+    callback: "Call me now",
+    appointment: "Book an appointment",
+  },
+  next: {
+    title: "What happens next",
+    steps: [
+      "We confirm your booking on WhatsApp or by call.",
+      "A loan expert talks to you about your needs.",
+      "We suggest the best options. No charges.",
+    ],
+  },
+  whatsappPrefill:
+    "Hi Northeast Magnate, I'd like a free consultation. (From: {page})",
+} as const;
+
+/** The instant "Call me now" and "Book an appointment" forms. */
+export const consultationForm = {
+  fields: {
+    name: "Full name",
+    mobile: "Mobile number",
+    loanType: "Loan type",
+    date: "Preferred date",
+    slot: "Preferred time slot",
+    meeting: "Meeting type",
+    message: "Details / message",
+  },
+  optional: "Optional",
+  placeholders: {
+    loanType: "Choose a loan",
+    message: "Anything you'd like us to know before we talk",
+  },
+  dateHint: "Next 14 days. We're closed on Sundays.",
+  submit: { callback: "Request a call back", appointment: "Book appointment" },
+  sending: "Sending…",
+  success: {
+    title: "Thank you, {firstName}!",
+    body: "Your request is received. We'll contact you soon.",
+    cta: "Message us on WhatsApp",
+  },
+  errors: {
+    date: "Please choose a date in the next 14 days (not a Sunday).",
+    slot: "Please choose a time slot.",
+    meeting: "Please choose how you'd like to meet.",
+    verify: "Please wait a moment while we check you're not a robot, then try again.",
+    rateLimited: "You've sent a few requests already. Please try again in a few minutes, or message us on WhatsApp.",
+    failed: "Something went wrong and your request wasn't sent. Please try again, or message us on WhatsApp.",
+  },
+} as const;
+
+/** Home: the compact consultation band just before the FAQ. */
+export const consultationBand = {
+  label: "FREE CONSULTATION",
+  title: { before: "Not sure where to start? Talk to us,", accent: "free." },
+  line: "Leave your name and number, and a loan expert will call you back. No charges, no obligation.",
+  appointmentLink: { label: "Prefer a fixed time? Book an appointment", href: "/free-consultation?mode=appointment" },
+} as const;
+
+/** The "Not sure which loan?" dialog on the loan cards. */
+export const consultationDialog = {
+  title: { before: "Talk to a loan expert,", accent: "free." },
+  line: "Tell us your name and number. We'll call you and suggest the right loan.",
+  close: "Close",
+} as const;
+
+/* ───────────────────────── FAQ page (/faq) ───────────────────────── */
+
+const allFaqItems: readonly FaqItem[] = [
+  ...faq.items,
+  ...contactPage.faq,
+  ...loansOverview.faq,
+];
+
+/** Picks an approved question by its exact text (so answers live in one place). */
+function pickFaq(question: string): FaqItem {
+  const item = allFaqItems.find((i) => i.question === question);
+  if (!item) throw new Error(`FAQ question not found: ${question}`);
+  return item;
+}
+
+export const faqPage = {
+  seo: {
+    title: "Loan FAQs | Fees, Documents, Approval & Privacy | Northeast Magnate",
+    description:
+      "Straight answers about how Northeast Magnate works: fees, documents, how long loans take, credit scores and how we keep your information safe.",
+  },
+  hero: {
+    label: "FAQ",
+    title: { before: "Questions,", accent: "answered." },
+    sub: "Plain answers about how we work. Can't find yours? Ask us on WhatsApp or book a free consultation.",
+  },
+  groups: [
+    {
+      id: "general",
+      title: "General",
+      items: [
+        pickFaq("Are you a bank?"),
+        pickFaq("Do I have to pay you?"),
+        pickFaq("Can you guarantee my loan will be approved?"),
+        pickFaq("Do you work outside Silchar?"),
+        pickFaq("Where is your office?"),
+        pickFaq("Can you visit me instead?"),
+      ],
+    },
+    {
+      id: "documents",
+      title: "Documents",
+      items: [
+        pickFaq("What documents will I need?"),
+        pickFaq("What should I keep ready before calling?"),
+      ],
+    },
+    {
+      id: "loans",
+      title: "Loans",
+      items: [
+        pickFaq("How long does it take?"),
+        pickFaq("I was rejected by a bank before. Can you still help?"),
+        pickFaq("Can I apply for more than one loan?"),
+        pickFaq("What's the difference between a home loan and a loan against property?"),
+        pickFaq("How do I know which bank is best for me?"),
+      ],
+    },
+    {
+      id: "privacy",
+      title: "Privacy",
+      items: [
+        pickFaq("Is my information safe?"),
+        pickFaq("Does checking my options affect my credit score?"),
+      ],
+    },
+  ],
+  whatsappPrefill: "Hi Northeast Magnate, I have a question. (From: {page})",
+} as const;
+
+/* ───────────────────────── EMI calculator page (/emi-calculator) ───────────────────────── */
+
+export const emiPage = {
+  explainer: {
+    label: "HOW EMI WORKS",
+    title: { before: "Your EMI,", accent: "in plain words." },
+    points: [
+      {
+        title: "One fixed amount every month",
+        body: "EMI means Equated Monthly Instalment. It's the same amount you pay the bank every month until the loan is fully repaid.",
+      },
+      {
+        title: "Part interest, part loan",
+        body: "Each EMI pays some interest and some of the loan itself. In the early years most of it goes to interest; later, most of it reduces the loan.",
+      },
+      {
+        title: "Three things decide it",
+        body: "The loan amount, the interest rate and the tenure (how many years). A longer tenure lowers the EMI but you pay more interest in total.",
+      },
+    ],
+    note: "The calculator gives an estimate. Your bank's final rate and charges decide the real EMI, and we'll confirm them before you apply.",
+  },
+  faq: [
+    {
+      question: "Is the EMI from the calculator final?",
+      answer:
+        "No, it's an estimate. The real EMI depends on the interest rate the bank offers you, which depends on your income, credit history and the loan type. We'll tell you the actual figure before you apply.",
+    },
+    {
+      question: "Should I choose a longer or shorter tenure?",
+      answer:
+        "A longer tenure gives a smaller EMI, which is easier each month, but you pay more interest overall. A shorter tenure costs less in total but needs a bigger EMI. Pick an EMI you can pay comfortably even in a tight month.",
+    },
+    {
+      question: "How much EMI can I afford?",
+      answer:
+        "Banks usually want your total EMIs, including any loans you already pay, to stay within a part of your monthly income. The limit differs by bank and income, so talk to us and we'll tell you what fits.",
+    },
+    {
+      question: "Can I reduce my EMI later?",
+      answer:
+        "Often, yes. You can pay part of the loan early, or move your loan to a lender with a lower rate. See our existing loan page, or ask us what's possible for your loan.",
+    },
+  ] as const satisfies readonly FaqItem[],
+  whatsappPrefill: "Hi Northeast Magnate, I used the EMI calculator and have a question. (From: {page})",
+} as const;
+
+/** Link to the free-consultation page, with the loan preselected when known. */
+export function consultationHref(loan?: string, mode?: "appointment"): string {
+  const params = new URLSearchParams();
+  if (mode) params.set("mode", mode);
+  if (loan) params.set("loan", loan);
+  const query = params.toString();
+  return `${freeConsultationPage.path}${query ? `?${query}` : ""}`;
+}

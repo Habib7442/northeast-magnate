@@ -75,11 +75,11 @@ Loan types and cities are **placeholders until the client confirms**. Keep them 
 ### 6.1 Public website
 
 **F1. Home page**: full section list and layout in DESIGN.md §6. Must include:
-- Hero with primary CTA "Get a free call back" (opens the enquiry form in a glass dialog / scrolls to the form) and secondary "Talk on WhatsApp".
+- Hero with primary CTA "Book free consultation" (opens the enquiry form in a glass dialog / scrolls to the form) and secondary "Talk on WhatsApp".
 - Header: a small "Track my loan" text link (→ `/track`) for existing customers. Not a main CTA.
 - Loan types, how it works, EMI calculator, why choose us, lender partners, proof, coverage map, FAQ, final CTA.
 
-**F2. Loan type pages** (one template, seven pages), each with:
+**F2. Loan type pages** (one template, eight pages, plus the existing-loan takeover page), each with:
 - Hero with loan name, one-line promise, and CTA.
 - Who it's for (3–4 profiles: salaried, self-employed, business owner, etc.).
 - Document checklist, with tabs for salaried vs self-employed.
@@ -135,7 +135,7 @@ No sign-up, no SMS OTP. Customers get access in one of two free ways.
 **T3. `/track` landing page**
 - Short explanation: "Already working with us? Open the tracking link your advisor sent on WhatsApp, or continue with Google."
 - Google button + "Didn't get a link? Message us on WhatsApp" button.
-- Visitors who aren't customers yet see a clear "New here? Get a free call back" link to the enquiry form.
+- Visitors who aren't customers yet see a clear "New here? Book free consultation" link to the enquiry form.
 
 **T4. Application view (`/track/view`)**
 - Header: loan type, requested amount, lender (if assigned), assigned advisor's first name with Call and WhatsApp buttons.

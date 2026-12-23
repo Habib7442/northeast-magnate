@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import {
+  consultationHref,
   existingLoanPage as page,
   loanPageCopy,
   type ExistingLoanTab,
@@ -54,7 +55,7 @@ export default function ExistingLoanPage({ searchParams }: PageProps<"/loans/exi
       <Suspense fallback={<LoanHeroSkeleton />}>
         <ExistingLoanContent searchParams={searchParams} />
       </Suspense>
-      <FinalCta ctaHref={loanPageCopy.primaryCta.href} />
+      <FinalCta ctaHref={consultationHref()} />
     </>
   );
 }

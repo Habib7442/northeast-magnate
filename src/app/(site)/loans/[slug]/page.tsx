@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import {
   brand,
-  contact,
+  consultationHref,
   footer,
   isPlaceholder,
   loanName,
@@ -12,6 +12,7 @@ import {
   loanTypes,
 } from "@/content/site";
 import { publicEnv } from "@/lib/env";
+import { getSiteSettings } from "@/lib/settings";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Faq } from "@/components/sections/home/faq/Faq";
 import { FinalCta } from "@/components/sections/home/final-cta/FinalCta";
@@ -107,7 +108,10 @@ export default function LoanPage({ params }: PageProps<"/loans/[slug]">) {
 
 /** Structured data, hero, who it's for, documents. */
 async function LoanTop({ params }: { params: Params }) {
-  const { loan, page, slug, name, whatsappPrefill } = await loadLoan(params);
+  const [{ loan, page, slug, name, whatsappPrefill }, settings] = await Promise.all([
+    loadLoan(params),
+    getSiteSettings(),
+  ]);
   const site = publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
   const url = `${site}/loans/${slug}`;
 
@@ -140,7 +144,7 @@ async function LoanTop({ params }: { params: Params }) {
     url: `${site}/`,
     logo: `${site}/brand/mark.png`,
     image: `${site}/brand/mark.png`,
-    ...(isPlaceholder(contact.phone) ? {} : { telephone: contact.phone }),
+    ...(isPlaceholder(settings.phone) ? {} : { telephone: settings.phone }),
     address: {
       "@type": "PostalAddress",
       addressLocality: brand.city,
@@ -191,7 +195,7 @@ async function LoanBottom({ params }: { params: Params }) {
       <Faq items={page.faq} whatsappPrefill={whatsappPrefill} />
       <LoanEnquiry slug={slug} formName={name.toLowerCase()} />
       <OtherLoans current={slug} related={page.related} />
-      <FinalCta ctaHref={loanPageCopy.primaryCta.href} whatsappPrefill={whatsappPrefill} />
+      <FinalCta ctaHref={consultationHref(slug)} whatsappPrefill={whatsappPrefill} />
     </>
   );
 }

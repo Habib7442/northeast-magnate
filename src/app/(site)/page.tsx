@@ -3,6 +3,7 @@ import { LoanTypes } from "@/components/sections/home/loan-types/LoanTypes";
 import { HowItWorks } from "@/components/sections/home/how-it-works/HowItWorks";
 import { EmiSection } from "@/components/sections/home/emi/EmiSection";
 import { WhyUs } from "@/components/sections/home/why-us/WhyUs";
+import { ConsultationBand } from "@/components/sections/home/consultation/ConsultationBand";
 import { Faq } from "@/components/sections/home/faq/Faq";
 import { FinalCta } from "@/components/sections/home/final-cta/FinalCta";
 
@@ -15,6 +16,7 @@ export default function HomePage() {
       <HowItWorks />
       <EmiSection />
       <WhyUs />
+      <ConsultationBand />
       <Faq />
       <FinalCta />
     </>

@@ -6,7 +6,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { FaqAccordion } from "./FaqAccordion";
 
 /** FAQPage structured data, built from the same questions and answers. */
-function FaqSchema({ items }: { items: readonly FaqItem[] }) {
+export function FaqSchema({ items }: { items: readonly FaqItem[] }) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",

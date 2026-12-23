@@ -1,22 +1,27 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowRight, Menu } from "lucide-react";
 import { nav, navActions } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { useUiStore } from "@/stores/ui";
 import { Logo } from "@/components/brand/Logo";
-import { LiveClock } from "@/components/brand/LiveClock";
 import { ButtonLink } from "@/components/ui/Button";
 import { MobileMenu } from "./MobileMenu";
+import { NavMore } from "./NavMore";
 
 const SOLID_AFTER = 20;
 
-/** Nav links (and "Track my loan"): Manrope 15px; hover turns them gold-100 and
- *  draws a 1px underline from left to right (.link-underline, CSS only). */
+/** Nav links: Manrope 14–15px; hover turns them gold-100 and draws a 1px
+ *  underline from left to right (.link-underline, CSS only). */
 const NAV_LINK =
-  "link-underline py-1 text-[15px] font-medium whitespace-nowrap text-text-md transition-colors duration-300 hover:text-gold-100 focus-visible:text-gold-100";
+  "link-underline py-1 text-[14px] font-medium whitespace-nowrap text-text-md transition-colors duration-300 hover:text-gold-100 focus-visible:text-gold-100 aria-[current=page]:text-gold-100 min-[1440px]:text-[15px]";
+
+/** About and Contact: in the bar from 1440px, in the "More" dropdown below it
+ *  (with the larger logo, all seven links only fit from 1440px without wrapping). */
+const moreItems = nav.filter((item) => item.more);
 
 /**
  * Always visible: 64px tall on phones, 72px from lg (--header-h). Transparent at the very top; past 20px it gets a solid ink
@@ -27,6 +32,7 @@ export function Header() {
   const [solid, setSolid] = useState(false);
   const menuOpen = useUiStore((s) => s.menuOpen);
   const setMenuOpen = useUiStore((s) => s.setMenuOpen);
+  const pathname = usePathname();
 
   useEffect(() => {
     const update = () => setSolid(window.scrollY > SOLID_AFTER);
@@ -45,36 +51,47 @@ export function Header() {
             solid ? "opacity-100" : "opacity-0",
           )}
         />
-        <div className="site-container relative flex h-[var(--header-h)] items-center justify-between gap-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-          <Logo className="lg:[&>span]:hidden xl:[&>span]:flex" />
+        <div className="site-container relative flex h-[var(--header-h)] items-center justify-between gap-5">
+          <Logo wordClassName="lg:max-xl:hidden" />
 
           <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-7">
+            <ul className="flex items-center gap-5">
               {nav.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className={NAV_LINK}>
+                <li key={item.href} className={item.more ? "hidden min-[1440px]:block" : undefined}>
+                  <Link
+                    href={item.href}
+                    aria-current={item.href === pathname ? "page" : undefined}
+                    className={NAV_LINK}
+                  >
                     {item.label}
                   </Link>
                 </li>
               ))}
+              <li className="min-[1440px]:hidden">
+                <NavMore
+                  label={navActions.more}
+                  items={moreItems}
+                  linkClassName={NAV_LINK}
+                  activeHref={pathname}
+                />
+              </li>
             </ul>
           </nav>
 
-          <div className="hidden items-center justify-end gap-5 lg:flex">
-            <LiveClock className="hidden min-[1440px]:block" />
-            <span aria-hidden className="h-4 w-px bg-gold-line" />
-            <Link href={navActions.track.href} className={NAV_LINK}>
-              {navActions.track.label}
-            </Link>
-            <Link href={navActions.login.href} className={NAV_LINK}>
+          <div className="hidden shrink-0 items-center justify-end gap-5 lg:flex">
+            <Link
+              href={navActions.login.href}
+              aria-current={navActions.login.href === pathname ? "page" : undefined}
+              className={NAV_LINK}
+            >
               {navActions.login.label}
             </Link>
             <ButtonLink
-              href={navActions.callBack.href}
+              href={navActions.consult.href}
               size="sm"
-              className="h-10 min-h-10 px-[18px] py-0 text-[14px] font-medium"
+              className="h-10 min-h-10 px-[18px] py-0 text-[14px] font-medium whitespace-nowrap"
             >
-              {navActions.callBack.label}
+              {navActions.consult.label}
               <ArrowRight size={14} strokeWidth={1.5} className="transition-transform duration-300 group-hover/btn:translate-x-0.5" />
             </ButtonLink>
           </div>

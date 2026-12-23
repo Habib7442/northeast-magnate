@@ -175,7 +175,7 @@ export function LoanTypesGrid({ cta }: { cta: string }) {
         id="loan-cards"
         // The row scrolls horizontally on phones; layout animations must account for it.
         layoutScroll
-        className="no-scrollbar relative -mx-[var(--gutter)] mt-8 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-5 overflow-x-auto px-[var(--gutter)] md:mx-0 md:mt-10 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-3"
+        className="no-scrollbar relative -mx-[var(--gutter)] mt-8 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-5 overflow-x-auto md:gap-6 px-[var(--gutter)] md:mx-0 md:mt-10 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-3"
         initial="hidden"
         whileInView="show"
         // Reveal once the list's top is 15% up from the bottom of the viewport. A

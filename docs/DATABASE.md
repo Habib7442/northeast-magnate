@@ -101,7 +101,15 @@ create table enquiries (
   city text,
   loan_type loan_type,
   approx_amount numeric(14,2),
-  preferred_time text,
+  preferred_time text,                  -- loan-page form: Morning | Afternoon | Evening
+  -- callback ("Call me now") | appointment ("Book an appointment") | application (loan-page form) | general (contact page)
+  enquiry_type text not null default 'general'
+    check (enquiry_type in ('callback','appointment','application','general')),
+  preferred_date date,                  -- appointments: next 14 days, never a Sunday (checked by the API)
+  preferred_slot text                   -- appointments: '10-12' | '12-14' | '14-16' | '16-19' (IST)
+    check (preferred_slot is null or preferred_slot in ('10-12','12-14','14-16','16-19')),
+  meeting_type text                     -- appointments: 'phone' | 'office' | 'visit' (home/shop)
+    check (meeting_type is null or meeting_type in ('phone','office','visit')),
   message text,
   page_path text,
   utm jsonb,
@@ -109,8 +117,13 @@ create table enquiries (
   ip_hash text,
   status text not null default 'new',   -- new | contacted | converted | spam
   converted_customer_id uuid references customers(id),
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  check (enquiry_type <> 'appointment'
+         or (preferred_date is not null and preferred_slot is not null and meeting_type is not null))
 );
+create index enquiries_type_status_idx on enquiries (enquiry_type, status, created_at desc);
+create index enquiries_appointment_date_idx on enquiries (preferred_date) where enquiry_type = 'appointment';
+-- Migration: supabase/migrations/20261223120000_enquiries_consultation_fields.sql
 
 -- Lenders (banks / NBFCs)
 create table lenders (

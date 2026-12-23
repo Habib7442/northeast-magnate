@@ -8,7 +8,7 @@ import { LoanTypesGrid } from "@/components/sections/home/loan-types/LoanTypesGr
 export function LoansGrid() {
   return (
     <section aria-labelledby="all-loans-title" className="bg-ink-950 pb-[clamp(80px,12vh,160px)]">
-      <div className="site-container">
+      <div className="site-container-wide">
         <h2 id="all-loans-title" className="sr-only">
           {loansOverview.grid.title}
         </h2>

@@ -1,5 +1,10 @@
 import { z } from "zod";
-import { enquiryForm } from "@/content/site";
+import {
+  consultationForm,
+  consultationSlots,
+  enquiryForm,
+  meetingTypes,
+} from "@/content/site";
 
 const { errors } = enquiryForm;
 
@@ -40,3 +45,96 @@ export const enquirySchema = z.object({
 
 export type EnquiryInput = z.input<typeof enquirySchema>;
 export type Enquiry = z.output<typeof enquirySchema>;
+
+/* ── Free consultation: "Call me now" and "Book an appointment" ── */
+
+/** Appointments can be booked from tomorrow up to this many days ahead. */
+export const APPOINTMENT_DAYS_AHEAD = 14;
+
+/** Today's date in India (YYYY-MM-DD), wherever the code runs. */
+export function todayInIndia(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
+
+/** Adds days to a YYYY-MM-DD date (calendar maths in UTC, so no DST surprises). */
+export function addDays(isoDate: string, days: number): string {
+  const d = new Date(`${isoDate}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+/** 0 = Sunday … 6 = Saturday, for a YYYY-MM-DD date. */
+export function weekday(isoDate: string): number {
+  return new Date(`${isoDate}T00:00:00Z`).getUTCDay();
+}
+
+/** Bookable dates: the next 14 days after today (India time), Sundays left out. */
+export function bookableDates(now: Date = new Date()): string[] {
+  const today = todayInIndia(now);
+  const dates: string[] = [];
+  for (let i = 1; i <= APPOINTMENT_DAYS_AHEAD; i++) {
+    const date = addDays(today, i);
+    if (weekday(date) !== 0) dates.push(date);
+  }
+  return dates;
+}
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const slotValues = consultationSlots.map((s) => s.value) as [string, ...string[]];
+const meetingValues = meetingTypes.map((m) => m.value) as [string, ...string[]];
+
+const consultationBase = {
+  name: enquirySchema.shape.name,
+  mobile: enquirySchema.shape.mobile,
+  /** Optional: "" means not chosen. */
+  loanType: z.string().max(40).optional(),
+  message: enquirySchema.shape.message,
+  consent: enquirySchema.shape.consent,
+};
+
+export const callbackSchema = z.object({
+  type: z.literal("callback"),
+  ...consultationBase,
+});
+
+export const appointmentSchema = z.object({
+  type: z.literal("appointment"),
+  ...consultationBase,
+  date: z
+    .string()
+    .regex(ISO_DATE, consultationForm.errors.date)
+    .refine((d) => bookableDates().includes(d), consultationForm.errors.date),
+  slot: z.enum(slotValues, { error: consultationForm.errors.slot }),
+  meeting: z.enum(meetingValues, { error: consultationForm.errors.meeting }),
+});
+
+export const consultationSchema = z.discriminatedUnion("type", [
+  callbackSchema,
+  appointmentSchema,
+]);
+
+export type ConsultationInput = z.input<typeof consultationSchema>;
+export type Consultation = z.output<typeof consultationSchema>;
+
+/**
+ * Body of POST /api/enquiry. One of the consultation forms or the loan-page
+ * enquiry form, plus the Turnstile token, the page it was sent from and a
+ * honeypot field that people never see (bots fill it in).
+ */
+export const enquiryRequestSchema = z.object({
+  form: z.discriminatedUnion("type", [
+    callbackSchema,
+    appointmentSchema,
+    z.object({ type: z.literal("application"), ...enquirySchema.shape }),
+  ]),
+  turnstileToken: z.string().max(4096).default(""),
+  pagePath: z.string().max(300).regex(/^\//).optional(),
+  website: z.string().max(200).optional(),
+});
+
+export type EnquiryRequest = z.input<typeof enquiryRequestSchema>;

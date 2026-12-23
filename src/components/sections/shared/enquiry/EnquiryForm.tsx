@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, Check, ChevronDown } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import {
+  consultationForm,
   coverageCities,
   enquiryForm as copy,
   enquiryLoanOptions,
@@ -11,8 +12,11 @@ import {
 import { WhatsAppIcon } from "@/components/brand/icons";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
 import { Button } from "@/components/ui/Button";
+import { FieldError, Label, Select, inputCls } from "@/components/forms/fields";
+import { Turnstile } from "@/components/forms/Turnstile";
 import { groupIndian } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { sendEnquiry } from "@/lib/enquiry-client";
 import { enquirySchema } from "@/lib/validators";
 import { useUiStore } from "@/stores/ui";
 
@@ -34,69 +38,15 @@ const CITY_OTHER = "__other";
 /** The eight loans, then the two takeovers (values are slugs / card ids). */
 const LOAN_OPTIONS = enquiryLoanOptions();
 
-const inputCls =
-  "h-12 w-full rounded-[12px] border border-gold-line bg-ink-950/60 px-4 text-[15px] text-text-hi transition-colors duration-300 placeholder:text-text-lo hover:border-gold-500/30 focus:border-gold-300/60 focus:outline-none focus-visible:outline-none aria-[invalid=true]:border-[rgba(214,120,110,0.6)]";
-
-function Label({
-  htmlFor,
-  children,
-  optional,
-}: {
-  htmlFor: string;
-  children: string;
-  optional?: boolean;
-}) {
-  return (
-    <label
-      htmlFor={htmlFor}
-      className="mb-2 flex items-baseline justify-between gap-3 text-[13px] text-text-md"
-    >
-      {children}
-      {optional && (
-        <span className="label text-[10px] text-text-lo">{copy.optional}</span>
-      )}
-    </label>
-  );
-}
-
-function FieldError({ id, message }: { id: string; message?: string }) {
-  if (!message) return null;
-  return (
-    <p id={id} className="mt-2 text-[13px] text-[#E3A59C]">
-      {message}
-    </p>
-  );
-}
-
-function Select({
-  className,
-  ...props
-}: React.ComponentProps<"select">) {
-  return (
-    <div className="relative">
-      <select
-        {...props}
-        className={cn(inputCls, "cursor-pointer appearance-none pr-11", className)}
-      />
-      <ChevronDown
-        aria-hidden
-        size={16}
-        strokeWidth={1.5}
-        className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-gold-300"
-      />
-    </div>
-  );
-}
-
 /**
  * Enquiry form (PRD F4, CONTENT.md "Enquiry form"). `loan` preselects the loan
  * type. Validates on submit with the shared Zod schema, shows errors under each
  * field and focuses the first invalid one. The EMI calculator on the same page
  * can prefill the loan type and amount (ui store).
  *
- * TODO(phase 6): POST to /api/enquiry (Turnstile + rate limit + server-side Zod +
- * insert into `enquiries`). Until that backend exists, a valid submit only shows
- * the thank-you state; nothing is sent or stored.
+ * A valid form is POSTed to /api/enquiry (type "application", or "general" for
+ * the contact page's "General question"), which validates again on the server,
+ * checks Turnstile and the rate limit, and inserts into `enquiries`.
  */
 export function EnquiryForm({
   loan = "",
@@ -124,6 +74,11 @@ export function EnquiryForm({
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [sentTo, setSentTo] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
+  const [token, setToken] = useState<string | null>(null);
+  const [resetKey, setResetKey] = useState(0);
+  const [website, setWebsite] = useState("");
 
   // Prefill from the EMI calculator's call-back button (each click sends a new value).
   useEffect(
@@ -154,8 +109,10 @@ export function EnquiryForm({
   const clear = (field: FieldName) =>
     errors[field] && setErrors((e) => ({ ...e, [field]: undefined }));
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (sending) return;
+    setSendError(null);
     const digits = amount.replace(/\D/g, "");
     // Built as plain data; the schema decides what's valid (consent must be true).
     const input = {
@@ -186,8 +143,16 @@ export function EnquiryForm({
       }
       return;
     }
-    // TODO(phase 6): send `result.data` to /api/enquiry with the Turnstile token.
     setErrors({});
+    setSending(true);
+    const sent = await sendEnquiry({ type: "application", ...result.data }, token, website);
+    setSending(false);
+    // A Turnstile token works once: get a fresh one for any retry.
+    setResetKey((k) => k + 1);
+    if (!sent.ok) {
+      setSendError(sent.message);
+      return;
+    }
     setSentTo(result.data.name.split(/\s+/)[0] ?? result.data.name);
   };
 
@@ -437,10 +402,28 @@ export function EnquiryForm({
         <FieldError id={errId("consent")} message={errors.consent} />
       </div>
 
-      <div className="md:col-span-2">
-        <Button type="submit" className="w-full sm:w-auto">
-          {copy.submit} <ArrowRight size={18} strokeWidth={1.5} />
-        </Button>
+      <div className="grid gap-4 md:col-span-2">
+        {/* Honeypot: hidden from people and screen readers; bots tend to fill it in. */}
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+          className="hidden"
+        />
+        <Turnstile onToken={setToken} resetKey={resetKey} />
+        <p aria-live="polite" className="empty:hidden text-[14px] text-[#E3A59C]">
+          {sendError}
+        </p>
+        <div>
+          <Button type="submit" className="w-full sm:w-auto" aria-disabled={sending}>
+            {sending ? consultationForm.sending : copy.submit}{" "}
+            <ArrowRight size={18} strokeWidth={1.5} aria-hidden />
+          </Button>
+        </div>
       </div>
     </form>
   );

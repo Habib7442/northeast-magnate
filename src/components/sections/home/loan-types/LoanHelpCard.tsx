@@ -1,9 +1,10 @@
 import { loanHelpCard } from "@/content/site";
 import { QuestionMarkArt } from "@/components/brand/loan-icons";
-import { ButtonLink } from "@/components/ui/Button";
+import { ConsultationDialog } from "@/components/sections/consultation/ConsultationDialog";
 
 /**
- * Last card in the loan grid, under every new-loan tab: not a loan, a call-back prompt.
+ * Last card in the loan grid, under every new-loan tab: not a loan, a call-back
+ * prompt. Its button opens the "Call me now" form in a dialog (no page change).
  * Same size and frame as a loan card, with no photo: ink-900, a soft gold radial
  * glow at the top and a thin line-art question mark.
  */
@@ -35,9 +36,9 @@ export function LoanHelpCard() {
             {loanHelpCard.line}
           </span>
         </h3>
-        <ButtonLink href={loanHelpCard.cta.href} size="sm" className="mt-5">
+        <ConsultationDialog size="sm" className="mt-5">
           {loanHelpCard.cta.label} <span aria-hidden>→</span>
-        </ButtonLink>
+        </ConsultationDialog>
       </div>
     </article>
   );

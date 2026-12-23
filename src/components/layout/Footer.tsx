@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { brand, contact, footer, loanName, loanTypes } from "@/content/site";
+import { brand, footer, loanName, loanTypes } from "@/content/site";
+import { getSiteSettings } from "@/lib/settings";
 import { telHref } from "@/lib/whatsapp";
 import { Logo } from "@/components/brand/Logo";
 import { LiveClock } from "@/components/brand/LiveClock";
@@ -20,15 +21,15 @@ function ColumnTitle({ children }: { children: string }) {
 const linkCls = "link-underline text-text-md transition-colors hover:text-text-hi";
 
 export async function Footer() {
-  const year = await getCurrentYear();
-  const tel = telHref(contact.phone);
+  const [year, settings] = await Promise.all([getCurrentYear(), getSiteSettings()]);
+  const tel = telHref(settings.phone);
 
   return (
     <footer className="relative border-t border-gold-line bg-ink-950 pt-20 pb-28 lg:pb-10">
       <div className="site-container">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <Logo showTagline />
+            <Logo size="footer" showTagline />
             <p className="mt-6 max-w-[34ch] body-s text-text-md">{footer.shortLine}</p>
           </div>
 
@@ -69,25 +70,27 @@ export async function Footer() {
               <li>
                 {tel ? (
                   <a href={tel} className={linkCls}>
-                    {contact.phone}
+                    {settings.phone}
                   </a>
                 ) : (
-                  <Placeholder value={contact.phone} />
+                  <Placeholder value={settings.phone} />
                 )}
               </li>
               <li>
-                <WhatsAppLink className={linkCls}>WhatsApp</WhatsAppLink>
+                <WhatsAppLink number={settings.whatsapp} className={linkCls}>
+                  WhatsApp
+                </WhatsAppLink>
               </li>
               <li>
-                <Placeholder value={contact.email} />
+                <Placeholder value={settings.email} />
               </li>
               <li>
                 <address className="not-italic">
-                  <Placeholder value={contact.address} />
+                  <Placeholder value={settings.address} />
                 </address>
               </li>
               <li className="text-text-lo">
-                <Placeholder value={contact.hours} />
+                <Placeholder value={settings.hours} />
               </li>
             </ul>
           </div>

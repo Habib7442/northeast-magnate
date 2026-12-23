@@ -116,7 +116,7 @@ figure-xl   clamp(3rem, 6vw, 5.5rem) Instrument Serif, tabular numbers
 Every section below the hero uses `<Reveal>` / `<RevealStagger>` (MOTION.md §2): content fades in and rises once. No pinned or horizontally scrolled sections, no canvases, no scroll-scrubbed drawing.
 
 ### 01 · Hero (built)
-- **Centred text**, top to bottom: a small pill label `■ EST. 2025 · ASSAM & THE NORTHEAST` (Geist Mono, hairline border, solid ink fill); the two-line headline (line 1 "Loans that move" in `#8F887B`, line 2 "your life *upward.*" in `--text-hi` with "upward." in italic gold); the sub text (max 46ch); the two buttons ("Get a free call back →" gold pill, "Talk on WhatsApp" ghost pill); a static row of Geist Mono links: HOME LOAN · BUSINESS LOAN · PERSONAL LOAN · LOAN AGAINST PROPERTY (gold underline on hover).
+- **Centred text**, top to bottom: a small pill label `■ EST. 2025 · ASSAM & THE NORTHEAST` (Geist Mono, hairline border, solid ink fill); the two-line headline (line 1 "Loans that move" in `#8F887B`, line 2 "your life *upward.*" in `--text-hi` with "upward." in italic gold); the sub text (max 46ch); the two buttons ("Book free consultation →" gold pill, "Talk on WhatsApp" ghost pill); a static row of Geist Mono links: HOME LOAN · BUSINESS LOAN · PERSONAL LOAN · LOAN AGAINST PROPERTY (gold underline on hover).
 - **Background**: ink `#060607`; the `hero-hills` image anchored to the bottom, full width, `object-fit: cover` (colour grade `saturate(0.85) sepia(0.1)` is baked in by `scripts/optimize-images.ts`, not a live filter); one soft gold glow (plain radial-gradient) behind the lowest point of the ridges, like warm light rising from the valley; a fade from transparent to `#060607` over the bottom 15%.
 - **Height**: 100svh on desktop (min 680px); auto with comfortable padding on mobile.
 - **Motion**: only the load entrance (MOTION.md §3, Motion `HeroIntro`). No idle loops, no parallax, no scroll effects.
@@ -130,9 +130,12 @@ Every section below the hero uses `<Reveal>` / `<RevealStagger>` (MOTION.md §2)
 
 ### 03 · Loan types
 - Title: "Every kind of loan. *One* trusted door."
-- **Desktop (1280px+)**: a 4 × 2 grid of tall cards (aspect 3:4): seven loans plus a "Not sure *which* loan?" card. **Tablet**: 2 columns. **Mobile**: a native horizontal swipe carousel (CSS scroll-snap, peeking next card), no JS; the "Not sure" card is last.
-- Each card: editorial photo (graded dark, gradient to black at the bottom), `01 / 07` in Geist Mono, loan name in display-s with its italic word, one line on who it's for, a thin gold line-art icon top right, and "Explore →".
-- The "Not sure" card (always last, under every tab): same size and frame, no photo. `#0B0B0D` with a soft gold radial glow at the top, a thin gold line-art question mark (64px) in the centre, the title, a muted line and a gold pill "Get a free call back →" that opens the enquiry form.
+- Tabs (gold sliding pill): **All** · **For families** · **For business** · **Existing loan** (CONTENT.md "Loan types").
+- **All tab, desktop (1024px+)**: a 3 × 3 grid of tall cards (aspect 4:5): the eight loans plus a "Not sure *which* loan?" card, inside a 1400px-wide grid with 24px gaps. **Tablet**: 2 columns. **Mobile**: a native horizontal swipe carousel (CSS scroll-snap, peeking next card), no JS; the "Not sure" card is last. Under the grid, a link switches to the Existing loan tab.
+- **For families / For business**: the matching loans plus the "Not sure" card.
+- **Existing loan tab**: the two takeover cards (Home Loan *Takeover*, LAP *Takeover*, numbered `01 / 02`) and an info card "One loan, *three* options" (Takeover · Enhancement · ROI review) linking to `/loans/existing-loan`. No "Not sure" card on this tab.
+- Each loan card: editorial photo (graded dark, gradient to black at the bottom), `01 / 08` in Geist Mono, loan name in display-s with its italic word, one line on who it's for, a thin gold line-art icon top right, and "Explore →".
+- The "Not sure" card (always last, under the All, For families and For business tabs): same size and frame, no photo. `#0B0B0D` with a soft gold radial glow at the top, a thin gold line-art question mark (64px) in the centre, the title, a muted line and a gold pill "Book free consultation →" that opens the "Call me now" form in a dialog.
 - Hover (desktop): the image scales to 1.04 (transform) and the arrow nudges right. Cards reveal with a small stagger.
 
 ### 04 · How it works: "The Climb"
@@ -148,7 +151,7 @@ Every section below the hero uses `<Reveal>` / `<RevealStagger>` (MOTION.md §2)
 - Title: "Know your EMI *before* you apply."
 - Two solid panels on `--ink-900`:
   - **Left: controls.** Three sliders (amount, rate, tenure): thin 2px track with a gold fill, round thumb with a gold ring, value shown in Geist Mono, plus an inline field to type the value. Years/months toggle.
-  - **Right: the readout.** A semicircle gold arc gauge (static SVG; the arc length updates with the value), monthly EMI in figure-xl gold gradient, total interest, total payable, and the amount in words ("₹ 28 lakh"). "See yearly breakdown" opens a table. CTA: "Get a free call back →".
+  - **Right: the readout.** A semicircle gold arc gauge (static SVG; the arc length updates with the value), monthly EMI in figure-xl gold gradient, total interest, total payable, and the amount in words ("₹ 28 lakh"). "See yearly breakdown" opens a table. CTA: "Book free consultation →".
 - Values update instantly; at most a short opacity/transform transition on the numbers. No odometer rolling.
 - Disclaimer in `--text-lo`.
 
@@ -189,7 +192,7 @@ Every section below the hero uses `<Reveal>` / `<RevealStagger>` (MOTION.md §2)
 ## 7. Header
 
 - Always visible (never hides on scroll). Transparent at the very top; past 20px it gets a solid `rgba(6,6,7,0.92)` background and a 1px `--gold-line` bottom border. No backdrop-filter.
-- Left: logo mark + wordmark. Centre: Loans, How it works, EMI Calculator, About, Contact (15px Manrope 500). Right: live clock `SILCHAR 11:56:07 IST` (≥1440px), "Track my loan" text link, WhatsApp icon button, "Get a call back" gold pill.
+- Left: rhino mark (44px tall; 36px on phones) + wordmark "NORTHEAST MAGNATE" (clamp(18px, 1.4vw, 22px); 16px on phones; italic gold, letter-spacing 0.12em). The wordmark hides between 1024 and 1279px. Centre: Home, Loans, EMI Calculator, Free Consultation, FAQ, About, Contact (14–15px Manrope 500); under 1440px About and Contact move into a "More" dropdown so the nav never wraps (the client asked for 1280px, but with the bigger logo all seven links only fit from 1440px). Right: "Login / Register" text link and the "Book free consultation" gold pill. "Track my loan" lives on /login and in the footer. Height stays 72px desktop / 64px mobile. Footer logo: mark 56px, wordmark 22px.
 - Mobile: logo + menu button; the menu is a full-screen `<dialog>` that fades in.
 
 ## 8. Inner pages
@@ -202,7 +205,7 @@ Every section below the hero uses `<Reveal>` / `<RevealStagger>` (MOTION.md §2)
 ## 9. "Track my loan" UI
 
 Same tokens, calm and tool-like.
-- **`/track` landing**: centred solid card over the hero image. Title, a short line, then two options stacked: "Open the link your advisor sent on WhatsApp" (an explanatory row with a WhatsApp icon) and a "Continue with Google" button. Below: "Didn't get a link? Message us" and "New here? Get a free call back".
+- **`/track` landing**: centred solid card over the hero image. Title, a short line, then two options stacked: "Open the link your advisor sent on WhatsApp" (an explanatory row with a WhatsApp icon) and a "Continue with Google" button. Below: "Didn't get a link? Message us" and "New here? Book free consultation".
 - **Identity check** (`/track/[token]`): solid card. "Hi {firstName}, please confirm it's you." Date of birth as three inputs (DD / MM / YYYY, numeric keypad on mobile) or PAN last 4 (uppercase, 4 boxes). Show remaining attempts only after a wrong try. Locked state: lock line icon plus the advisor's WhatsApp button.
 - **Application view**: top bar with the logo and "Log out". Summary card, advisor card, status timeline, then documents.
 - **Status timeline**: vertical. Completed steps: gold filled dot and solid line. Current step: a gold ring (static, no pulsing). Future steps: hollow dot and dashed line.

@@ -20,7 +20,7 @@ export function LoanHeroSkeleton() {
         aria-hidden
         className="site-container grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10"
       >
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-5">
           <Bar className="h-3 w-36" />
           <div className="mt-7 space-y-3">
             <Bar className="h-[clamp(2rem,3.6vw,3.5rem)] w-[85%]" />
@@ -36,8 +36,8 @@ export function LoanHeroSkeleton() {
             <Bar className="h-11 w-full sm:w-52" />
           </div>
         </div>
-        <div className="lg:col-span-6">
-          <div className="aspect-[4/5] w-full rounded-[24px] border border-gold-line bg-ink-900 md:max-w-[560px] lg:ml-auto lg:max-w-[min(100%,calc(64svh*0.8))]" />
+        <div className="lg:col-span-7">
+          <div className="aspect-[4/5] w-full rounded-[24px] border border-gold-line bg-ink-900 md:max-w-[560px] lg:max-h-[74svh]" />
         </div>
       </div>
     </section>

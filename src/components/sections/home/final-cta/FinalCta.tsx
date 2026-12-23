@@ -1,4 +1,5 @@
 import { finalCta } from "@/content/site";
+import { getSiteSettings } from "@/lib/settings";
 import { FinalCtaPanel } from "./FinalCtaPanel";
 
 /**
@@ -7,10 +8,11 @@ import { FinalCtaPanel } from "./FinalCtaPanel";
  * fill, static, centred on the panel's bottom edge so the panel hides its top
  * half. The wordmark is hidden on phones.
  */
-export function FinalCta({
+export async function FinalCta({
   ctaHref,
   whatsappPrefill,
 }: { ctaHref?: string; whatsappPrefill?: string } = {}) {
+  const { phone, whatsapp } = await getSiteSettings();
   return (
     <section
       aria-labelledby="final-cta-title"
@@ -24,7 +26,12 @@ export function FinalCta({
           >
             {finalCta.wordmark}
           </p>
-          <FinalCtaPanel ctaHref={ctaHref} whatsappPrefill={whatsappPrefill} />
+          <FinalCtaPanel
+            ctaHref={ctaHref}
+            whatsappPrefill={whatsappPrefill}
+            phone={phone}
+            whatsapp={whatsapp}
+          />
         </div>
       </div>
     </section>

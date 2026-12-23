@@ -28,7 +28,7 @@ export function HowItWorks() {
           </h2>
         </Reveal>
 
-        <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
+        <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-[6fr_6fr] lg:items-center lg:gap-16">
           <Reveal>
             <figure className="md:max-lg:max-w-[520px]">
               <div className="relative isolate aspect-[4/5] overflow-hidden rounded-[24px] border border-gold-line">
@@ -36,7 +36,7 @@ export function HowItWorks() {
                   src="/images/how-advisor.webp"
                   alt={howItWorks.image.alt}
                   fill
-                  sizes="(min-width: 1440px) 540px, (min-width: 1024px) 38vw, (min-width: 768px) 520px, 100vw"
+                  sizes="(min-width: 1440px) 620px, (min-width: 1024px) 45vw, (min-width: 768px) 520px, 100vw"
                   className="-z-10 object-cover"
                 />
                 {/* Bottom: transparent → #060607 */}

@@ -14,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...loanTypes.map((loan) => `/loans/${loan.slug}`),
     existingLoanPage.path,
     "/emi-calculator",
+    "/free-consultation",
+    "/faq",
     "/about",
     "/contact",
   ];

@@ -18,9 +18,12 @@ export type LoanCardMedia = {
 /** Widths written by scripts/optimize-images.ts (1200 is clamped to the 1024px sources). */
 const WIDTHS = [800, 1024] as const;
 
-/** Rendered card width: 78vw swipe row, 2 columns from md, 3 columns from lg (1440px container). */
+/**
+ * Rendered card width: 78vw swipe row, 2 columns from md (~44vw), 3 columns from
+ * lg in the 1400px-wide grid with 24px gaps (~29vw, at most 451px).
+ */
 const SIZES =
-  "(min-width: 1280px) min(30vw, 440px), (min-width: 1024px) 30vw, (min-width: 768px) 46vw, 78vw";
+  "(min-width: 1024px) min(29vw, 452px), (min-width: 768px) 45vw, 78vw";
 
 export function srcSet(image: string, ext: "avif" | "webp") {
   return WIDTHS.map((w) => `/images/${image}-${w}.${ext} ${w}w`).join(", ");

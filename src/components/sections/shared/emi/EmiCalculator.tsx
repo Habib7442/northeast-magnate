@@ -9,7 +9,7 @@ import {
   type Transition,
 } from "motion/react";
 import { ArrowDown, ArrowRight } from "lucide-react";
-import { emiCalculator, type EmiPreset } from "@/content/site";
+import { consultationHref, emiCalculator, type EmiPreset } from "@/content/site";
 import {
   AMOUNT_LAST_INDEX,
   amountAt,
@@ -147,9 +147,9 @@ export function EmiCalculator({
     PRESETS.find((p) => p.id === preset)?.slug ??
     loanSlug ??
     DEFAULT.slug;
-  const ctaHref = enquiryOnPage
-    ? "#enquire"
-    : `/?loan=${slug}&amount=${Math.round(amount)}${emiCalculator.cta.href.slice(1)}`;
+  // Loan pages: scroll to the page's own enquiry form and prefill it (loan +
+  // amount). Elsewhere: the free-consultation page with the loan preselected.
+  const ctaHref = enquiryOnPage ? "#enquire" : consultationHref(slug);
 
   return (
     <LazyMotion features={loadFeatures} strict>

@@ -32,11 +32,13 @@ const BG = {
  * 32px below the loan links row. Hands are at 45.5% of the desktop photo's height
  * (54.5% above its bottom) and 52.2% of the mobile photo's (47.8% above its bottom).
  *
- *   md+          The hero's bottom padding is unchanged (portrait 52px + 39vw,
- *                landscape 52px + 28.2vw). The photo is bottom-aligned at its natural
+ *   md+          The photo is W = min(1400px, 100vw) wide, bottom-aligned at its natural
  *                3:2 shape, so its hands sit 0.545 × W / 1.5 ≈ 0.363 W above the bottom.
- *                Landscape: W ≤ (padding − 36px) / 0.363 ≈ 44px + 77.6vw, so
- *                W = min(1150px, 92vw, 40px + 77vw). Portrait: min(1150px, 92vw) fits.
+ *                The bottom padding (the room under the links row) must be at least
+ *                0.363 W + 36px, so the hero grows taller rather than the photo
+ *                shrinking. Landscape: max(52px + 28.2vw, min(550px, 40px + 36.4vw)).
+ *                Portrait: 52px + 39vw is already more than 36px + 36.3vw.
+ *                (The source is 1536px wide, the sharpest file we have.)
  *   phones       The leftover space under the text is a "stage". The photo box is
  *                sized from it: height = (stage − 28px) × 2, so the hands land at
  *                least 28px + 4px (chip row padding) below the chips (0.5 is a safe
@@ -62,7 +64,7 @@ export function Hero() {
     <section
       data-hero
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink-950 pt-[calc(var(--header-h)+40px)] md:min-h-0 md:portrait:pb-[calc(52px+39vw)] md:landscape:pb-[calc(52px+28.2vw)] lg:min-h-svh lg:pt-[calc(var(--header-h)+clamp(24px,5svh,56px))]"
+      className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink-950 pt-[calc(var(--header-h)+40px)] md:min-h-0 md:portrait:pb-[calc(52px+39vw)] md:landscape:pb-[max(calc(52px+28.2vw),min(550px,calc(40px+36.4vw)))] lg:min-h-svh lg:pt-[calc(var(--header-h)+clamp(24px,5svh,56px))]"
     >
       {/* Readability: near-black behind the text, clearing by 55% of the hero height. */}
       <div
@@ -152,7 +154,7 @@ export function Hero() {
         {/* Phones: full-bleed cover, bottom-anchored, height from the stage.
             md+: centred on the bottom edge, natural 3:2 shape, edges feathered with
             masks (sides 18%, top 25%) so it melts into the #060607 background. */}
-        <div className="pointer-events-none absolute bottom-0 left-1/2 -z-20 aspect-[2/3] h-[calc((100%-28px)*2)] -translate-x-1/2 md:aspect-[3/2] md:h-auto md:w-[min(1150px,92vw)] md:[mask-composite:intersect] md:[mask-image:linear-gradient(to_right,transparent_0%,black_18%,black_82%,transparent_100%),linear-gradient(to_bottom,transparent_0%,black_25%)] md:[-webkit-mask-composite:source-in] md:landscape:w-[min(1150px,92vw,calc(40px+77vw))]">
+        <div className="pointer-events-none absolute bottom-0 left-1/2 -z-20 aspect-[2/3] h-[calc((100%-28px)*2)] -translate-x-1/2 md:aspect-[3/2] md:h-auto md:w-[min(1400px,100vw)] md:[mask-composite:intersect] md:[mask-image:linear-gradient(to_right,transparent_0%,black_18%,black_82%,transparent_100%),linear-gradient(to_bottom,transparent_0%,black_25%)] md:[-webkit-mask-composite:source-in]">
           <picture>
             <source
               media={BG.mobile.media}

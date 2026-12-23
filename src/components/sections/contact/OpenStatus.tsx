@@ -30,7 +30,8 @@ function isOpen(schedule: readonly OpeningHours[], now: Date): boolean {
 /**
  * "OPEN NOW" (gold dot) or "CLOSED" (muted dot), from the office hours in IST.
  * Worked out after mount (the page is prerendered, so the server can't know the
- * time) and checked again every minute. Nothing shows until then.
+ * time) and checked again every minute. The role="status" region is always
+ * mounted (empty until then), so the first status and later changes are announced.
  */
 export function OpenStatus({
   schedule,
@@ -48,14 +49,17 @@ export function OpenStatus({
     return () => window.clearInterval(id);
   }, [schedule]);
 
-  if (open === null) return null;
   return (
-    <span className="label inline-flex items-center gap-2 text-[11px] whitespace-nowrap">
-      <span
-        aria-hidden
-        className={`size-1.5 rounded-full ${open ? "bg-gold-300 shadow-[0_0_8px_rgba(228,205,150,0.7)]" : "bg-text-lo"}`}
-      />
-      <span className={open ? "text-gold-100" : "text-text-lo"}>{open ? labels.open : labels.closed}</span>
+    <span role="status" className="label inline-flex items-center gap-2 text-[11px] whitespace-nowrap empty:hidden">
+      {open !== null && (
+        <>
+          <span
+            aria-hidden
+            className={`size-1.5 rounded-full ${open ? "bg-gold-300 shadow-[0_0_8px_rgba(228,205,150,0.7)]" : "bg-text-lo"}`}
+          />
+          <span className={open ? "text-gold-100" : "text-text-lo"}>{open ? labels.open : labels.closed}</span>
+        </>
+      )}
     </span>
   );
 }

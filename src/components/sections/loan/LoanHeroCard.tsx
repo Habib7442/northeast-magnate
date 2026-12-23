@@ -6,8 +6,11 @@ import { srcSet } from "@/components/sections/home/loan-types/LoanCard";
 import { LoanWidget } from "@/components/sections/home/loan-types/LoanWidget";
 import { LOAN_MEDIA } from "@/components/sections/home/loan-types/media";
 
-/** Card width: full width on phones, up to 560px on tablets; on desktop, capped so the 4:5 card stays inside the 80vh hero. */
-const SIZES = "(min-width: 1024px) min(40vw, 520px), (min-width: 768px) 560px, 92vw";
+/**
+ * Card width: full width on phones, up to 560px on tablets; on desktop it fills
+ * the hero's 7/12 column (about 52vw, at most ~760px).
+ */
+const SIZES = "(min-width: 1024px) min(52vw, 760px), (min-width: 768px) 560px, 92vw";
 
 /**
  * The loan's photo in a 4:5 card (radius 24px, gold hairline, bottom gradient)
@@ -22,7 +25,9 @@ export function LoanHeroCard({ slug }: { slug: string }) {
   if (!media || !widget) return null;
 
   return (
-    <div className="relative isolate aspect-[4/5] w-full overflow-hidden rounded-[24px] border border-gold-line md:max-w-[560px] lg:ml-auto lg:max-w-[min(100%,calc(64svh*0.8))]">
+    // Desktop: fills the 7/12 column; the height is capped at 74svh so the card
+    // stays inside the hero (it turns a little wider than 4:5; the photo covers).
+    <div className="relative isolate aspect-[4/5] w-full overflow-hidden rounded-[24px] border border-gold-line md:max-w-[560px] lg:max-h-[74svh] lg:max-w-none">
       <picture>
         <source type="image/avif" srcSet={srcSet(media.image, "avif")} sizes={SIZES} />
         <img

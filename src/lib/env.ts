@@ -11,11 +11,14 @@ const publicSchema = z.object({
    * Optional: until it's set, /login's staff buttons go to /login/staff ("coming soon").
    */
   NEXT_PUBLIC_ADMIN_URL: z.url().optional(),
+  /** Cloudflare Turnstile site key (public). Without it the forms show no widget. */
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().min(1).optional(),
 });
 
 export const publicEnv = publicSchema.parse({
   NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || undefined,
   NEXT_PUBLIC_ADMIN_URL: process.env.NEXT_PUBLIC_ADMIN_URL || undefined,
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || undefined,
 });
 
 /** Where a staff sign-in button goes: the staff panel, or the "coming soon" page. */

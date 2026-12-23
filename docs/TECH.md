@@ -97,6 +97,8 @@ NEXT_PUBLIC_TURNSTILE_SITE_KEY=
 TURNSTILE_SECRET_KEY=
 UPSTASH_REDIS_REST_URL=
 UPSTASH_REDIS_REST_TOKEN=
+IP_HASH_SALT=                         # server only; 32+ random chars, mixed into enquiries.ip_hash
+ENQUIRY_DRY_RUN=                      # "1" = accept enquiries without saving (local testing; ignored on Vercel production)
 RESEND_API_KEY=
 ENQUIRY_ALERT_EMAIL=
 SENTRY_DSN=
@@ -132,7 +134,7 @@ Validate env vars at boot with Zod (`src/lib/env.ts`). Fail the build if any req
 ## 5. Data access rules
 
 - Public pages are static (SSG/ISR). No database calls at render time except city/loan content (which lives in `site.ts`, not the DB).
-- Enquiry insert: the API route verifies Turnstile, checks the rate limit and validates with Zod, then inserts with the **service-role client on the server**. The `enquiries` table has no insert policy for anon users.
+- Enquiry insert (`POST /api/enquiry`, used by the free-consultation forms, the home band, the loan-card dialog, the loan-page form and the contact form): same-origin check → 16 KB body limit → Zod validation (`src/lib/validators.ts`, shared with the forms) → honeypot → Turnstile siteverify (`src/lib/turnstile.ts`) → rate limit 3 / 10 min per hashed IP (`src/lib/ratelimit.ts`) → insert with the **service-role client on the server** (`src/lib/supabase/admin.ts`). All of these files are `server-only`. Fails closed: if Turnstile, Upstash or Supabase isn't configured or errors, the API returns 503 and nothing is saved (in `next dev` it accepts without saving). The response never echoes database data. The `enquiries` table has no insert policy for anon users.
 - Tracking reads: Google users go through the Clerk-scoped client (RLS). Link users go through server-only service-role reads filtered by `getTrackedAccess()`. Either way, return whitelisted fields only.
 - Document upload:
   1. `POST /api/documents/upload-url` with `{ applicationId, requirementId, fileName, mimeType, size }`.

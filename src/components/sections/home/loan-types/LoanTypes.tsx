@@ -20,7 +20,7 @@ export function LoanTypes() {
       aria-labelledby="loans-title"
       className="bg-ink-950 py-[clamp(80px,12vh,160px)]"
     >
-      <div className="site-container">
+      <div className="site-container-wide">
         <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
           <div className="lg:col-span-7">
             <SectionLabel>{loanTypesSection.label}</SectionLabel>

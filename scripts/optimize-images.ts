@@ -69,16 +69,16 @@ const QUALITY: Record<string, { webp: number; avif: number }> = {
  * and the file is named by the width it really has.
  */
 const SIZED: Record<string, readonly number[]> = {
-  "loan-home": [800, 1200],
-  "loan-property": [800, 1200],
-  "loan-business": [800, 1200],
-  "loan-personal": [800, 1200],
-  "loan-car": [800, 1200],
-  "loan-refinance": [800, 1200],
-  "loan-education": [800, 1200],
-  "loan-construction": [800, 1200],
-  "loan-takeover-home": [800, 1200],
-  "loan-takeover-lap": [800, 1200],
+  "loan-home": [800, 1024],
+  "loan-property": [800, 1024],
+  "loan-business": [800, 1024],
+  "loan-personal": [800, 1024],
+  "loan-car": [800, 1024],
+  "loan-refinance": [800, 1024],
+  "loan-education": [800, 1024],
+  "loan-construction": [800, 1024],
+  "loan-takeover-home": [800, 1024],
+  "loan-takeover-lap": [800, 1024],
   // 4:5 hero cards (max ~560px wide, so 1024 covers 2x screens). Keep each file under 180 KB.
   "about-advisor": [640, 1024],
   "contact-office": [640, 1024],

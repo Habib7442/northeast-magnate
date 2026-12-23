@@ -8,7 +8,7 @@ import {
   type Transition,
   type Variants,
 } from "motion/react";
-import { contact, finalCta } from "@/content/site";
+import { finalCta } from "@/content/site";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
 import { WhatsAppIcon } from "@/components/brand/icons";
 import { ButtonLink } from "@/components/ui/Button";
@@ -24,17 +24,22 @@ const CONTENT_DELAY = 0.45;
  * line at the top centre and a soft radial wash under it. On enter, once: the
  * line scales in from the centre, the wash fades in, then the mark, title, text,
  * buttons and phone fade and rise one after another (0.08s).
- * `ctaHref` overrides the call-back link (loan pages use their own #enquire form).
+ * `ctaHref` overrides the consultation link (loan pages preselect their loan).
+ * `phone` and `whatsapp` come from getSiteSettings() (via FinalCta).
  */
 export function FinalCtaPanel({
   ctaHref = finalCta.primaryCta.href,
   whatsappPrefill,
+  phone,
+  whatsapp,
 }: {
   ctaHref?: string;
   whatsappPrefill?: string;
+  phone: string;
+  whatsapp: string;
 }) {
   const reduced = useReducedMotion() ?? false;
-  const tel = telHref(contact.phone);
+  const tel = telHref(phone);
   const timing = (t: Transition): Transition => (reduced ? { duration: 0 } : t);
 
   const line: Variants = {
@@ -126,6 +131,7 @@ export function FinalCtaPanel({
           </ButtonLink>
           <WhatsAppLink
             prefill={whatsappPrefill}
+            number={whatsapp}
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-gold-line bg-ink-950/60 px-6 py-3 font-semibold text-text-hi transition-colors duration-300 hover:border-gold-500/40">
             <WhatsAppIcon /> {finalCta.secondaryCta.label}
           </WhatsAppLink>
@@ -138,11 +144,11 @@ export function FinalCtaPanel({
               href={tel}
               className="mt-3 display-s text-text-hi transition-colors duration-300 hover:text-gold-100"
             >
-              {contact.phone}
+              {phone}
             </a>
           ) : (
             <Placeholder
-              value={contact.phone}
+              value={phone}
               className="mt-3 display-s text-text-hi"
             />
           )}

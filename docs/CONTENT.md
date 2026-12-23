@@ -18,7 +18,7 @@ Put all copy in `src/content/site.ts` (typed objects) so it's easy to edit or tr
 - **Hours:** [[PLACEHOLDER: Mon–Sat, 10:00 AM – 7:00 PM]]
 - **WhatsApp prefill:** "Hi Northeast Magnate, I'd like to know about a loan. (From: {page title})"
 
-**Nav:** Loans · How it works · EMI Calculator · About · Contact · Track my loan · Login · [Get a call back]
+**Nav:** Home · Loans · EMI Calculator · Free Consultation · FAQ · About · Contact, then "Login / Register" (text link) and the gold pill [Book free consultation]. Under 1440px, About and Contact sit under a "More" dropdown. "Track my loan" is on the Login page and in the footer, not in the main nav. Mobile menu: the same items in the same order, the gold button at the bottom.
 
 **Footer disclosure (every page):**
 > Northeast Magnate is a Direct Selling Agent (DSA). We are not a bank or a lender. Loans are approved and given by our partner banks and NBFCs, as per their own rules and checks. We never ask for money to "guarantee" a loan approval.
@@ -33,7 +33,7 @@ Footer links: Lending partners · Privacy policy · Terms · Grievance · Contac
 - Label: `■ EST. 2025 · ASSAM & THE NORTHEAST`
 - Headline: Loans that move / your life *upward.*
 - Sub: We compare banks for you, prepare your file, and follow up until the money reaches your account. Across Assam and the Northeast.
-- Primary CTA: Get a free call back
+- Primary CTA: Book free consultation
 - Secondary CTA: Talk on WhatsApp
 - Card caption: Sample illustration
 - Meta row: HOME LOAN · BUSINESS LOAN · PERSONAL LOAN · LOAN AGAINST PROPERTY
@@ -76,7 +76,7 @@ Tabs:
 "Not sure" card (not a loan, always last under the new-loan tabs):
 - Title: Not sure *which* loan?
 - Line: Tell us your need. We'll suggest the right one.
-- Button: Get a free call back → (opens the enquiry form)
+- Button: Book free consultation → (opens the "Call me now" form in a dialog)
 
 [[PLACEHOLDER: confirm exact products with the client]]
 
@@ -95,7 +95,7 @@ Tabs:
 - Results: Monthly EMI · Total interest · Total amount payable
 - Chips (example rates only; one row that scrolls sideways, never wraps): Home ₹25,00,000 · 8.5% · 20 yrs / Personal ₹5,00,000 · 12% · 5 yrs / Business ₹10,00,000 · 14% · 5 yrs / Car ₹8,00,000 · 9.5% · 7 yrs / Refinance ₹3,00,000 · 12% · 3 yrs / Property ₹20,00,000 · 10% · 15 yrs / Education ₹10,00,000 · 10% · 7 yrs / Equipment ₹30,00,000 · 11% · 4 yrs / Takeover ₹20,00,000 · 9% · 15 yrs
 - Toggle: See yearly breakdown
-- CTA: Get a free call back
+- CTA: Book free consultation
 - Disclaimer: This is only an estimate. Your final EMI depends on the bank's approval, your profile and the rate offered.
 
 ### Why us (bento)
@@ -139,7 +139,7 @@ Tabs:
 ### Final CTA
 - Title: Ready to take the *next step?*
 - Sub: Talk to a real person today. No pressure, no hidden surprises.
-- CTAs: Get a free call back · Talk on WhatsApp
+- CTAs: Book free consultation · Talk on WhatsApp
 - Big phone: +91 80111 14412
 
 ---
@@ -159,14 +159,14 @@ Tabs:
 ### Shared on every loan page
 
 - Breadcrumb: Loans / {loan name}
-- Buttons: Get a free call back → (opens the form on the page, loan preselected) · Talk on WhatsApp
+- Buttons: Book free consultation → (/free-consultation, loan preselected) · Talk on WhatsApp
 - WhatsApp message: "Hi Northeast Magnate, I'd like help with a {loan}. (From: {page})"
 - Under the photo: Sample illustration
 - Who it's for: `■ WHO IT'S FOR` · Made for people *like you.*
 - Documents: `■ DOCUMENTS YOU'LL NEED` · Simple paperwork. *We'll guide you.* · two lists show as tabs (e.g. Salaried / Self-employed); one list shows with no tabs (Personal Loan is for salaried customers only, so it has one list)
 - Help card: **Don't have everything? That's okay.** Send what you have and we'll tell you what's missing. Button: Send on WhatsApp
 - How it works: `■ HOW IT WORKS` (the home page steps)
-- Form: `■ GET A CALL BACK` · Get help with your {loan}
+- Form: `■ FREE CONSULTATION` · Get help with your {loan}
 - `■ OTHER LOANS`: three related loan cards (a takeover card can appear here too)
 
 ### Loan page: Home Loan (/loans/home-loan)
@@ -362,7 +362,7 @@ Replaces Balance Transfer. `/loans/balance-transfer` 301-redirects here. Two tab
 - Breadcrumb: Loans / Existing loan
 - Headline: Already paying a loan? Make it *work better* for you.
 - Sub: For existing home loans and loans against property. We help you move your loan, get extra funds, or get your interest rate reviewed.
-- Buttons: Get a free call back → (to the form) · Talk on WhatsApp
+- Buttons: Book free consultation → (to the form) · Talk on WhatsApp
 - Tabs (label "Your current loan", same gold sliding pill): Existing Home Loan · Existing LAP
 - Hero photo card: `loan-takeover-home` (Existing Home Loan tab, widget `YOUR RATE` Old / New) · `loan-takeover-lap` (Existing LAP tab, widget `TOP-UP` ₹ 8,00,000 "Extra funds") · caption "Sample illustration"
 - Services section: `■ HOW WE CAN HELP` · One loan, *three options.*
@@ -413,7 +413,7 @@ Replaces Balance Transfer. `/loans/balance-transfer` 301-redirects here. Two tab
 
 - SEO title: All Loans | Home, Business, Personal & More | Northeast Magnate
 - SEO description: Home, property, business, personal, car, vehicle refinance, education and construction equipment loans, plus takeovers and top-ups. Compare banks and NBFCs with one advisor in Assam and the Northeast.
-- Hero: breadcrumb "Home / Loans" · label "■ ALL LOANS" · headline "Find the right loan for your *next step.*" · sub "Eight kinds of loans, help with the one you already have, and one advisor who does the running around for you." · buttons "Get a free call back →" and "Talk on WhatsApp"
+- Hero: breadcrumb "Home / Loans" · label "■ ALL LOANS" · headline "Find the right loan for your *next step.*" · sub "Eight kinds of loans, help with the one you already have, and one advisor who does the running around for you." · buttons "Book free consultation →" and "Talk on WhatsApp"
 - All loans grid: same tabs and cards as the home page (All · For families · For business · Existing loan), swipe row on phones.
 - Quick guide: label "■ QUICK GUIDE" · title "Not sure? Start with *what you need.*"
   - I want to buy, build or extend a house → Home Loan
@@ -440,7 +440,7 @@ Replaces Balance Transfer. `/loans/balance-transfer` 301-redirects here. Two tab
   | Existing loan takeover | Moving, topping up or re-pricing a home loan or LAP | Same property as your current loan |
 
   Note: "General guide only. Every bank has its own rules, and we'll tell you exactly what applies to you."
-- Help panel: "Still deciding? Tell us your situation in one message and we'll suggest the right loan." · "Get a free call back →" · "Talk on WhatsApp"
+- Help panel: "Still deciding? Tell us your situation in one message and we'll suggest the right loan." · "Book free consultation →" · "Talk on WhatsApp"
 - FAQ:
   - **Can I apply for more than one loan?** Yes, you can hold more than one loan, for example a home loan and a car loan. Each bank looks at the EMIs you already pay before saying yes to a new one. Tell us everything you're paying today and we'll tell you honestly what is likely to work.
   - **What's the difference between a home loan and a loan against property?** A home loan is for buying, building or extending a home, and the money goes into that home. A loan against property uses a house or land you already own as security, and you can use the money for other needs, such as your business or your children's studies.
@@ -461,7 +461,7 @@ Replaces Balance Transfer. `/loans/balance-transfer` 301-redirects here. Two tab
 - SEO description: Northeast Magnate is a loan advisor (DSA) in Silchar, Assam, started in 2025. We compare banks and NBFCs, prepare your file and stay with you until the loan is paid out.
 - Breadcrumb: Home / About
 - Sub: Northeast Magnate was started in 2025 with a simple idea: getting a loan should feel like having someone on your side, not like a fight with paperwork.
-- Buttons: Get a free call back → · Talk on WhatsApp
+- Buttons: Book free consultation → · Talk on WhatsApp
 - Photo chip: `■ EST. 2025 · SILCHAR, ASSAM`
 - Our story label: `■ OUR STORY` · facts: FOUNDED · 2025 / BASED IN · SILCHAR / SERVING · ASSAM & THE NORTHEAST
 - How we work label: `■ HOW WE WORK` · title: We sit between you and the bank, *on your side.*
@@ -506,7 +506,7 @@ Replaces Balance Transfer. `/loans/balance-transfer` 301-redirects here. Two tab
 - `/track` sub: Already working with us? Open the tracking link your advisor sent you on WhatsApp, or continue with Google.
 - Google button: Continue with Google
 - No link: Didn't get a link? Message us on WhatsApp
-- New visitor: New here? Get a free call back
+- New visitor: New here? Book free consultation
 - Identity check title: Hi {firstName}, please confirm it's you.
 - DOB label: Your date of birth
 - PAN label: Last 4 characters of your PAN
@@ -536,6 +536,54 @@ Not indexed (noindex). Linked from the header (after "Track my loan"), the mobil
 - Note under the cards: Staff accounts are created by your administrator. Customers never need a password.
 - Until the staff panel exists (`NEXT_PUBLIC_ADMIN_URL` empty), the Employee and Admin buttons open `/login/staff`: "Staff panel *coming soon.*" · "Employee and admin sign-in will open here once the staff panel is ready. Customers can track their loan any time." · buttons "Track my loan →" and "Back to login".
 - Employee and admin screens are never built in this website; they live in the separate staff panel.
+
+## Free consultation (/free-consultation)
+
+- SEO title: Free Loan Consultation | Book a Call or Appointment | Northeast Magnate
+- Hero: breadcrumb "Home / Free consultation" · label "■ FREE CONSULTATION" · headline "Talk to a loan expert, *free.*" · sub "Book a time that suits you, or ask us to call you right away. No charges, no obligation."
+- Tabs (gold sliding pill): Call me now · Book an appointment
+- **Call me now:** Full name · Mobile number (+91) · Loan type (optional) · Details / message (optional) · consent. Button: Request a call back
+- **Book an appointment:** Full name · Mobile number · Loan type (optional) · Preferred date (next 14 days, Sundays disabled; hint "Next 14 days. We're closed on Sundays.") · Preferred time slot (10–12 · 12–2 · 2–4 · 4–7) · Meeting type (Phone call · Office visit · Home/shop visit) · Details (optional) · consent. Button: Book appointment
+- Details placeholder: Anything you'd like us to know before we talk
+- Side card "What happens next": 1. We confirm your booking on WhatsApp or by call. 2. A loan expert talks to you about your needs. 3. We suggest the best options. No charges.
+- Success: Thank you, {firstName}! Your request is received. We'll contact you soon. [Message us on WhatsApp]
+- Errors: Please choose a date in the next 14 days (not a Sunday). · Please choose a time slot. · Please choose how you'd like to meet. · Please wait a moment while we check you're not a robot, then try again. · You've sent a few requests already. Please try again in a few minutes, or message us on WhatsApp. · Something went wrong and your request wasn't sent. Please try again, or message us on WhatsApp.
+
+### Home: free consultation band (before the FAQ)
+- Label: `■ FREE CONSULTATION`
+- Title: Not sure where to start? Talk to us, *free.*
+- Line: Leave your name and number, and a loan expert will call you back. No charges, no obligation.
+- Inline "Call me now" form: Full name · Mobile number · Loan type (optional) · [Request a call back], consent underneath
+- Link: Prefer a fixed time? Book an appointment → (/free-consultation?mode=appointment)
+
+### "Not sure which loan?" dialog (loan cards)
+- Title: Talk to a loan expert, *free.*
+- Line: Tell us your name and number. We'll call you and suggest the right loan.
+
+## FAQ page (/faq)
+
+- SEO title: Loan FAQs | Fees, Documents, Approval & Privacy | Northeast Magnate
+- Hero: label "■ FAQ" · headline "Questions, *answered.*" · sub "Plain answers about how we work. Can't find yours? Ask us on WhatsApp or book a free consultation." · buttons "Book free consultation →" · "Ask on WhatsApp"
+- Groups (answers are the approved ones from Home FAQ, Contact and Loans overview, word for word):
+  - **General:** Are you a bank? · Do I have to pay you? · Can you guarantee my loan will be approved? · Do you work outside Silchar? · Where is your office? · Can you visit me instead?
+  - **Documents:** What documents will I need? · What should I keep ready before calling?
+  - **Loans:** How long does it take? · I was rejected by a bank before. Can you still help? · Can I apply for more than one loan? · What's the difference between a home loan and a loan against property? · How do I know which bank is best for me?
+  - **Privacy:** Is my information safe? · Does checking my options affect my credit score?
+
+## EMI calculator page (/emi-calculator)
+
+- Header: the EMI section's label, title and sub (see Home › EMI Instrument)
+- **How EMI works** · label "■ HOW EMI WORKS" · title "Your EMI, *in plain words.*"
+  1. **One fixed amount every month.** EMI means Equated Monthly Instalment. It's the same amount you pay the bank every month until the loan is fully repaid.
+  2. **Part interest, part loan.** Each EMI pays some interest and some of the loan itself. In the early years most of it goes to interest; later, most of it reduces the loan.
+  3. **Three things decide it.** The loan amount, the interest rate and the tenure (how many years). A longer tenure lowers the EMI but you pay more interest in total.
+  - Note: The calculator gives an estimate. Your bank's final rate and charges decide the real EMI, and we'll confirm them before you apply.
+- FAQ:
+  1. **Is the EMI from the calculator final?** No, it's an estimate. The real EMI depends on the interest rate the bank offers you, which depends on your income, credit history and the loan type. We'll tell you the actual figure before you apply.
+  2. **Should I choose a longer or shorter tenure?** A longer tenure gives a smaller EMI, which is easier each month, but you pay more interest overall. A shorter tenure costs less in total but needs a bigger EMI. Pick an EMI you can pay comfortably even in a tight month.
+  3. **How much EMI can I afford?** Banks usually want your total EMIs, including any loans you already pay, to stay within a part of your monthly income. The limit differs by bank and income, so talk to us and we'll tell you what fits.
+  4. **Can I reduce my EMI later?** Often, yes. You can pay part of the loan early, or move your loan to a lender with a lower rate. See our existing loan page, or ask us what's possible for your loan.
+- Then the final CTA.
 
 ## Enquiry form
 
