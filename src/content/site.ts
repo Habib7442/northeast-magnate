@@ -93,17 +93,21 @@ export const nav: readonly NavItem[] = [
 
 export const navActions = {
   track: { label: "Track my loan", href: "/track" },
+  login: { label: "Login", href: "/login" },
   callBack: { label: "Get a call back", href: "/#enquire" },
 } as const;
+
+/** Name split so the accent word can be set in italic gold ("Construction *Equipment* Loan"). */
+export type LoanName = { plain: string; accent: string; after?: string };
 
 export type LoanType = {
   slug: string;
   number: string;
-  /** Name split so the accent word can be set in italic gold. */
-  name: { plain: string; accent: string };
+  name: LoanName;
   line: string;
 };
 
+/** The eight new-loan types, each with its own page at /loans/{slug}. */
 export const loanTypes: readonly LoanType[] = [
   {
     slug: "home-loan",
@@ -133,21 +137,95 @@ export const loanTypes: readonly LoanType[] = [
     slug: "car-loan",
     number: "05",
     name: { plain: "Car", accent: "Loan" },
-    line: "Drive home a new or used car with easy monthly payments.",
+    line: "Drive home a new car with easy monthly payments.",
   },
   {
     slug: "vehicle-refinance",
     number: "06",
     name: { plain: "Vehicle", accent: "Refinance" },
-    line: "Already own a car or commercial vehicle? Use it to raise funds, or move your vehicle loan to better terms.",
+    line: "Already own a car, commercial vehicle or equipment like an excavator or JCB? Use it to raise funds, or move your loan to better terms.",
   },
   {
-    slug: "balance-transfer",
+    slug: "education-loan",
     number: "07",
-    name: { plain: "Balance", accent: "Transfer" },
-    line: "Already paying a loan? Move it to a lower rate, and top up if needed.",
+    name: { plain: "Education", accent: "Loan" },
+    line: "Higher studies in India or abroad. We help students and parents find the right education loan.",
+  },
+  {
+    slug: "construction-equipment-loan",
+    number: "08",
+    name: { plain: "Construction", accent: "Equipment", after: "Loan" },
+    line: "Buying an excavator, JCB, crane or other construction equipment? We find the right lender for your machine.",
   },
 ];
+
+/* ── Existing loans: takeover, top-up (enhancement) and ROI review ── */
+
+export type ExistingLoanTab = "home" | "lap";
+export type ExistingLoanCardId = "home-loan-takeover" | "lap-takeover";
+
+export type ExistingLoanCard = {
+  /** Also the enquiry form value (and, with "-" → "_", the loan_type enum value). */
+  id: ExistingLoanCardId;
+  number: string;
+  name: LoanName;
+  /** Which tab of /loans/existing-loan the card opens. */
+  tab: ExistingLoanTab;
+};
+
+/** Both open /loans/existing-loan with their tab selected. */
+export const existingLoanCards: readonly ExistingLoanCard[] = [
+  {
+    id: "home-loan-takeover",
+    number: "01",
+    name: { plain: "Home Loan", accent: "Takeover" },
+    tab: "home",
+  },
+  {
+    id: "lap-takeover",
+    number: "02",
+    name: { plain: "LAP", accent: "Takeover" },
+    tab: "lap",
+  },
+];
+
+/** The existing-loan page with one tab open. */
+export function existingLoanHref(tab: ExistingLoanTab): string {
+  return `/loans/existing-loan?tab=${tab}`;
+}
+
+/** Info card next to the two takeover cards ("Existing loan" tab). */
+export const existingLoanInfoCard = {
+  title: { before: "One loan,", accent: "three", after: "options." },
+  services: [
+    { title: "Takeover", line: "Move to a bank with a better rate or service." },
+    { title: "Enhancement", line: "Get a top-up on the same property." },
+    { title: "ROI review", line: "Check if your current rate can come down." },
+  ],
+  cta: { label: "Learn more", href: "/loans/existing-loan" },
+} as const;
+
+/**
+ * Every loan the enquiry form offers, in order: the eight loan types, then the
+ * two takeovers. Values are slugs / card ids.
+ */
+export function enquiryLoanOptions(): { value: string; label: string }[] {
+  return [
+    ...loanTypes.map((l) => ({ value: l.slug, label: loanName(l) })),
+    ...existingLoanCards.map((c) => ({ value: c.id, label: loanName(c) })),
+  ];
+}
+
+/** Title and link for a card id (a loan slug or an existing-loan card id). */
+export function loanCardLink(
+  id: string,
+): { number: string; name: LoanName; href: string } | null {
+  const loan = loanTypes.find((l) => l.slug === id);
+  if (loan) return { number: loan.number, name: loan.name, href: `/loans/${loan.slug}` };
+  const card = existingLoanCards.find((c) => c.id === id);
+  if (card) return { number: card.number, name: card.name, href: existingLoanHref(card.tab) };
+  return null;
+}
 
 export const loanTypesNote =
   "[[PLACEHOLDER: confirm exact products with the client]]";
@@ -165,9 +243,14 @@ export const loanTypesSection = {
   allLink: { label: "View all loans", href: "/loans" },
   cardCta: "Explore",
   swipeHint: "Swipe",
+  /** Under the "All" tab: switches to the "Existing loan" tab. */
+  existingNote: "Already have a home loan or LAP? See takeover and top-up options",
 } as const;
 
-/** Filter tabs above the loan cards. `slugs: null` shows every loan type. */
+/**
+ * Filter tabs above the loan cards. `slugs: null` shows every loan type;
+ * "existing" shows the two takeover cards and the info card instead.
+ */
 export const loanTypeTabs = [
   { id: "all", label: "All", slugs: null },
   {
@@ -178,7 +261,7 @@ export const loanTypeTabs = [
       "personal-loan",
       "car-loan",
       "vehicle-refinance",
-      "balance-transfer",
+      "education-loan",
     ],
   },
   {
@@ -188,12 +271,13 @@ export const loanTypeTabs = [
       "business-loan",
       "loan-against-property",
       "vehicle-refinance",
-      "balance-transfer",
+      "construction-equipment-loan",
     ],
   },
+  { id: "existing", label: "Existing loan", slugs: [] },
 ] as const;
 
-/** Muted second line of each card title (two-tone, same serif). */
+/** Muted second line of each card title (two-tone, same serif), by card id. */
 export const loanCardPhrases: Record<string, string> = {
   "home-loan": "for the house your family deserves.",
   "loan-against-property": "unlock the value of what you own.",
@@ -201,7 +285,10 @@ export const loanCardPhrases: Record<string, string> = {
   "personal-loan": "for life's big moments.",
   "car-loan": "drive home with easy EMIs.",
   "vehicle-refinance": "raise funds on the vehicle you own.",
-  "balance-transfer": "pay less on the loan you already have.",
+  "education-loan": "for the future you're working towards.",
+  "construction-equipment-loan": "to buy the machines that build.",
+  "home-loan-takeover": "move, top up or lower your rate.",
+  "lap-takeover": "get more from your property loan.",
 };
 
 /**
@@ -258,17 +345,35 @@ export const loanCardWidgets: Record<string, LoanCardWidget> = {
     amount: 350000,
     chip: "Funds available",
   },
-  "balance-transfer": {
+  "education-loan": {
+    kind: "amount",
+    label: "COURSE FEES",
+    amount: 1200000,
+    chip: "Admission confirmed",
+  },
+  "construction-equipment-loan": {
+    kind: "amount",
+    label: "NEW EXCAVATOR",
+    amount: 3500000,
+    chip: "Funded",
+  },
+  "home-loan-takeover": {
     kind: "rate",
     label: "YOUR RATE",
     old: "Old",
     new: "New",
   },
+  "lap-takeover": {
+    kind: "amount",
+    label: "TOP-UP",
+    amount: 800000,
+    chip: "Extra funds",
+  },
 };
 
 /**
- * Last card in the loan grid (under every tab): not a loan, a prompt to ask for
- * a call back. No photo.
+ * Last card in the loan grid (under every new-loan tab): not a loan, a prompt to
+ * ask for a call back. No photo.
  */
 export const loanHelpCard = {
   title: { before: "Not sure", accent: "which", after: "loan?" },
@@ -287,8 +392,11 @@ export const footer = {
       { label: "How it works", href: "/#how-it-works" },
       { label: "EMI Calculator", href: "/emi-calculator" },
       { label: "Track my loan", href: "/track" },
+      { label: "Login", href: "/login" },
       { label: "Contact", href: "/contact" },
     ],
+    /** After the eight loan types in the Loans column. */
+    loansExtra: { label: "Existing loan takeover", href: "/loans/existing-loan" },
   },
   legal: [
     { label: "Lending partners", href: "/#partners" },
@@ -374,7 +482,16 @@ export const howItWorks = {
 /* ───────────────────────── EMI calculator ───────────────────────── */
 
 export type EmiPreset = {
-  id: "home" | "personal" | "business" | "car" | "refinance" | "property";
+  id:
+    | "home"
+    | "personal"
+    | "business"
+    | "car"
+    | "refinance"
+    | "property"
+    | "education"
+    | "equipment"
+    | "takeover";
   label: string;
   /** Loan slug sent with the enquiry. */
   slug: string;
@@ -435,6 +552,30 @@ export const emiCalculator = {
       slug: "loan-against-property",
       amount: 2_000_000,
       rate: 10,
+      years: 15,
+    },
+    {
+      id: "education",
+      label: "Education",
+      slug: "education-loan",
+      amount: 1_000_000,
+      rate: 10,
+      years: 7,
+    },
+    {
+      id: "equipment",
+      label: "Equipment",
+      slug: "construction-equipment-loan",
+      amount: 3_000_000,
+      rate: 11,
+      years: 4,
+    },
+    {
+      id: "takeover",
+      label: "Takeover",
+      slug: "home-loan-takeover",
+      amount: 2_000_000,
+      rate: 9,
       years: 15,
     },
   ] satisfies readonly EmiPreset[],
@@ -664,9 +805,24 @@ export type ProfileIcon =
   | "taxi"
   | "trending-down"
   | "wallet"
-  | "plus";
+  | "plus"
+  | "graduation"
+  | "excavator"
+  | "construction"
+  | "percent"
+  | "arrows"
+  | "school";
 
 export type LoanProfile = { icon: ProfileIcon; title: string; line: string };
+
+/** One documents checklist. A loan with two lists shows them as tabs. */
+export type DocumentList = { label: string; items: readonly string[] };
+
+export type LoanDocumentsCopy = {
+  /** One list: shown without tabs. Two lists: tabs with these labels. */
+  lists: readonly [DocumentList] | readonly [DocumentList, DocumentList];
+  note: string;
+};
 
 /** Copy for one loan page (CONTENT.md "Loan pages"). */
 export type LoanPage = {
@@ -674,13 +830,9 @@ export type LoanPage = {
   headline: { before: string; accent: string; after: string };
   sub: string;
   profiles: readonly [LoanProfile, LoanProfile, LoanProfile, LoanProfile];
-  documents: {
-    /** Tab labels. Default "Salaried" / "Self-employed". */
-    tabs?: readonly [string, string];
-    salaried: readonly string[];
-    selfEmployed: readonly string[];
-    note: string;
-  };
+  /** Optional small line under the "Who it's for" cards, pointing to another loan. */
+  crossLink?: { text: string; link: { label: string; href: string } };
+  documents: LoanDocumentsCopy;
   faq: readonly [FaqItem, FaqItem, FaqItem, FaqItem];
   /**
    * EMI calculator start values. `preset` selects that chip; null (no matching
@@ -689,7 +841,7 @@ export type LoanPage = {
   emi:
     | { preset: EmiPreset["id"] }
     | { preset: null; amount: number; rate: number; years: number };
-  /** The three "Other loans" cards. */
+  /** The three "Other loans" cards: loan slugs or existing-loan card ids. */
   related: readonly [string, string, string];
 };
 
@@ -708,7 +860,6 @@ export const loanPageCopy = {
   documents: {
     label: "DOCUMENTS YOU'LL NEED",
     title: { before: "Simple paperwork.", accent: "We'll guide you." },
-    tabs: ["Salaried", "Self-employed"] as const,
     help: {
       title: "Don't have everything? That's okay.",
       body: "Send what you have and we'll tell you what's missing.",
@@ -723,9 +874,11 @@ export const loanPageCopy = {
   otherLoans: { label: "OTHER LOANS" },
 } as const;
 
-/** Loan name as plain text, e.g. "Home Loan". */
-export function loanName(loan: LoanType): string {
-  return `${loan.name.plain} ${loan.name.accent}`;
+/** Loan name as plain text, e.g. "Home Loan" or "Construction Equipment Loan". */
+export function loanName(loan: { name: LoanName }): string {
+  return [loan.name.plain, loan.name.accent, loan.name.after]
+    .filter(Boolean)
+    .join(" ");
 }
 
 export const loanPages: Record<string, LoanPage> = {
@@ -740,8 +893,8 @@ export const loanPages: Record<string, LoanPage> = {
     profiles: [
       {
         icon: "briefcase",
-        title: "Salaried employees",
-        line: "Government, private or bank staff with a steady monthly salary.",
+        title: "Any salaried or retired person (age under 65 years)",
+        line: "A steady salary or pension, from government, private or bank service.",
       },
       {
         icon: "store",
@@ -760,21 +913,29 @@ export const loanPages: Record<string, LoanPage> = {
       },
     ],
     documents: {
-      salaried: [
-        "PAN card",
-        "Aadhaar card",
-        "Last 3 months' salary slips",
-        "Last 6 months' bank statements",
-        "Form 16 / ITR (2 years)",
-        "Property documents",
-      ],
-      selfEmployed: [
-        "PAN card",
-        "Aadhaar card",
-        "ITR with computation (3 years)",
-        "Last 12 months' bank statements",
-        "Business proof (trade licence / GST)",
-        "Property documents",
+      lists: [
+        {
+          label: "Salaried",
+          items: [
+            "PAN card",
+            "Aadhaar card",
+            "Last 3 months' salary slips",
+            "Last 6 months' bank statements",
+            "Form 16 / ITR (2 years)",
+            "Property documents",
+          ],
+        },
+        {
+          label: "Self-employed",
+          items: [
+            "PAN card",
+            "Aadhaar card",
+            "ITR with computation (3 years)",
+            "Last 12 months' bank statements",
+            "Business proof (trade licence / GST)",
+            "Property documents",
+          ],
+        },
       ],
       note: "The exact list depends on the bank. We'll tell you exactly what's needed for your case.",
     },
@@ -797,11 +958,11 @@ export const loanPages: Record<string, LoanPage> = {
       {
         question: "Can I transfer my existing home loan?",
         answer:
-          "Yes. This is called a balance transfer: another bank takes over your loan on its own terms. We'll compare and tell you whether the switch is worth the charges.",
+          "Yes. This is called a home loan takeover: another bank takes over your loan on its own terms, and can add a top-up. We'll compare and tell you whether the move is worth the charges.",
       },
     ],
     emi: { preset: "home" },
-    related: ["loan-against-property", "balance-transfer", "personal-loan"],
+    related: ["loan-against-property", "home-loan-takeover", "personal-loan"],
   },
 
   "loan-against-property": {
@@ -814,14 +975,14 @@ export const loanPages: Record<string, LoanPage> = {
     sub: "Use the house, shop or building you own to raise funds for your business, your children's studies or a big family need. You keep living in it or using it. We find a lender that fits and look after the papers.",
     profiles: [
       {
+        icon: "house",
+        title: "Home owners and flat owners",
+        line: "Own a house or flat in your name and need a larger sum for the family.",
+      },
+      {
         icon: "store",
         title: "Business owners",
         line: "Need working capital or money to expand, repaid over more years.",
-      },
-      {
-        icon: "house",
-        title: "Homeowners",
-        line: "Own a house in your name and need a larger sum for the family.",
       },
       {
         icon: "building",
@@ -835,23 +996,31 @@ export const loanPages: Record<string, LoanPage> = {
       },
     ],
     documents: {
-      salaried: [
-        "PAN card",
-        "Aadhaar card",
-        "Last 3 months' salary slips",
-        "Last 6 months' bank statements",
-        "Form 16 (2 years)",
-        "Property papers (sale deed, mutation, land records)",
-        "Latest property tax receipt",
-      ],
-      selfEmployed: [
-        "PAN card",
-        "Aadhaar card",
-        "ITR with computation (3 years)",
-        "Last 12 months' bank statements",
-        "Business proof (trade licence / GST)",
-        "Property papers (sale deed, mutation, land records)",
-        "Latest property tax receipt",
+      lists: [
+        {
+          label: "Salaried",
+          items: [
+            "PAN card",
+            "Aadhaar card",
+            "Last 3 months' salary slips",
+            "Last 6 months' bank statements",
+            "Form 16 (2 years)",
+            "Property papers (sale deed, mutation, land records)",
+            "Latest property tax receipt",
+          ],
+        },
+        {
+          label: "Self-employed",
+          items: [
+            "PAN card",
+            "Aadhaar card",
+            "ITR with computation (3 years)",
+            "Last 12 months' bank statements",
+            "Business proof (trade licence / GST)",
+            "Property papers (sale deed, mutation, land records)",
+            "Latest property tax receipt",
+          ],
+        },
       ],
       note: "Lenders send someone to value the property and a lawyer to check its papers. Clear, up-to-date land records make this smoother.",
     },
@@ -878,7 +1047,7 @@ export const loanPages: Record<string, LoanPage> = {
       },
     ],
     emi: { preset: "property" },
-    related: ["business-loan", "home-loan", "balance-transfer"],
+    related: ["business-loan", "home-loan", "lap-takeover"],
   },
 
   "business-loan": {
@@ -912,22 +1081,30 @@ export const loanPages: Record<string, LoanPage> = {
       },
     ],
     documents: {
-      tabs: ["Proprietor", "Partnership / company"],
-      salaried: [
-        "PAN card",
-        "Aadhaar card",
-        "GST registration or trade licence",
-        "ITR with computation (2 years)",
-        "Last 12 months' current account statements",
-        "Proof of business address",
-      ],
-      selfEmployed: [
-        "PAN of the firm or company",
-        "KYC of all partners or directors",
-        "Partnership deed, or MOA and AOA",
-        "GST returns (last 12 months)",
-        "Audited financials (2 years)",
-        "Last 12 months' bank statements",
+      lists: [
+        {
+          label: "Proprietor",
+          items: [
+            "PAN card",
+            "Aadhaar card",
+            "Trade licence / GST returns / labour licence for the last 3 years or more (business vintage proof)",
+            "ITR with computation (2 years)",
+            "Last 12 months' current account statements",
+            "Proof of business address",
+          ],
+        },
+        {
+          label: "Partnership / company",
+          items: [
+            "PAN of the firm or company",
+            "KYC of all partners or directors",
+            "Partnership deed, or MOA and AOA",
+            "Trade licence / GST returns / labour licence for the last 3 years or more (business vintage proof)",
+            "GST returns (last 12 months)",
+            "Audited financials (2 years)",
+            "Last 12 months' bank statements",
+          ],
+        },
       ],
       note: "Lenders look closely at how long the business has been running and how money moves through its account.",
     },
@@ -954,17 +1131,17 @@ export const loanPages: Record<string, LoanPage> = {
       },
     ],
     emi: { preset: "business" },
-    related: ["loan-against-property", "vehicle-refinance", "personal-loan"],
+    related: ["loan-against-property", "construction-equipment-loan", "vehicle-refinance"],
   },
 
   "personal-loan": {
     seo: {
-      title: "Personal Loan in Assam | Compare Banks & NBFCs | Northeast Magnate",
+      title: "Personal Loan in Assam | For Salaried People | Northeast Magnate",
       description:
-        "For a wedding, treatment, studies or an urgent need. No property needed. We compare personal loans from banks and NBFCs and keep the paperwork light.",
+        "For a wedding, treatment, studies or an urgent need. For salaried people, no property needed. We compare personal loans from banks and NBFCs and keep the paperwork light.",
     },
     headline: { before: "Help for the moments", accent: "that matter.", after: "" },
-    sub: "A wedding in the family, a hospital bill, college fees, or simply a cushion when money is tight. No property needed. We compare lenders and keep the paperwork light.",
+    sub: "A wedding in the family, a hospital bill, college fees, or simply a cushion when money is tight. For salaried people, with no property needed. We compare lenders and keep the paperwork light.",
     profiles: [
       {
         icon: "landmark",
@@ -977,9 +1154,9 @@ export const loanPages: Record<string, LoanPage> = {
         line: "Working at an established company, with salary paid into your bank.",
       },
       {
-        icon: "stethoscope",
-        title: "Self-employed professionals",
-        line: "Doctors, lawyers and consultants with a few years of returns filed.",
+        icon: "school",
+        title: "Teachers and healthcare staff",
+        line: "School, college or hospital staff with a salary credited every month.",
       },
       {
         icon: "heart",
@@ -988,21 +1165,18 @@ export const loanPages: Record<string, LoanPage> = {
       },
     ],
     documents: {
-      salaried: [
-        "PAN card",
-        "Aadhaar card",
-        "Last 3 months' salary slips",
-        "Last 3 months' salary account statements",
-        "Employee ID card",
-        "Recent passport-size photo",
-      ],
-      selfEmployed: [
-        "PAN card",
-        "Aadhaar card",
-        "ITR (2 years)",
-        "Last 6 months' bank statements",
-        "Proof of office or practice",
-        "Professional registration, if you have one",
+      lists: [
+        {
+          label: "Salaried",
+          items: [
+            "PAN card",
+            "Aadhaar card",
+            "Last 3 months' salary slips",
+            "Latest 6 months' salary-credited bank statement",
+            "Employee ID card",
+            "Recent passport-size photo",
+          ],
+        },
       ],
       note: "No security is needed. Your credit score and income matter most, so keep your other EMIs and card bills paid on time.",
     },
@@ -1015,7 +1189,7 @@ export const loanPages: Record<string, LoanPage> = {
       {
         question: "Do I need a guarantor or security?",
         answer:
-          "Usually not. A personal loan is given on your income and repayment record. Now and then a lender may ask for a co-applicant.",
+          "Usually not. A personal loan is given on your salary and repayment record. Now and then a lender may ask for a co-applicant.",
       },
       {
         question: "Can I repay early?",
@@ -1029,17 +1203,17 @@ export const loanPages: Record<string, LoanPage> = {
       },
     ],
     emi: { preset: "personal" },
-    related: ["home-loan", "car-loan", "balance-transfer"],
+    related: ["home-loan", "car-loan", "education-loan"],
   },
 
   "car-loan": {
     seo: {
-      title: "Car Loan in Assam | New & Used Cars | Northeast Magnate",
+      title: "Car Loan in Assam | New Cars | Compare Banks | Northeast Magnate",
       description:
-        "Buying a new or used car? We compare car loans from banks and NBFCs, coordinate with your dealer and keep you updated until you drive home.",
+        "Buying a new car? We compare car loans from banks and NBFCs for the best rate available to you, coordinate with your dealer and keep you updated until you drive home.",
     },
     headline: { before: "The keys to your next car,", accent: "sorted.", after: "" },
-    sub: "New from the showroom or a good used car from a seller you trust. We compare lenders, coordinate with your dealer, and keep you posted until you drive out.",
+    sub: "A new car from the showroom, with an EMI that fits your budget. We compare banks to find you the best interest rate (ROI) available. We coordinate with your dealer and keep you posted until you drive out.",
     profiles: [
       {
         icon: "users",
@@ -1058,34 +1232,42 @@ export const loanPages: Record<string, LoanPage> = {
       },
       {
         icon: "car",
-        title: "Used car buyers",
-        line: "Found a good second-hand car and need the financing arranged.",
+        title: "Families moving to a bigger car",
+        line: "Trading up to more seats and more boot space as the family grows.",
       },
     ],
     documents: {
-      salaried: [
-        "PAN card",
-        "Aadhaar card",
-        "Last 3 months' salary slips",
-        "Last 6 months' bank statements",
-        "Proforma invoice from the dealer",
-        "Address proof, if different from Aadhaar",
+      lists: [
+        {
+          label: "Salaried",
+          items: [
+            "PAN card",
+            "Aadhaar card",
+            "Last 3 months' salary slips",
+            "Last 6 months' bank statements",
+            "Proforma invoice from the dealer",
+            "Address proof, if different from Aadhaar",
+          ],
+        },
+        {
+          label: "Self-employed",
+          items: [
+            "PAN card",
+            "Aadhaar card",
+            "ITR (2 years)",
+            "Last 12 months' bank statements",
+            "Proforma invoice from the dealer",
+            "Business address proof",
+          ],
+        },
       ],
-      selfEmployed: [
-        "PAN card",
-        "Aadhaar card",
-        "ITR (2 years)",
-        "Last 12 months' bank statements",
-        "Proforma invoice from the dealer",
-        "Business address proof",
-      ],
-      note: "Buying used? The lender will also want the car's RC, its insurance and a valuation report.",
+      note: "After delivery, the lender will also want a copy of the car's RC and insurance in your name.",
     },
     faq: [
       {
-        question: "Can I get a loan for a used car?",
+        question: "Which bank will give me the lowest rate?",
         answer:
-          "Yes. Several lenders finance used cars, depending on the car's age and condition. The amount is based on what the car is worth, not the asking price.",
+          "It changes with your income, your credit score, the car and each bank's offers at the time. We compare several banks for your profile and show you the rate (ROI) each one offers, so you can choose.",
       },
       {
         question: "How much do I need to pay as down payment?",
@@ -1095,7 +1277,7 @@ export const loanPages: Record<string, LoanPage> = {
       {
         question: "Can I buy from any dealer?",
         answer:
-          "For a new car, almost any authorised dealer works. For a used one, lenders may prefer known dealers, or ask for extra checks on a private sale.",
+          "Almost any authorised dealer works. Tell us the showroom you've chosen and we'll coordinate with them on the invoice and the payment.",
       },
       {
         question: "Will the car be in my name?",
@@ -1109,12 +1291,12 @@ export const loanPages: Record<string, LoanPage> = {
 
   "vehicle-refinance": {
     seo: {
-      title: "Vehicle Refinance in Assam | Cars, Taxis & Trucks | Northeast Magnate",
+      title: "Vehicle Refinance in Assam | Cars, Trucks & JCBs | Northeast Magnate",
       description:
-        "Raise funds on the car, taxi or truck you own, or move your vehicle loan to better terms. We find the lender and handle the paperwork across Assam.",
+        "Raise funds on the car, truck, excavator or JCB you own, or move your loan on it to better terms. We find the lender and handle the paperwork across Assam.",
     },
     headline: { before: "Your vehicle can do", accent: "more", after: "for you." },
-    sub: "Raise funds against the car or commercial vehicle you already own, or move your existing vehicle loan to better terms. We find the right lender and handle the paperwork.",
+    sub: "Raise funds against the car, commercial vehicle or construction equipment you already own, or move your existing loan on it to better terms. We find the right lender and handle the paperwork.",
     profiles: [
       {
         icon: "car",
@@ -1127,9 +1309,9 @@ export const loanPages: Record<string, LoanPage> = {
         line: "A taxi, pickup or truck can back a loan for repairs or another vehicle.",
       },
       {
-        icon: "truck",
-        title: "Business owners with company vehicles",
-        line: "Vehicles in the firm's name can help raise working capital.",
+        icon: "excavator",
+        title: "Owners of commercial equipment like excavators and JCBs",
+        line: "A machine you already own can raise funds for your next contract.",
       },
       {
         icon: "trending-down",
@@ -1137,23 +1319,38 @@ export const loanPages: Record<string, LoanPage> = {
         line: "Moving to a lender with better terms could ease your monthly outgo.",
       },
     ],
+    crossLink: {
+      text: "Buying new equipment?",
+      link: {
+        label: "See Construction Equipment Loan",
+        href: "/loans/construction-equipment-loan",
+      },
+    },
     documents: {
-      salaried: [
-        "PAN card",
-        "Aadhaar card",
-        "RC book (registration certificate)",
-        "Valid vehicle insurance",
-        "Last 3 months' salary slips",
-        "Last 6 months' bank statements",
-      ],
-      selfEmployed: [
-        "PAN card",
-        "Aadhaar card",
-        "RC book",
-        "Valid vehicle insurance",
-        "ITR (2 years)",
-        "Last 12 months' bank statements",
-        "Business proof",
+      lists: [
+        {
+          label: "Salaried",
+          items: [
+            "PAN card",
+            "Aadhaar card",
+            "RC book (registration certificate)",
+            "Valid vehicle insurance",
+            "Last 3 months' salary slips",
+            "Last 6 months' bank statements",
+          ],
+        },
+        {
+          label: "Self-employed",
+          items: [
+            "PAN card",
+            "Aadhaar card",
+            "RC book",
+            "Valid vehicle insurance",
+            "ITR (2 years)",
+            "Last 12 months' bank statements",
+            "Business proof",
+          ],
+        },
       ],
       note: "The lender will check your vehicle's age and value. The exact list depends on the bank.",
     },
@@ -1164,9 +1361,9 @@ export const loanPages: Record<string, LoanPage> = {
           "It depends on what your vehicle is worth today, how old it is, and your income. The lender values the vehicle and decides the amount. We'll tell you honestly what to expect before you apply.",
       },
       {
-        question: "Can I refinance a commercial vehicle like a taxi or truck?",
+        question: "Can I refinance a commercial vehicle or a machine like a JCB?",
         answer:
-          "Yes. Many lenders refinance taxis, pickups and trucks. They look at the vehicle's age and condition, and at how much it earns for you.",
+          "Yes. Many lenders refinance taxis, pickups and trucks, and construction equipment such as excavators and JCBs. They look at its age and condition, and at how much it earns for you. Buying a new machine instead? See our Construction Equipment Loan page.",
       },
       {
         question: "My vehicle loan isn't fully paid yet. Can I still refinance?",
@@ -1180,86 +1377,404 @@ export const loanPages: Record<string, LoanPage> = {
       },
     ],
     emi: { preset: "refinance" },
-    related: ["car-loan", "business-loan", "balance-transfer"],
+    related: ["car-loan", "construction-equipment-loan", "business-loan"],
   },
 
-  "balance-transfer": {
+  "education-loan": {
     seo: {
-      title: "Loan Balance Transfer in Assam | Switch Lenders | Northeast Magnate",
+      title: "Education Loan in Assam | Study in India or Abroad | Northeast Magnate",
       description:
-        "Paying too much on an existing loan? We check whether switching is worth it after charges, then handle the move to a new lender, with a top-up if you need one.",
+        "Planning higher studies in India or abroad? We help students and parents compare education loans from banks and NBFCs and get the paperwork right.",
     },
-    headline: { before: "Your loan,", accent: "on fairer terms.", after: "" },
-    sub: "Already paying a home, property or personal loan? If another lender offers better terms, we help you move it, with a top-up if you need extra funds. We check the numbers first, so you only switch when it's worth it.",
+    headline: { before: "The course you want,", accent: "the support you need.", after: "" },
+    sub: "Got your admission, in India or abroad? We help students and parents find a lender that fits, explain the terms in plain words, and get the file ready before the fees fall due.",
     profiles: [
       {
-        icon: "house",
-        title: "Home loan borrowers",
-        line: "Your rate hasn't come down while new borrowers are offered less.",
+        icon: "graduation",
+        title: "Students going for higher studies in India",
+        line: "Degree, postgraduate or professional courses at a recognised college.",
       },
       {
-        icon: "building",
-        title: "Property loan borrowers",
-        line: "Want a longer tenure, a lighter EMI or simply better service.",
+        icon: "globe",
+        title: "Students going abroad",
+        line: "Admitted to a university overseas, with tuition, travel and living costs to plan.",
       },
       {
-        icon: "wallet",
-        title: "Personal loan borrowers",
-        line: "Carrying a costly personal loan you'd like to make lighter.",
+        icon: "users",
+        title: "Parents applying as co-applicants",
+        line: "Most education loans need a parent or guardian to sign with the student.",
       },
       {
-        icon: "plus",
-        title: "Anyone who needs a top-up",
-        line: "Want extra funds added on top of the balance you're moving.",
+        icon: "briefcase",
+        title: "Working professionals going back to study",
+        line: "Taking a break from work for a master's or a specialised course.",
       },
     ],
     documents: {
-      salaried: [
-        "PAN card",
-        "Aadhaar card",
-        "Last 3 months' salary slips",
-        "Last 6 months' bank statements",
-        "Statement of your current loan",
-        "Foreclosure letter from your current lender",
-        "Property papers (home and property loans)",
+      lists: [
+        {
+          label: "Student and co-applicant",
+          items: [
+            "Admission letter from the college or university",
+            "Fee structure",
+            "Mark sheets and certificates",
+            "Student's PAN and Aadhaar",
+            "Co-applicant's (parent's) PAN and Aadhaar",
+            "Co-applicant's income proof",
+            "Last 6 months' bank statements of the co-applicant",
+            "Property documents (only for larger loan amounts, if the bank asks for security)",
+          ],
+        },
       ],
-      selfEmployed: [
-        "PAN card",
-        "Aadhaar card",
-        "ITR with computation (2 years)",
-        "Last 12 months' bank statements",
-        "Statement of your current loan",
-        "Foreclosure letter from your current lender",
-        "Property papers (home and property loans)",
-      ],
-      note: "A new lender will want to see a clean record of EMIs on the loan you're moving. Missed payments make a switch harder.",
+      note: "Lenders look at the course, the college and the co-applicant's income. The exact list depends on the bank and the amount you need.",
     },
     faq: [
       {
-        question: "When is a balance transfer worth it?",
+        question: "Can I get an education loan for studying abroad?",
         answer:
-          "When what you save over the remaining years is clearly more than the cost of switching: processing fees, legal and valuation charges, and any foreclosure fee. We do this sum with you before anything is filed.",
+          "Yes. Many banks and NBFCs fund courses abroad once you have an admission letter. They look at the university, the course and the co-applicant's income. Larger amounts may need property as security.",
       },
       {
-        question: "What is a top-up loan?",
+        question: "Do my parents need to be co-applicants?",
         answer:
-          "Extra money the new lender adds on top of the balance it takes over. It's repaid with the same EMI schedule and can work out cheaper than a separate personal loan.",
+          "Usually, yes. Most lenders want a parent, guardian or spouse with an income to sign along with the student, because the student isn't earning yet.",
       },
       {
-        question: "Will my current bank try to stop me?",
+        question: "When do I start repaying?",
         answer:
-          "It can't stop you, but it may offer you a lower rate to stay. If it does, that might be the simplest win of all. We'll help you compare both options honestly.",
+          "Most education loans give a break during the course and for a short time after it, called the moratorium. Some lenders ask for the interest to be paid during this time. The terms differ by bank, and we'll explain them before you sign.",
       },
       {
-        question: "What happens to my property papers?",
+        question: "Does the loan cover hostel and other costs?",
         answer:
-          "When the old loan is closed, your current lender hands the original papers over to the new one. We follow up on this handover so nothing is left hanging.",
+          "Often, yes. Besides tuition, many lenders cover hostel or living costs, books, a laptop, exam fees and travel for courses abroad, as long as they are part of the college's cost estimate.",
       },
     ],
-    emi: { preset: null, amount: 2_000_000, rate: 9, years: 15 },
-    related: ["home-loan", "loan-against-property", "personal-loan"],
+    emi: { preset: "education" },
+    related: ["personal-loan", "loan-against-property", "home-loan"],
+  },
+
+  "construction-equipment-loan": {
+    seo: {
+      title: "Construction Equipment Loan in Assam | Excavators, JCBs & Cranes | Northeast Magnate",
+      description:
+        "Buying an excavator, JCB, crane or other construction machine? We compare equipment loans from banks and NBFCs and prepare a complete file for you.",
+    },
+    headline: { before: "The right machine,", accent: "on the right terms.", after: "" },
+    sub: "Taking on a bigger contract or adding to your fleet? Tell us the machine you want. We find a lender that finances it, work with your dealer on the quotation, and keep the file moving.",
+    profiles: [
+      {
+        icon: "building",
+        title: "Contractors and construction companies",
+        line: "Firms taking on bigger work that needs machines of their own.",
+      },
+      {
+        icon: "excavator",
+        title: "Equipment rental businesses",
+        line: "Adding machines to hire out to builders and project sites.",
+      },
+      {
+        icon: "construction",
+        title: "Road and infrastructure project workers",
+        line: "Roads, bridges and public works that need heavy machines on site.",
+      },
+      {
+        icon: "users",
+        title: "First-time equipment buyers with work experience",
+        line: "You've run machines for others and now want one of your own.",
+      },
+    ],
+    documents: {
+      lists: [
+        {
+          label: "Business",
+          items: [
+            "Quotation or proforma invoice for the equipment",
+            "PAN and Aadhaar",
+            "Business vintage proof (trade licence / GST returns for 3+ years)",
+            "ITR for the last 2-3 years",
+            "Last 12 months' bank statements",
+            "RC of existing equipment (if any)",
+            "Work orders or contracts (if available)",
+          ],
+        },
+      ],
+      note: "Lenders look at your experience with machines, the work you have lined up, and the make and model you're buying.",
+    },
+    faq: [
+      {
+        question: "Can I buy used construction equipment?",
+        answer:
+          "Some lenders do finance used machines, depending on their age, condition and papers. The amount is based on the machine's valued price, not the seller's asking price. Tell us about the machine and we'll check which lenders consider it.",
+      },
+      {
+        question: "Do I need experience to get this loan?",
+        answer:
+          "It helps a lot. Lenders like to see that you have run or owned machines before, or have work orders lined up. First-time buyers with a few years of site experience can still apply.",
+      },
+      {
+        question: "What machines can I finance?",
+        answer:
+          "Most construction and earth-moving equipment: excavators, backhoe loaders like JCBs, cranes, road rollers, tippers and concrete mixers. The lender will want a quotation from an authorised dealer.",
+      },
+      {
+        question: "Will the machine itself be the security?",
+        answer:
+          "Usually, yes. The lender's interest is noted on the machine's papers until the loan is repaid. For larger amounts or newer businesses, some lenders may ask for extra security.",
+      },
+    ],
+    emi: { preset: "equipment" },
+    related: ["vehicle-refinance", "business-loan", "loan-against-property"],
   },
 };
+
+/* ───────────────────────── Existing loan (/loans/existing-loan) ───────────────────────── */
+
+export type ExistingLoanService = { icon: ProfileIcon; title: string; line: string };
+
+export type ExistingLoanTabCopy = {
+  label: string;
+  /** Card id: enquiry form value, photo and widget. */
+  cardId: ExistingLoanCardId;
+  /** Lower-case name for "Get help with your …" and the WhatsApp message. */
+  formName: string;
+  services: readonly [ExistingLoanService, ExistingLoanService, ExistingLoanService];
+  profiles: readonly [LoanProfile, LoanProfile, LoanProfile, LoanProfile];
+  documentsNote: string;
+  faq: readonly [FaqItem, FaqItem, FaqItem, FaqItem];
+};
+
+/** Copy for /loans/existing-loan (CONTENT.md "Existing loan"). */
+export const existingLoanPage = {
+  path: "/loans/existing-loan",
+  breadcrumb: "Existing loan",
+  seo: {
+    title: "Home Loan & LAP Takeover in Assam | Top-up & Rate Review | Northeast Magnate",
+    description:
+      "Already paying a home loan or loan against property? We help you move it to another bank, get a top-up on the same property, or have your interest rate reviewed.",
+  },
+  headline: {
+    before: "Already paying a loan? Make it",
+    accent: "work better",
+    after: "for you.",
+  },
+  sub: "For existing home loans and loans against property. We help you move your loan, get extra funds, or get your interest rate reviewed.",
+  tabsLabel: "Your current loan",
+  servicesSection: {
+    label: "HOW WE CAN HELP",
+    title: { before: "One loan,", accent: "three options." },
+  },
+  documents: [
+    "Current loan sanction letter",
+    "Latest loan account statement (12 months)",
+    "List of documents held by the current bank",
+    "Property documents",
+    "PAN and Aadhaar",
+    "Income proof",
+    "Last 6 months' bank statements",
+  ],
+  /** Documents list label (one list, so no tabs are shown). */
+  documentsLabel: "Your current loan",
+  /** {loan} is the tab's `formName`. */
+  whatsappPrefill:
+    "Hi Northeast Magnate, I'd like help with a {loan}. (From: {page})",
+  emi: { preset: "takeover" } satisfies LoanPage["emi"],
+  tabs: {
+    home: {
+      label: "Existing Home Loan",
+      cardId: "home-loan-takeover",
+      formName: "home loan takeover",
+      services: [
+        {
+          icon: "arrows",
+          title: "Takeover",
+          line: "Move your home loan to a bank offering a better interest rate or better service. We handle the transfer paperwork.",
+        },
+        {
+          icon: "plus",
+          title: "Enhancement (top-up)",
+          line: "Need extra funds? Get a top-up on your existing home loan using the same property.",
+        },
+        {
+          icon: "percent",
+          title: "ROI review",
+          line: "Paying a high interest rate on your home loan? We check if your rate can be reduced, with your current bank or another one.",
+        },
+      ],
+      profiles: [
+        {
+          icon: "trending-down",
+          title: "Home loan borrowers on a high rate",
+          line: "Your rate has stayed up while new borrowers are offered less.",
+        },
+        {
+          icon: "plus",
+          title: "Families who need extra funds",
+          line: "Repairs, a child's studies or a wedding, using the home you're already paying for.",
+        },
+        {
+          icon: "building",
+          title: "Borrowers unhappy with their bank",
+          line: "Slow replies, unclear statements, or no one to call when you need help.",
+        },
+        {
+          icon: "briefcase",
+          title: "Borrowers with a clean EMI record",
+          line: "Regular payments on your current loan make a move much easier.",
+        },
+      ],
+      documentsNote:
+        "A new bank will want to see regular EMIs on your current home loan. Missed payments make a takeover harder.",
+      faq: [
+        {
+          question: "Will moving my loan cost me anything?",
+          answer:
+            "Usually there are some costs: the new bank's processing fee, legal and valuation charges, and stamp duty on the new papers. Your current bank may also charge a fee to close the loan, depending on your loan terms. We add up every cost with you before you decide.",
+        },
+        {
+          question: "How much can I save?",
+          answer:
+            "It depends on your current rate and the new bank's offer, along with the balance and the years left on your loan. We'll show you the numbers side by side, after all costs, so you can see whether the move is worth it.",
+        },
+        {
+          question: "Can I take a top-up and move my loan at the same time?",
+          answer:
+            "Often, yes. The new bank takes over your balance and can add a top-up on the same home, if your income and the property's value allow it. You then pay one EMI for both.",
+        },
+        {
+          question: "How long does a takeover take?",
+          answer:
+            "It depends on both banks: the new bank's checks, and how quickly your current bank closes the loan and hands over the original papers. We follow up with both so the file doesn't stall.",
+        },
+      ],
+    },
+    lap: {
+      label: "Existing LAP",
+      cardId: "lap-takeover",
+      formName: "LAP takeover",
+      services: [
+        {
+          icon: "arrows",
+          title: "Takeover",
+          line: "Move your loan against property to a bank offering a better interest rate or better service. We handle the transfer paperwork.",
+        },
+        {
+          icon: "plus",
+          title: "Enhancement (top-up)",
+          line: "Need extra funds? Get a top-up on your existing loan against property using the same property.",
+        },
+        {
+          icon: "percent",
+          title: "ROI review",
+          line: "Paying a high interest rate on your loan against property? We check if your rate can be reduced, with your current bank or another one.",
+        },
+      ],
+      profiles: [
+        {
+          icon: "store",
+          title: "Business owners with a LAP",
+          line: "Need more working capital from the property already pledged.",
+        },
+        {
+          icon: "trending-down",
+          title: "Borrowers paying a high LAP rate",
+          line: "Property loans are often priced higher. It's worth checking yours.",
+        },
+        {
+          icon: "house",
+          title: "Owners whose property value has gone up",
+          line: "A higher value today can support a larger top-up.",
+        },
+        {
+          icon: "wallet",
+          title: "Anyone who wants a lighter EMI",
+          line: "Spreading the balance over more years can ease the monthly outgo.",
+        },
+      ],
+      documentsNote:
+        "The new lender will value your property again and check its papers. Any top-up depends on that new value and your income.",
+      faq: [
+        {
+          question: "Will moving my loan cost me anything?",
+          answer:
+            "Expect a few charges: the new lender's processing fee, a fresh property valuation, legal checks and stamp duty on the new mortgage papers. Your current lender may charge a closure fee, depending on your loan terms. We list every charge before you decide.",
+        },
+        {
+          question: "How much can I save?",
+          answer:
+            "That depends on your current rate and what the new lender offers, as well as the balance and the years left. We'll lay out the numbers for you, after every charge, so you can judge whether the switch makes sense.",
+        },
+        {
+          question: "Can I take a top-up and move my loan at the same time?",
+          answer:
+            "Yes, if the property's current value and your income support it. The new lender pays off your old loan and adds the extra funds on top, all against the same property, in one loan.",
+        },
+        {
+          question: "How long does a takeover take?",
+          answer:
+            "It varies with the new lender's valuation and legal checks, and with how fast your current lender releases the property papers. We stay on both sides of the handover until it's done.",
+        },
+      ],
+    },
+  } satisfies Record<ExistingLoanTab, ExistingLoanTabCopy>,
+} as const;
+
+/* ───────────────────────── Login (/login) ───────────────────────── */
+
+export type LoginCardIcon = "customer" | "employee" | "admin";
+
+/** Copy for /login and the temporary staff page (CONTENT.md "Login"). */
+export const loginPage = {
+  seo: {
+    title: "Login",
+    description:
+      "Customers track their loan here. Northeast Magnate staff sign in to the staff panel.",
+  },
+  title: { before: "Welcome", accent: "back." },
+  sub: "Choose how you'd like to sign in.",
+  cards: [
+    {
+      kind: "customer",
+      icon: "customer",
+      title: "Customer",
+      line: "Track your loan, see pending documents and upload them.",
+      cta: "Track my loan",
+      /** A site path. */
+      href: "/track",
+    },
+    {
+      kind: "staff",
+      icon: "employee",
+      title: "Employee",
+      line: "Sign in to manage leads, follow-ups, documents and attendance.",
+      cta: "Employee sign in",
+      /** Staff panel sign-in role (NEXT_PUBLIC_ADMIN_URL/sign-in?role=…). */
+      role: "employee",
+    },
+    {
+      kind: "staff",
+      icon: "admin",
+      title: "Admin",
+      line: "Full access for Northeast Magnate administrators.",
+      cta: "Admin sign in",
+      role: "admin",
+    },
+  ] satisfies readonly ({
+    icon: LoginCardIcon;
+    title: string;
+    line: string;
+    cta: string;
+  } & ({ kind: "customer"; href: string } | { kind: "staff"; role: "employee" | "admin" }))[],
+  note: "Staff accounts are created by your administrator. Customers never need a password.",
+  /** Shown at /login/staff until NEXT_PUBLIC_ADMIN_URL is set. */
+  staffSoon: {
+    seo: { title: "Staff panel coming soon" },
+    title: { before: "Staff panel", accent: "coming soon." },
+    sub: "Employee and admin sign-in will open here once the staff panel is ready. Customers can track their loan any time.",
+    back: { label: "Back to login", href: "/login" },
+    track: { label: "Track my loan", href: "/track" },
+  },
+} as const;
 
 /* ───────────────────────── Enquiry form ───────────────────────── */
 
@@ -1423,12 +1938,12 @@ export const loansOverview = {
   seo: {
     title: "All Loans | Home, Business, Personal & More | Northeast Magnate",
     description:
-      "Home, property, business, personal, car, vehicle refinance and balance transfer loans. Compare banks and NBFCs with one advisor in Assam and the Northeast.",
+      "Home, property, business, personal, car, vehicle refinance, education and construction equipment loans, plus takeovers and top-ups. Compare banks and NBFCs with one advisor in Assam and the Northeast.",
   },
   hero: {
     label: "ALL LOANS",
     headline: { before: "Find the right loan for your", accent: "next step." },
-    sub: "Seven kinds of loans, many banks, one advisor who does the running around for you.",
+    sub: "Eight kinds of loans, help with the one you already have, and one advisor who does the running around for you.",
     primaryCta: { label: "Get a free call back", href: "/#enquire" },
     secondaryCta: { label: "Talk on WhatsApp" },
   },
@@ -1436,15 +1951,20 @@ export const loansOverview = {
   guide: {
     label: "QUICK GUIDE",
     title: { before: "Not sure? Start with", accent: "what you need." },
+    /** `slug`: a loan type, or "existing-loan" for the takeover page. */
     rows: [
       { need: "I want to buy, build or extend a house", slug: "home-loan" },
       { need: "I need funds and I own land or a house", slug: "loan-against-property" },
       { need: "I want to grow my shop or business", slug: "business-loan" },
       { need: "I need money for a wedding, treatment or emergency", slug: "personal-loan" },
-      { need: "I want to buy a new or used car", slug: "car-loan" },
-      { need: "I need funds and I own a car or commercial vehicle", slug: "vehicle-refinance" },
-      { need: "I'm paying a loan and want better terms", slug: "balance-transfer" },
+      { need: "I want to buy a new car", slug: "car-loan" },
+      { need: "I need funds and I own a vehicle, excavator or JCB", slug: "vehicle-refinance" },
+      { need: "I'm going for higher studies, in India or abroad", slug: "education-loan" },
+      { need: "I want to buy an excavator, JCB or other machine", slug: "construction-equipment-loan" },
+      { need: "I'm paying a home loan or LAP and want better terms or a top-up", slug: "existing-loan" },
     ],
+    /** Link label for the "existing-loan" row (and its compare-table row). */
+    existingLabel: "Existing loan takeover",
   },
   compare: {
     label: "AT A GLANCE",
@@ -1474,16 +1994,24 @@ export const loansOverview = {
         security: "Usually no",
       },
       "car-loan": {
-        bestFor: "A new or used car",
+        bestFor: "A new car",
         security: "Yes, the car",
       },
       "vehicle-refinance": {
-        bestFor: "Raising funds on a car or commercial vehicle you own",
+        bestFor: "Raising funds on a vehicle or machine you own",
         security: "Yes, your vehicle",
       },
-      "balance-transfer": {
-        bestFor: "Moving a loan you're paying to better terms",
-        security: "Same as your current loan",
+      "education-loan": {
+        bestFor: "Higher studies in India or abroad",
+        security: "Depends on the amount",
+      },
+      "construction-equipment-loan": {
+        bestFor: "Buying an excavator, JCB or other machine",
+        security: "Yes, the equipment",
+      },
+      "existing-loan": {
+        bestFor: "Moving, topping up or re-pricing a home loan or LAP",
+        security: "Same property as your current loan",
       },
     } as Record<string, { bestFor: string; security: string }>,
     /** {count} is the number of documents (or a range, e.g. "6–7"). */

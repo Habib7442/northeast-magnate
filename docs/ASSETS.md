@@ -33,7 +33,13 @@ Universal style suffix (append to every prompt):
 | L3 | Business loan | A shop owner in a small well-stocked general store in an Assam town at evening, warm tungsten light, confident calm expression, looking at the shelves | 1200×1600 |
 | L4 | Personal loan | A young Northeast Indian woman reading a letter at a window at night, soft golden light on her face, calm relief | 1200×1600 |
 | L5 | Car loan | A new car parked on a misty hill road in Meghalaya at blue hour, headlights on, family silhouettes beside it | 1200×1600 |
-| L6 | Balance transfer | Two paper boats on a calm dark river at dusk, one moving ahead into a golden reflection, metaphorical, minimal | 1200×1600 |
+| L6 | Vehicle refinance | (supplied: `loan-refinance`) | 1024×1536 |
+| L7 | Education loan | (supplied: `loan-education`) A student holding an admission letter at a lamp-lit desk, a parent's hand on her shoulder | 1024×1536 |
+| L8 | Construction equipment loan | (supplied: `loan-construction`) A contractor in a hard hat beside a lit excavator, misty hills behind | 1024×1536 |
+| L9 | Existing loan: Home Loan Takeover | (supplied: `loan-takeover-home`) A couple on a sofa going over loan papers with a calculator | 1024×1536 |
+| L10 | Existing loan: LAP Takeover | (supplied: `loan-takeover-lap`) A man with a file standing outside his lit two-storey house at dusk | 1024×1536 |
+
+The old L6 (Balance transfer) image was removed with that page. Every loan card photo goes in `public/images/raw/` and through `pnpm images` (saturation 0.85, 800 and 1024 widths).
 | A1 | About page split hero | A loan advisor in a crisp shirt sitting across a table from an elderly couple in a warm, modest home, explaining papers, golden lamp light, trust and respect | 1600×2000 |
 | C1 | Contact page | Night street view of a small office front in an Assam town, warm interior light spilling onto a wet road, a few scooters parked | 1600×1200 |
 | S1 | City page Silchar | Silchar town in the Barak Valley at blue hour from a rooftop, hills on the horizon, mist, warm town lights | 2400×1350 |
@@ -60,7 +66,7 @@ Universal style suffix (append to every prompt):
 ## 4. Icons
 
 - Lucide React at `strokeWidth={1.5}` for UI.
-- Custom line icons (1.5px stroke, round caps, 24 and 48 sizes) for: home loan (house with an up-arrow chimney), LAP (house with key), business (shopfront), personal (person with heart), car, balance transfer (two curved arrows), doorstep (map pin with footsteps), documents (stacked papers with check), lock, phone. Draw these in Figma in the rhino's line style and export to `src/components/brand/icons/`.
+- Custom line icons (1.5px stroke, round caps, 24 and 48 sizes) for: home loan (house with an up-arrow chimney), LAP (house with key), business (shopfront), personal (person with heart), car, takeover (two curved arrows), education (graduation cap), construction equipment (excavator), doorstep (map pin with footsteps), documents (stacked papers with check), lock, phone. Draw these in Figma in the rhino's line style and export to `src/components/brand/icons/`.
 
 ## 5. Fonts
 

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { brand, contact, footer, loanTypes } from "@/content/site";
+import { brand, contact, footer, loanName, loanTypes } from "@/content/site";
 import { telHref } from "@/lib/whatsapp";
 import { Logo } from "@/components/brand/Logo";
 import { LiveClock } from "@/components/brand/LiveClock";
@@ -32,16 +32,21 @@ export async function Footer() {
             <p className="mt-6 max-w-[34ch] body-s text-text-md">{footer.shortLine}</p>
           </div>
 
-          <nav aria-label="Loans" className="lg:col-span-2 lg:col-start-6">
+          <nav aria-label="Loans" className="lg:col-span-3 lg:col-start-5">
             <ColumnTitle>Loans</ColumnTitle>
             <ul className="space-y-3 body-s">
               {loanTypes.map((loan) => (
                 <li key={loan.slug}>
                   <Link href={`/loans/${loan.slug}`} className={linkCls}>
-                    {loan.name.plain} {loan.name.accent}
+                    {loanName(loan)}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href={footer.columns.loansExtra.href} className={linkCls}>
+                  {footer.columns.loansExtra.label}
+                </Link>
+              </li>
             </ul>
           </nav>
 

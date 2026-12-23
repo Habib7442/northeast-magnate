@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useState, type FocusEvent, type PointerEvent } from "react";
-import type { LoanCardWidget, LoanType } from "@/content/site";
+import type { LoanCardWidget, LoanName } from "@/content/site";
 import { LoanIcon, type LoanIconName } from "@/components/brand/loan-icons";
+import { LoanNameText } from "./LoanNameText";
 import { LoanWidget } from "./LoanWidget";
 
 export type LoanCardMedia = {
@@ -17,31 +18,32 @@ export type LoanCardMedia = {
 /** Widths written by scripts/optimize-images.ts (1200 is clamped to the 1024px sources). */
 const WIDTHS = [800, 1024] as const;
 
-/** Rendered card width: 78vw swipe row, 2 columns from md, 4 columns from xl (1440px container). */
+/** Rendered card width: 78vw swipe row, 2 columns from md, 3 columns from lg (1440px container). */
 const SIZES =
-  "(min-width: 1280px) min(22vw, 330px), (min-width: 768px) 46vw, 78vw";
+  "(min-width: 1280px) min(30vw, 440px), (min-width: 1024px) 30vw, (min-width: 768px) 46vw, 78vw";
 
 export function srcSet(image: string, ext: "avif" | "webp") {
   return WIDTHS.map((w) => `/images/${image}-${w}.${ext} ${w}w`).join(", ");
 }
 
 type LoanCardProps = {
-  loan: LoanType;
+  /** Counter number and name (a loan type or an existing-loan card). */
+  loan: { number: string; name: LoanName };
+  /** Where the card goes: /loans/{slug}, or the existing-loan page with a tab open. */
+  href: string;
   media: LoanCardMedia;
   phrase: string;
   widget: LoanCardWidget;
-  /** Total count for the "01 / 07" counter. */
+  /** Total count for the "01 / 08" counter. */
   total: string;
   cta: string;
   reduced: boolean;
-  /** `sizes` for the photo. Default: the home grid's layout. */
+  /** `sizes` for the photo. Default: the loan grid's layout. */
   sizes?: string;
-  /** Phones: a 4:3 card instead of 3:4 (the /loans page's one-column list). */
-  wideOnPhones?: boolean;
 };
 
 /**
- * One loan type: a 3:4 photo card. The title link is stretched over the whole card
+ * One loan type: a 4:5 photo card. The title link is stretched over the whole card
  * (::after), so the widget can hold its own link (car loan → EMI calculator)
  * without nesting links.
  *
@@ -54,6 +56,7 @@ type LoanCardProps = {
  */
 export function LoanCard({
   loan,
+  href,
   media,
   phrase,
   widget,
@@ -61,7 +64,6 @@ export function LoanCard({
   cta,
   reduced,
   sizes = SIZES,
-  wideOnPhones = false,
 }: LoanCardProps) {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -89,7 +91,7 @@ export function LoanCard({
       onPointerLeave={() => setHovered(false)}
       onFocus={onFocus}
       onBlur={onBlur}
-      className={`group relative isolate flex flex-col ${wideOnPhones ? "aspect-[4/3] md:aspect-[3/4]" : "aspect-[3/4]"} overflow-hidden rounded-[20px] border border-gold-line transition-colors duration-500 ease-out before:pointer-events-none before:absolute before:inset-0 before:z-[3] before:-translate-x-[120%] before:bg-[linear-gradient(110deg,transparent_30%,rgba(251,245,228,0.08)_50%,transparent_70%)] hover:border-gold-500/40 hover:before:translate-x-[120%] hover:before:transition-transform hover:before:duration-500 hover:before:ease-out motion-reduce:before:hidden`}
+      className="group relative isolate flex aspect-[4/5] flex-col overflow-hidden rounded-[20px] border border-gold-line transition-colors duration-500 ease-out before:pointer-events-none before:absolute before:inset-0 before:z-[3] before:-translate-x-[120%] before:bg-[linear-gradient(110deg,transparent_30%,rgba(251,245,228,0.08)_50%,transparent_70%)] hover:border-gold-500/40 hover:before:translate-x-[120%] hover:before:transition-transform hover:before:duration-500 hover:before:ease-out motion-reduce:before:hidden"
     >
       {/* Pre-sized AVIF + WebP from `pnpm images`; lazy, with sizes for the layout.
           Below 1024px: the narrow card leaves almost no room to reposition the photo, so it
@@ -111,13 +113,7 @@ export function LoanCard({
           loading="lazy"
           decoding="async"
           style={{ objectPosition: media.position }}
-          className={`absolute inset-0 -z-10 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:group-hover:scale-100 max-lg:top-14 max-lg:[mask-image:linear-gradient(to_bottom,transparent,black_48px)] ${
-            // Wide phone card: no widget on touch, so the photo fills the card and the
-            // subject sits in the upper third, clear of the title.
-            wideOnPhones
-              ? "max-md:top-0 max-md:[mask-image:none] max-md:![object-position:50%_30%]"
-              : ""
-          }`}
+          className="absolute inset-0 -z-10 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:group-hover:scale-100 max-lg:top-14 max-lg:[mask-image:linear-gradient(to_bottom,transparent,black_48px)]"
         />
       </picture>
 
@@ -158,12 +154,11 @@ export function LoanCard({
       <div className="mt-auto p-5 sm:p-6">
         <h3 className="display-s">
           <Link
-            href={`/loans/${loan.slug}`}
+            href={href}
             className="after:absolute after:inset-0 after:z-[1] after:rounded-[20px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-gold-300 focus-visible:after:outline-solid"
           >
             <span className="text-text-hi">
-              {loan.name.plain}{" "}
-              <span className="accent">{loan.name.accent}</span>
+              <LoanNameText name={loan.name} />
             </span>{" "}
             <span className="block text-[#8F887B] max-md:text-[1.25rem] max-md:leading-[1.15] xl:text-[1.25rem] xl:leading-[1.15]">
               {phrase}

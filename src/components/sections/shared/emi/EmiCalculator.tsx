@@ -140,8 +140,13 @@ export function EmiCalculator({
   const tenureText = (v: number) =>
     `${v} ${unit === "years" ? (v === 1 ? "year" : "years") : v === 1 ? "month" : "months"}`;
 
+  // While the page's own starting chip is selected, the page's loan wins (e.g. the
+  // "Takeover" chip on the LAP tab sends "lap-takeover", not the chip's home slug).
   const slug =
-    PRESETS.find((p) => p.id === preset)?.slug ?? loanSlug ?? DEFAULT.slug;
+    (loanSlug && preset === initial.preset ? loanSlug : undefined) ??
+    PRESETS.find((p) => p.id === preset)?.slug ??
+    loanSlug ??
+    DEFAULT.slug;
   const ctaHref = enquiryOnPage
     ? "#enquire"
     : `/?loan=${slug}&amount=${Math.round(amount)}${emiCalculator.cta.href.slice(1)}`;

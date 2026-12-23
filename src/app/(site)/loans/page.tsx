@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { brand, loanName, loansOverview, loanTypes } from "@/content/site";
+import {
+  brand,
+  existingLoanPage,
+  loanName,
+  loansOverview,
+  loanTypes,
+} from "@/content/site";
 import { publicEnv } from "@/lib/env";
 import { defaultOgImage } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -47,16 +53,20 @@ export default function LoansPage() {
     ],
   };
 
+  // The eight loan pages, then the existing-loan (takeover) page.
+  const items = [
+    ...loanTypes.map((loan) => ({ name: loanName(loan), url: `${site}/loans/${loan.slug}` })),
+    { name: loansOverview.guide.existingLabel, url: `${site}${existingLoanPage.path}` },
+  ];
   const itemList = {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Loans",
-    numberOfItems: loanTypes.length,
-    itemListElement: loanTypes.map((loan, i) => ({
+    numberOfItems: items.length,
+    itemListElement: items.map((item, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      name: loanName(loan),
-      url: `${site}/loans/${loan.slug}`,
+      ...item,
     })),
   };
 

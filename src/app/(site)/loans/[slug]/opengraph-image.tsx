@@ -89,7 +89,8 @@ export default async function Image({
             style={{
               display: "flex",
               marginTop: 28,
-              fontSize: 120,
+              // Long names (e.g. "Construction Equipment Loan") step down to fit.
+              fontSize: loanName(loan).length > 22 ? 84 : 120,
               lineHeight: 1,
               letterSpacing: -2,
               color: "#F3EEE2",
@@ -97,6 +98,7 @@ export default async function Image({
           >
             <span>{loan.name.plain}&nbsp;</span>
             <span style={{ fontStyle: "italic", color: "#E4CD96" }}>{loan.name.accent}</span>
+            {loan.name.after ? <span>&nbsp;{loan.name.after}</span> : null}
           </div>
           <div style={{ display: "flex", marginTop: 20, fontSize: 44, color: "#8F887B" }}>
             {loanCardPhrases[loan.slug] ?? loanName(loan)}

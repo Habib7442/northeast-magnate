@@ -99,9 +99,15 @@ export function MobileMenu() {
           <WhatsAppLink className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-gold-line px-6 font-semibold text-text-hi">
             <WhatsAppIcon /> Talk on WhatsApp
           </WhatsAppLink>
-          <Link href={navActions.track.href} onClick={close} className="label mt-3 self-center py-2 text-text-md underline-offset-4 hover:underline">
-            {navActions.track.label}
-          </Link>
+          <div className="mt-3 flex items-center justify-center gap-6">
+            <Link href={navActions.track.href} onClick={close} className="label py-2 text-text-md underline-offset-4 hover:underline">
+              {navActions.track.label}
+            </Link>
+            <span aria-hidden className="h-3 w-px bg-gold-line" />
+            <Link href={navActions.login.href} onClick={close} className="label py-2 text-text-md underline-offset-4 hover:underline">
+              {navActions.login.label}
+            </Link>
+          </div>
         </m.div>
 
         <m.div variants={item} className="mt-auto flex items-center justify-between pt-10">

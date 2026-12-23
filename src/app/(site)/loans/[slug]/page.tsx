@@ -87,7 +87,7 @@ export async function generateMetadata({
  * Instant navigation: `params` is only read inside the <Suspense> boundaries, so
  * the route's shared App Shell (prefetched once for every loan link) holds the
  * URL-independent parts: the hero skeleton and the "How it works" steps. The
- * loan's own sections stream in after a client-side navigation. The seven pages
+ * loan's own sections stream in after a client-side navigation. The eight pages
  * are still prerendered in full for initial loads.
  */
 export default function LoanPage({ params }: PageProps<"/loans/[slug]">) {
@@ -174,7 +174,7 @@ async function LoanTop({ params }: { params: Params }) {
       <JsonLd data={organisation} />
       <JsonLd data={product} />
       <LoanHero loan={loan} page={page} whatsappPrefill={whatsappPrefill} />
-      <LoanProfiles profiles={page.profiles} />
+      <LoanProfiles profiles={page.profiles} crossLink={page.crossLink} />
       <LoanDocuments documents={page.documents} whatsappPrefill={whatsappPrefill} />
       {/* After the documents (#documents, linked from /loans) are in the page. */}
       <ScrollToHash />
@@ -189,7 +189,7 @@ async function LoanBottom({ params }: { params: Params }) {
     <>
       <LoanEmi slug={slug} emi={page.emi} />
       <Faq items={page.faq} whatsappPrefill={whatsappPrefill} />
-      <LoanEnquiry slug={slug} name={name} />
+      <LoanEnquiry slug={slug} formName={name.toLowerCase()} />
       <OtherLoans current={slug} related={page.related} />
       <FinalCta ctaHref={loanPageCopy.primaryCta.href} whatsappPrefill={whatsappPrefill} />
     </>

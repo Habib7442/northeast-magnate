@@ -8,7 +8,7 @@ import { WhatsAppIcon } from "@/components/brand/icons";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { HeroIntro, HeroItem } from "@/components/sections/home/hero/HeroIntro";
-import { LoanHeroBeam } from "@/components/sections/loan/LoanHero";
+import { LoanHeroBeam } from "@/components/sections/loan/LoanHeroBeam";
 import { PhotoCard, sizedPhoto } from "@/components/sections/shared/PhotoCard";
 import { OpenStatus } from "./OpenStatus";
 

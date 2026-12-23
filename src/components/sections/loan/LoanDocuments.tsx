@@ -1,4 +1,4 @@
-import { loanPageCopy as copy, type LoanPage } from "@/content/site";
+import { loanPageCopy as copy, type LoanDocumentsCopy } from "@/content/site";
 import { WhatsAppIcon } from "@/components/brand/icons";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
 import { Reveal } from "@/components/motion/Reveal";
@@ -6,7 +6,8 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { DocumentTabs } from "./DocumentTabs";
 
 /**
- * Loan page: documents. Tabs + checklist + note on the left (8/12); a small
+ * Loan page: documents. Checklist (tabs when the loan has two lists) + note on
+ * the left (8/12); a small
  * glass-style help card with a WhatsApp button on the right (4/12, below the
  * list on phones). The card is translucent with an inset highlight, but has no
  * backdrop blur: it sits on a flat background, where a blur would cost GPU time
@@ -16,7 +17,7 @@ export function LoanDocuments({
   documents,
   whatsappPrefill,
 }: {
-  documents: LoanPage["documents"];
+  documents: LoanDocumentsCopy;
   whatsappPrefill: string;
 }) {
   const { title, help } = copy.documents;
@@ -37,16 +38,13 @@ export function LoanDocuments({
 
         <div className="mt-10 grid gap-10 md:mt-12 lg:grid-cols-12 lg:gap-12">
           <Reveal className="lg:col-span-8">
-            <DocumentTabs
-              tabs={documents.tabs ?? copy.documents.tabs}
-              lists={[documents.salaried, documents.selfEmployed]}
-            />
+            <DocumentTabs lists={documents.lists} />
             <p className="mt-6 max-w-[64ch] text-[14px] leading-relaxed text-text-lo">
               {documents.note}
             </p>
           </Reveal>
 
-          <Reveal className="lg:col-span-4 lg:pt-[60px]">
+          <Reveal className={`lg:col-span-4 ${documents.lists.length > 1 ? "lg:pt-[60px]" : ""}`}>
             <aside className="relative isolate overflow-hidden rounded-[20px] border border-gold-line bg-[rgba(16,16,19,0.55)] p-6 shadow-[inset_0_1px_0_rgba(251,245,228,0.06)] md:p-7">
               <div
                 aria-hidden

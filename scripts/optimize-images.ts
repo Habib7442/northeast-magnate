@@ -46,7 +46,10 @@ const GRADES: Record<string, Grade> = {
   "loan-personal": { modulateSaturation: 0.85 },
   "loan-car": { modulateSaturation: 0.85 },
   "loan-refinance": { modulateSaturation: 0.85 },
-  "loan-transfer": { modulateSaturation: 0.85 },
+  "loan-education": { modulateSaturation: 0.85 },
+  "loan-construction": { modulateSaturation: 0.85 },
+  "loan-takeover-home": { modulateSaturation: 0.85 },
+  "loan-takeover-lap": { modulateSaturation: 0.85 },
   // How it works: advisor photo, same gentle desaturation as the loan cards.
   "how-advisor": { modulateSaturation: 0.85 },
   // About hero and Contact hero cards: same gentle desaturation.
@@ -72,7 +75,10 @@ const SIZED: Record<string, readonly number[]> = {
   "loan-personal": [800, 1200],
   "loan-car": [800, 1200],
   "loan-refinance": [800, 1200],
-  "loan-transfer": [800, 1200],
+  "loan-education": [800, 1200],
+  "loan-construction": [800, 1200],
+  "loan-takeover-home": [800, 1200],
+  "loan-takeover-lap": [800, 1200],
   // 4:5 hero cards (max ~560px wide, so 1024 covers 2x screens). Keep each file under 180 KB.
   "about-advisor": [640, 1024],
   "contact-office": [640, 1024],

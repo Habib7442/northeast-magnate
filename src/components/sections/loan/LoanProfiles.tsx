@@ -1,32 +1,47 @@
+import Link from "next/link";
+import type { ComponentType } from "react";
 import {
+  ArrowLeftRight,
   Briefcase,
   Building2,
   Car,
   CarTaxiFront,
   CirclePlus,
+  Construction,
   Factory,
   Globe,
+  GraduationCap,
   HeartPulse,
   House,
   Landmark,
   LandPlot,
+  Percent,
+  School,
   Stethoscope,
   Store,
   TrendingDown,
   Truck,
   Users,
   Wallet,
-  type LucideIcon,
 } from "lucide-react";
 import {
   loanPageCopy as copy,
+  type LoanPage,
   type LoanProfile,
   type ProfileIcon,
 } from "@/content/site";
+import { LoanIcon } from "@/components/brand/loan-icons";
 import { Reveal, RevealStagger } from "@/components/motion/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 
-const ICONS: Record<ProfileIcon, LucideIcon> = {
+type IconProps = { size: number; strokeWidth: number; "aria-hidden": true };
+
+/** Our own excavator (Lucide has none), drawn in the same line style. */
+function Excavator({ size, strokeWidth }: IconProps) {
+  return <LoanIcon name="excavator" size={size} strokeWidth={strokeWidth} />;
+}
+
+export const PROFILE_ICONS: Record<ProfileIcon, ComponentType<IconProps>> = {
   briefcase: Briefcase,
   store: Store,
   land: LandPlot,
@@ -44,13 +59,24 @@ const ICONS: Record<ProfileIcon, LucideIcon> = {
   "trending-down": TrendingDown,
   wallet: Wallet,
   plus: CirclePlus,
+  graduation: GraduationCap,
+  excavator: Excavator,
+  construction: Construction,
+  percent: Percent,
+  arrows: ArrowLeftRight,
+  school: School,
 };
 
-/** Loan page: who it's for. Four small cards (2 × 2 on phones, a row of 4 from lg). */
+/**
+ * Loan page: who it's for. Four small cards (2 × 2 on phones, a row of 4 from lg),
+ * and an optional line pointing to a related loan.
+ */
 export function LoanProfiles({
   profiles,
+  crossLink,
 }: {
   profiles: readonly LoanProfile[];
+  crossLink?: LoanPage["crossLink"];
 }) {
   const { title } = copy.profiles;
 
@@ -73,7 +99,7 @@ export function LoanProfiles({
           itemClassName="flex"
         >
           {profiles.map((p) => {
-            const Icon = ICONS[p.icon];
+            const Icon = PROFILE_ICONS[p.icon];
             return (
               <div
                 key={p.title}
@@ -92,6 +118,20 @@ export function LoanProfiles({
             );
           })}
         </RevealStagger>
+
+        {crossLink && (
+          <Reveal>
+            <p className="mt-6 text-[15px] text-text-md md:mt-8">
+              {crossLink.text}{" "}
+              <Link
+                href={crossLink.link.href}
+                className="link-underline inline-flex items-center gap-1.5 font-medium text-gold-100"
+              >
+                {crossLink.link.label} <span aria-hidden>→</span>
+              </Link>
+            </p>
+          </Reveal>
+        )}
       </div>
     </section>
   );

@@ -3,21 +3,16 @@ import { QuestionMarkArt } from "@/components/brand/loan-icons";
 import { ButtonLink } from "@/components/ui/Button";
 
 /**
- * Last card in the loan grid, under every tab: not a loan, a call-back prompt.
+ * Last card in the loan grid, under every new-loan tab: not a loan, a call-back prompt.
  * Same size and frame as a loan card, with no photo: ink-900, a soft gold radial
  * glow at the top and a thin line-art question mark.
  */
-export function LoanHelpCard({
-  wideOnPhones = false,
-}: {
-  /** Phones: a 4:3 card instead of 3:4 (the /loans page's one-column list). */
-  wideOnPhones?: boolean;
-} = {}) {
+export function LoanHelpCard() {
   const { title } = loanHelpCard;
 
   return (
     <article
-      className={`relative isolate flex flex-col ${wideOnPhones ? "aspect-[4/3] md:aspect-[3/4]" : "aspect-[3/4]"} overflow-hidden rounded-[20px] border border-gold-line bg-ink-900 transition-colors duration-500 ease-out hover:border-gold-500/40`}
+      className="relative isolate flex aspect-[4/5] flex-col overflow-hidden rounded-[20px] border border-gold-line bg-ink-900 transition-colors duration-500 ease-out hover:border-gold-500/40"
     >
       <div
         aria-hidden
@@ -25,7 +20,7 @@ export function LoanHelpCard({
       />
 
       <div
-        className={`grid flex-1 place-items-center text-gold-300 ${wideOnPhones ? "pt-5 md:pt-8" : "pt-8"}`}
+        className="grid flex-1 place-items-center pt-8 text-gold-300"
       >
         <QuestionMarkArt />
       </div>

@@ -35,12 +35,27 @@ $$;
 ## 2. Enums
 
 ```sql
-create type loan_type as enum ('home_loan','loan_against_property','business_loan','personal_loan','car_loan','vehicle_refinance','balance_transfer','other');
+create type loan_type as enum ('home_loan','loan_against_property','business_loan','personal_loan','car_loan','vehicle_refinance','education_loan','construction_equipment_loan','home_loan_takeover','lap_takeover','balance_transfer','other');
 create type application_status as enum ('enquiry','collecting_documents','submitted_to_lender','under_review','sanctioned','disbursed','closed','rejected');
 create type document_status as enum ('pending','uploaded','verified','rejected');
 create type lead_source as enum ('website','tracking','walk_in','referral','field','phone','whatsapp','other');
 create type staff_role as enum ('admin','employee','field');
 ```
+
+**`loan_type` and the website.** The website's form values are the enum names with `-` instead of `_` (`home-loan` → `home_loan`), plus `other` ("Not sure yet"). The enquiry API maps them before inserting into `enquiries.loan_type`.
+
+| Enum value | Website | Added in |
+|---|---|---|
+| `home_loan`, `loan_against_property`, `business_loan`, `personal_loan`, `car_loan` | `/loans/{slug}` | initial schema |
+| `vehicle_refinance` | `/loans/vehicle-refinance` | `20261222000000_add_vehicle_refinance_loan_type.sql` |
+| `education_loan` | `/loans/education-loan` | `20261223000000_add_education_equipment_takeover_loan_types.sql` |
+| `construction_equipment_loan` | `/loans/construction-equipment-loan` | same |
+| `home_loan_takeover` | `/loans/existing-loan?tab=home` (takeover, top-up, ROI review) | same |
+| `lap_takeover` | `/loans/existing-loan?tab=lap` | same |
+| `balance_transfer` | **No longer used by the website.** Kept only for existing rows; `/loans/balance-transfer` 301-redirects to `/loans/existing-loan`. Staff can re-file old rows as `home_loan_takeover` / `lap_takeover`. | initial schema |
+| `other` | "Not sure yet" / "General question" | initial schema |
+
+Postgres can't drop an enum value, and new values can't be used in the transaction that adds them, so each enum change is its own migration (`alter type … add value if not exists`). The admin project must apply the same migrations.
 
 ## 3. Tables
 

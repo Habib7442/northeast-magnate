@@ -66,6 +66,9 @@ export function Header() {
             <Link href={navActions.track.href} className={NAV_LINK}>
               {navActions.track.label}
             </Link>
+            <Link href={navActions.login.href} className={NAV_LINK}>
+              {navActions.login.label}
+            </Link>
             <ButtonLink
               href={navActions.callBack.href}
               size="sm"

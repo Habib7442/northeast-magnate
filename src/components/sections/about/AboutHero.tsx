@@ -6,7 +6,7 @@ import { WhatsAppIcon } from "@/components/brand/icons";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
 import { ButtonLink } from "@/components/ui/Button";
 import { HeroIntro, HeroItem } from "@/components/sections/home/hero/HeroIntro";
-import { LoanHeroBeam } from "@/components/sections/loan/LoanHero";
+import { LoanHeroBeam } from "@/components/sections/loan/LoanHeroBeam";
 import { PhotoCard } from "@/components/sections/shared/PhotoCard";
 import { ABOUT_PHOTO } from "./media";
 

@@ -85,6 +85,7 @@ public/
 
 ```
 NEXT_PUBLIC_SITE_URL=
+NEXT_PUBLIC_ADMIN_URL=                # base URL of the separate staff panel; /login links to {url}/sign-in?role=employee|admin (empty → /login/staff "coming soon")
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
 CLERK_SECRET_KEY=
 NEXT_PUBLIC_CLERK_SIGN_IN_URL=/track

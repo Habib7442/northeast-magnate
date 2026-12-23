@@ -6,8 +6,7 @@ import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import {
   coverageCities,
   enquiryForm as copy,
-  loanName,
-  loanTypes,
+  enquiryLoanOptions,
 } from "@/content/site";
 import { WhatsAppIcon } from "@/components/brand/icons";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
@@ -31,6 +30,9 @@ const FIELD_ORDER: readonly FieldName[] = [
 ];
 
 const CITY_OTHER = "__other";
+
+/** The eight loans, then the two takeovers (values are slugs / card ids). */
+const LOAN_OPTIONS = enquiryLoanOptions();
 
 const inputCls =
   "h-12 w-full rounded-[12px] border border-gold-line bg-ink-950/60 px-4 text-[15px] text-text-hi transition-colors duration-300 placeholder:text-text-lo hover:border-gold-500/30 focus:border-gold-300/60 focus:outline-none focus-visible:outline-none aria-[invalid=true]:border-[rgba(214,120,110,0.6)]";
@@ -323,9 +325,9 @@ export function EnquiryForm({
             {copy.placeholders.loanType}
           </option>
           {optionalLoan && <option value={optionalLoan.value}>{optionalLoan.label}</option>}
-          {loanTypes.map((l) => (
-            <option key={l.slug} value={l.slug}>
-              {loanName(l)}
+          {LOAN_OPTIONS.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
             </option>
           ))}
           <option value={copy.loanOther.value}>{copy.loanOther.label}</option>

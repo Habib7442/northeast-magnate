@@ -48,7 +48,11 @@ Most local DSAs in Assam have no proper website — just IndiaMART listings or a
 /loans/personal-loan
 /loans/car-loan
 /loans/vehicle-refinance
-/loans/balance-transfer
+/loans/education-loan
+/loans/construction-equipment-loan
+/loans/existing-loan      Existing home loan / LAP: takeover, top-up, ROI review (?tab=home|lap)
+                          (/loans/balance-transfer 301-redirects here)
+/login                    Sign-in chooser: customer → /track, staff → separate admin panel (noindex)
 /emi-calculator           Standalone calculator page (SEO)
 /about
 /contact

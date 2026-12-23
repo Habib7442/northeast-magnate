@@ -2,6 +2,8 @@
 
 import { useReducedMotion } from "motion/react";
 import {
+  existingLoanCards,
+  loanCardLink,
   loanCardPhrases,
   loanCardWidgets,
   loanPageCopy as copy,
@@ -27,11 +29,17 @@ export function OtherLoans({
   related: readonly string[];
 }) {
   const reduced = useReducedMotion() ?? false;
-  const total = String(loanTypes.length).padStart(2, "0");
   const cards = related
-    .filter((slug) => slug !== current)
-    .map((slug) => loanTypes.find((l) => l.slug === slug))
-    .filter((l) => l !== undefined);
+    .filter((id) => id !== current)
+    .flatMap((id) => {
+      const link = loanCardLink(id);
+      return link ? [{ id, ...link }] : [];
+    });
+  // "01 / 08" for loan types, "01 / 02" for the existing-loan cards.
+  const totalFor = (id: string) =>
+    String(
+      loanTypes.some((l) => l.slug === id) ? loanTypes.length : existingLoanCards.length,
+    ).padStart(2, "0");
 
   return (
     <section
@@ -56,18 +64,19 @@ export function OtherLoans({
             className="no-scrollbar -mx-[var(--gutter)] mt-8 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto px-[var(--gutter)] lg:mx-0 lg:grid lg:snap-none lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:px-0"
             itemClassName="w-[78vw] shrink-0 snap-start md:w-[46vw] lg:w-auto"
           >
-            {cards.map((loan) => {
-              const media = LOAN_MEDIA[loan.slug];
-              const widget = loanCardWidgets[loan.slug];
+            {cards.map((card) => {
+              const media = LOAN_MEDIA[card.id];
+              const widget = loanCardWidgets[card.id];
               if (!media || !widget) return null;
               return (
                 <LoanCard
-                  key={loan.slug}
-                  loan={loan}
+                  key={card.id}
+                  loan={card}
+                  href={card.href}
                   media={media}
-                  phrase={loanCardPhrases[loan.slug] ?? ""}
+                  phrase={loanCardPhrases[card.id] ?? ""}
                   widget={widget}
-                  total={total}
+                  total={totalFor(card.id)}
                   cta={loanTypesSection.cardCta}
                   reduced={reduced}
                   sizes={SIZES}

@@ -1,15 +1,19 @@
 import Link from "next/link";
-import { loanName, loanPages, loansOverview, loanTypes } from "@/content/site";
+import {
+  existingLoanPage,
+  loanName,
+  loanPages,
+  loansOverview,
+  loanTypes,
+} from "@/content/site";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 
-/** "6 documents", or "6–7 documents" when the two lists on the loan page differ. */
-function documentsCount(slug: string): string | null {
-  const docs = loanPages[slug]?.documents;
-  if (!docs) return null;
-  const a = docs.salaried.length;
-  const b = docs.selfEmployed.length;
-  const count = a === b ? String(a) : `${Math.min(a, b)}–${Math.max(a, b)}`;
+/** "6 documents", or "6–7 documents" when the lists on the loan page differ. */
+function documentsCount(lengths: readonly number[]): string {
+  const min = Math.min(...lengths);
+  const max = Math.max(...lengths);
+  const count = min === max ? String(min) : `${min}–${max}`;
   return loansOverview.compare.documentsCount.replace("{count}", count);
 }
 
@@ -19,15 +23,30 @@ function documentsCount(slug: string): string | null {
  */
 export function LoanCompare() {
   const { compare } = loansOverview;
-  const rows = loanTypes.flatMap((loan) => {
-    const row = compare.rows[loan.slug];
-    const docs = documentsCount(loan.slug);
-    return row && docs ? [{ loan, name: loanName(loan), docs, ...row }] : [];
-  });
+  const rows = [
+    ...loanTypes.flatMap((loan) => {
+      const row = compare.rows[loan.slug];
+      const page = loanPages[loan.slug];
+      if (!row || !page) return [];
+      const docs = documentsCount(page.documents.lists.map((l) => l.items.length));
+      return [{ id: loan.slug, href: `/loans/${loan.slug}`, name: loanName(loan), docs, ...row }];
+    }),
+    ...(compare.rows["existing-loan"]
+      ? [
+          {
+            id: "existing-loan",
+            href: existingLoanPage.path,
+            name: loansOverview.guide.existingLabel,
+            docs: documentsCount([existingLoanPage.documents.length]),
+            ...compare.rows["existing-loan"],
+          },
+        ]
+      : []),
+  ];
 
-  const docsLink = (slug: string, name: string) => (
+  const docsLink = (href: string, name: string) => (
     <Link
-      href={`/loans/${slug}#documents`}
+      href={`${href}#documents`}
       aria-label={`${compare.documentsLink}: ${name} documents`}
       className="link-gold text-gold-300"
     >
@@ -60,12 +79,12 @@ export function LoanCompare() {
               </tr>
             </thead>
             <tbody className="text-text-md">
-              {rows.map(({ loan, name, bestFor, security, docs }) => (
-                <tr key={loan.slug} className="border-b border-gold-line align-top">
+              {rows.map(({ id, href, name, bestFor, security, docs }) => (
+                <tr key={id} className="border-b border-gold-line align-top">
                   <th scope="row" className="py-5 pr-6 font-normal">
                     <Link
-                      href={`/loans/${loan.slug}`}
-                      className="link-gold font-serif text-[1.25rem] leading-[1.2] whitespace-nowrap text-gold-300"
+                      href={href}
+                      className="link-gold font-serif text-[1.25rem] leading-[1.2] text-gold-300 lg:whitespace-nowrap"
                     >
                       {name}
                     </Link>
@@ -74,7 +93,7 @@ export function LoanCompare() {
                   <td className="py-5 pr-6">{security}</td>
                   <td className="py-5 whitespace-nowrap">
                     {docs} <span aria-hidden className="px-1 text-text-lo">·</span>{" "}
-                    {docsLink(loan.slug, name)}
+                    {docsLink(href, name)}
                   </td>
                 </tr>
               ))}
@@ -83,11 +102,11 @@ export function LoanCompare() {
 
           {/* Phones: stacked cards */}
           <ul className="grid gap-4 md:hidden">
-            {rows.map(({ loan, name, bestFor, security, docs }) => (
-              <li key={loan.slug} className="rounded-[20px] border border-gold-line bg-ink-900 p-5">
+            {rows.map(({ id, href, name, bestFor, security, docs }) => (
+              <li key={id} className="rounded-[20px] border border-gold-line bg-ink-900 p-5">
                 <h3>
                   <Link
-                    href={`/loans/${loan.slug}`}
+                    href={href}
                     className="font-serif text-[1.375rem] leading-[1.2] text-gold-300"
                   >
                     {name} <span aria-hidden>→</span>
@@ -106,7 +125,7 @@ export function LoanCompare() {
                     <dt className="label text-[11px] text-text-lo">{compare.columns.documents}</dt>
                     <dd className="mt-1">
                       {docs} <span aria-hidden className="px-1 text-text-lo">·</span>{" "}
-                      {docsLink(loan.slug, name)}
+                      {docsLink(href, name)}
                     </dd>
                   </div>
                 </dl>

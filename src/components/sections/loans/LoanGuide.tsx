@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { loanName, loansOverview, loanTypes } from "@/content/site";
+import { existingLoanPage, loanName, loansOverview, loanTypes } from "@/content/site";
 import { Reveal, RevealStagger } from "@/components/motion/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 
@@ -28,7 +28,11 @@ export function LoanGuide() {
         >
           {guide.rows.map((row) => {
             const loan = loanTypes.find((l) => l.slug === row.slug);
-            if (!loan) return null;
+            const link =
+              row.slug === "existing-loan"
+                ? { href: existingLoanPage.path, label: guide.existingLabel }
+                : loan && { href: `/loans/${loan.slug}`, label: loanName(loan) };
+            if (!link) return null;
             return (
               <div
                 key={row.slug}
@@ -38,10 +42,10 @@ export function LoanGuide() {
                   {row.need}
                 </p>
                 <Link
-                  href={`/loans/${loan.slug}`}
+                  href={link.href}
                   className="inline-flex shrink-0 items-center gap-2 font-medium text-gold-300 after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-gold-300 focus-visible:after:outline-solid"
                 >
-                  {loanName(loan)}
+                  {link.label}
                   <span
                     aria-hidden
                     className="transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0"

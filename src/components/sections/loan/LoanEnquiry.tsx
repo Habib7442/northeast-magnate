@@ -6,10 +6,19 @@ import { EnquiryForm } from "@/components/sections/shared/enquiry/EnquiryForm";
 /**
  * Loan page: the enquiry form in a glass-style panel (radius 28px), loan type
  * preselected. `#enquire` is the target of every call-back button on the page.
+ * The form is keyed by the loan, so switching loans (existing-loan tabs) resets it
+ * with the new loan preselected.
  * Translucent fill, inset highlight and a soft gold wash, with no backdrop blur
  * (the panel sits on a flat background).
  */
-export function LoanEnquiry({ slug, name }: { slug: string; name: string }) {
+export function LoanEnquiry({
+  slug,
+  formName,
+}: {
+  slug: string;
+  /** The loan's name as it reads in "Get help with your …", e.g. "home loan". */
+  formName: string;
+}) {
   return (
     <section
       id="enquire"
@@ -27,11 +36,11 @@ export function LoanEnquiry({ slug, name }: { slug: string; name: string }) {
               <SectionLabel>{copy.enquiry.label}</SectionLabel>
               <h2 id="enquire-title" className="mt-6 display-m text-text-hi">
                 {copy.enquiry.title.replace("{loan}", "")}
-                <span className="accent">{name.toLowerCase()}</span>
+                <span className="accent">{formName}</span>
               </h2>
             </div>
             <div className="lg:col-span-8">
-              <EnquiryForm loan={slug} />
+              <EnquiryForm key={slug} loan={slug} />
             </div>
           </div>
         </Reveal>

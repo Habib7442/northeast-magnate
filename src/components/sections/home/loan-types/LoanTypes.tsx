@@ -5,7 +5,8 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { LoanTypesGrid } from "./LoanTypesGrid";
 
 /**
- * Home section 02: the seven loan types, plus a "Not sure which loan?" card.
+ * Home section 02: the eight loan types, plus a "Not sure which loan?" card, and
+ * an "Existing loan" tab with the takeover cards.
  * Header (Reveal), tab switcher + cards (LoanTypesGrid: staggered entrance, filter
  * with AnimatePresence + layout), swipe hint on phones.
  * Hover is CSS only.

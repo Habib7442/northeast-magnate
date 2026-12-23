@@ -18,7 +18,7 @@ Put all copy in `src/content/site.ts` (typed objects) so it's easy to edit or tr
 - **Hours:** [[PLACEHOLDER: Mon–Sat, 10:00 AM – 7:00 PM]]
 - **WhatsApp prefill:** "Hi Northeast Magnate, I'd like to know about a loan. (From: {page title})"
 
-**Nav:** Loans · How it works · EMI Calculator · About · Contact · Track my loan · [Get a call back]
+**Nav:** Loans · How it works · EMI Calculator · About · Contact · Track my loan · Login · [Get a call back]
 
 **Footer disclosure (every page):**
 > Northeast Magnate is a Direct Selling Agent (DSA). We are not a bank or a lender. Loans are approved and given by our partner banks and NBFCs, as per their own rules and checks. We never ask for money to "guarantee" a loan approval.
@@ -36,7 +36,7 @@ Footer links: Lending partners · Privacy policy · Terms · Grievance · Contac
 - Primary CTA: Get a free call back
 - Secondary CTA: Talk on WhatsApp
 - Card caption: Sample illustration
-- Meta row: HOME · BUSINESS · PERSONAL · PROPERTY
+- Meta row: HOME LOAN · BUSINESS LOAN · PERSONAL LOAN · LOAN AGAINST PROPERTY
 
 ### Manifesto
 - Label: `■ WHY WE EXIST`
@@ -45,22 +45,35 @@ Footer links: Lending partners · Privacy policy · Terms · Grievance · Contac
 ### Loan types
 - Label: `■ WHAT WE HELP WITH`
 - Title: Every kind of loan. *One* trusted door.
+- Tabs: **All** · **For families** · **For business** · **Existing loan** (same gold sliding pill)
 
-| # | Name | Line | Slug |
-|---|---|---|---|
-| 01 | Home *Loan* | Buy, build or extend the home your family deserves. | home-loan |
-| 02 | Loan Against *Property* | Use the value of your land or house to raise funds. | loan-against-property |
-| 03 | Business *Loan* | Grow your shop, buy stock, or open a second branch. | business-loan |
-| 04 | Personal *Loan* | For a wedding, treatment, education or anything urgent. | personal-loan |
-| 05 | Car *Loan* | Drive home a new or used car with easy monthly payments. | car-loan |
-| 06 | Vehicle *Refinance* | Already own a car or commercial vehicle? Use it to raise funds, or move your vehicle loan to better terms. | vehicle-refinance |
-| 07 | Balance *Transfer* | Already paying a loan? Move it to a lower rate, and top up if needed. | balance-transfer |
+New loans (each has its own page at `/loans/{slug}`):
 
-Card muted line (Vehicle Refinance): raise funds on the vehicle you own.
-Card hover widget (Vehicle Refinance): label `VEHICLE VALUE` · ₹ 3,50,000 · chip "Funds available". Sample illustration only.
-Tabs: Vehicle Refinance shows under both "For families" and "For business".
+| # | Name | Line (short description) | Card muted line | Slug |
+|---|---|---|---|---|
+| 01 | Home *Loan* | Buy, build or extend the home your family deserves. | for the house your family deserves. | home-loan |
+| 02 | Loan Against *Property* | Use the value of your land or house to raise funds. | unlock the value of what you own. | loan-against-property |
+| 03 | Business *Loan* | Grow your shop, buy stock, or open a second branch. | to grow your shop or business. | business-loan |
+| 04 | Personal *Loan* | For a wedding, treatment, education or anything urgent. | for life's big moments. | personal-loan |
+| 05 | Car *Loan* | Drive home a new car with easy monthly payments. | drive home with easy EMIs. | car-loan |
+| 06 | Vehicle *Refinance* | Already own a car, commercial vehicle or equipment like an excavator or JCB? Use it to raise funds, or move your loan to better terms. | raise funds on the vehicle you own. | vehicle-refinance |
+| 07 | Education *Loan* | Higher studies in India or abroad. We help students and parents find the right education loan. | for the future you're working towards. | education-loan |
+| 08 | Construction *Equipment* Loan | Buying an excavator, JCB, crane or other construction equipment? We find the right lender for your machine. | to buy the machines that build. | construction-equipment-loan |
 
-Card 08 (not a loan, always last, under every tab):
+Card hover widgets (sample illustrations only): Home `HOME LOAN · SILCHAR` ₹ 28,00,000 "Sanctioned ✓" · LAP `PROPERTY VALUE` 60% "Funds unlocked" · Business `SHOP GROWTH` bars · Personal `FOR YOUR` Wedding / Treatment / Education / Emergency · Car `ESTIMATED EMI` ₹ 12,480 / month · Vehicle Refinance `VEHICLE VALUE` ₹ 3,50,000 "Funds available" · Education `COURSE FEES` ₹ 12,00,000 "Admission confirmed" · Construction Equipment `NEW EXCAVATOR` ₹ 35,00,000 "Funded".
+
+Card icons (thin gold line): house · building with key · shopfront · person · car · car with refresh arrow · graduation cap · excavator.
+
+Tabs:
+- **All:** the 8 loans + the "Not sure which loan?" card = 9 cards (3 × 3 on desktop, 2 columns on tablet, swipe row on phones; cards 4:5; numbered "01 / 08" to "08 / 08"). Under the grid: "Already have a home loan or LAP? See takeover and top-up options →" (switches to the Existing loan tab).
+- **For families:** Home Loan · Personal Loan · Car Loan · Vehicle Refinance · Education Loan + "Not sure".
+- **For business:** Business Loan · Loan Against Property · Vehicle Refinance · Construction Equipment Loan + "Not sure".
+- **Existing loan:** two cards (same card design, numbered "01 / 02") and an info card:
+  - Home Loan *Takeover*, muted line "move, top up or lower your rate.", photo `loan-takeover-home`, widget `YOUR RATE` with Old / New bars. Opens `/loans/existing-loan?tab=home`.
+  - LAP *Takeover*, muted line "get more from your property loan.", photo `loan-takeover-lap`, widget `TOP-UP` ₹ 8,00,000 "Extra funds". Opens `/loans/existing-loan?tab=lap`.
+  - Info card: One loan, *three* options. 01 **Takeover**: Move to a bank with a better rate or service. 02 **Enhancement**: Get a top-up on the same property. 03 **ROI review**: Check if your current rate can come down. Link: Learn more → (`/loans/existing-loan`)
+
+"Not sure" card (not a loan, always last under the new-loan tabs):
 - Title: Not sure *which* loan?
 - Line: Tell us your need. We'll suggest the right one.
 - Button: Get a free call back → (opens the enquiry form)
@@ -80,7 +93,7 @@ Card 08 (not a loan, always last, under every tab):
 - Title: Know your EMI *before* you apply.
 - Labels: Loan amount · Interest rate (per year) · Loan tenure
 - Results: Monthly EMI · Total interest · Total amount payable
-- Chips (example rates only): Home ₹25,00,000 · 8.5% · 20 yrs / Personal ₹5,00,000 · 12% · 5 yrs / Business ₹10,00,000 · 14% · 5 yrs / Car ₹8,00,000 · 9.5% · 7 yrs / Refinance ₹3,00,000 · 12% · 3 yrs / Property ₹20,00,000 · 10% · 15 yrs
+- Chips (example rates only; one row that scrolls sideways, never wraps): Home ₹25,00,000 · 8.5% · 20 yrs / Personal ₹5,00,000 · 12% · 5 yrs / Business ₹10,00,000 · 14% · 5 yrs / Car ₹8,00,000 · 9.5% · 7 yrs / Refinance ₹3,00,000 · 12% · 3 yrs / Property ₹20,00,000 · 10% · 15 yrs / Education ₹10,00,000 · 10% · 7 yrs / Equipment ₹30,00,000 · 11% · 4 yrs / Takeover ₹20,00,000 · 9% · 15 yrs
 - Toggle: See yearly breakdown
 - CTA: Get a free call back
 - Disclaimer: This is only an estimate. Your final EMI depends on the bank's approval, your profile and the rate offered.
@@ -136,7 +149,7 @@ Card 08 (not a loan, always last, under every tab):
 - Breadcrumb: Loans / Home Loan
 - Headline: A home for your family, *without the stress.*
 - Sub: Buying a flat, building on your land, or adding a floor? We find the right bank and handle the paperwork.
-- Who it's for: Salaried employees · Self-employed & business owners · Families building on their own land · NRIs with family in Assam
+- Who it's for: Any salaried or retired person (age under 65 years) · Self-employed & business owners · Families building on their own land · NRIs with family in Assam
 - Documents tab "Salaried": PAN card · Aadhaar card · Last 3 months' salary slips · Last 6 months' bank statements · Form 16 / ITR (2 years) · Property documents
 - Documents tab "Self-employed": PAN card · Aadhaar card · ITR with computation (3 years) · Last 12 months' bank statements · Business proof (trade licence / GST) · Property documents
 - Note under documents: The exact list depends on the bank. We'll tell you exactly what's needed for your case.
@@ -150,11 +163,11 @@ Card 08 (not a loan, always last, under every tab):
 - WhatsApp message: "Hi Northeast Magnate, I'd like help with a {loan}. (From: {page})"
 - Under the photo: Sample illustration
 - Who it's for: `■ WHO IT'S FOR` · Made for people *like you.*
-- Documents: `■ DOCUMENTS YOU'LL NEED` · Simple paperwork. *We'll guide you.* · tabs Salaried / Self-employed
+- Documents: `■ DOCUMENTS YOU'LL NEED` · Simple paperwork. *We'll guide you.* · two lists show as tabs (e.g. Salaried / Self-employed); one list shows with no tabs (Personal Loan is for salaried customers only, so it has one list)
 - Help card: **Don't have everything? That's okay.** Send what you have and we'll tell you what's missing. Button: Send on WhatsApp
 - How it works: `■ HOW IT WORKS` (the home page steps)
 - Form: `■ GET A CALL BACK` · Get help with your {loan}
-- `■ OTHER LOANS`: three related loan cards
+- `■ OTHER LOANS`: three related loan cards (a takeover card can appear here too)
 
 ### Loan page: Home Loan (/loans/home-loan)
 
@@ -163,7 +176,7 @@ Card 08 (not a loan, always last, under every tab):
 - Headline: A home for your family, *without the stress.*
 - Sub: Buying a flat, building on your land, or adding a floor? We find the right bank and handle the paperwork.
 - Who it's for:
-  - **Salaried employees**: Government, private or bank staff with a steady monthly salary.
+  - **Any salaried or retired person (age under 65 years)**: A steady salary or pension, from government, private or bank service.
   - **Self-employed & business owners**: Shop owners, traders and professionals who file their returns.
   - **Families building on their own land**: Already have the plot? Borrow for the construction, in stages.
   - **NRIs with family in Assam**: Working abroad and buying or building a home back here.
@@ -174,9 +187,9 @@ Card 08 (not a loan, always last, under every tab):
   - **Can I get a home loan to build on my own land?** Yes. Most banks give construction loans when the land is in your name and its papers are clear. The money is usually released in parts as the building goes up.
   - **How much can I borrow?** It depends on your income, the EMIs you already pay, your age and the property's value. Banks also expect you to put in part of the cost yourself. We'll work out a realistic figure with you before you apply.
   - **Can my spouse be a co-applicant?** Yes, and it often helps. An earning spouse can raise the amount you qualify for. If the property is jointly owned, the co-owner usually has to join the loan too.
-  - **Can I transfer my existing home loan?** Yes. This is called a balance transfer: another bank takes over your loan on its own terms. We'll compare and tell you whether the switch is worth the charges.
+  - **Can I transfer my existing home loan?** Yes. This is called a home loan takeover: another bank takes over your loan on its own terms, and can add a top-up. We'll compare and tell you whether the move is worth the charges.
 - EMI calculator prefilled: ₹25,00,000 · 8.5% · 20 years (the "Home" chip)
-- Other loans: Loan Against Property · Balance Transfer · Personal Loan
+- Other loans: Loan Against Property · Home Loan Takeover · Personal Loan
 - Form title: Get help with your home loan
 
 ### Loan page: Loan Against Property (/loans/loan-against-property)
@@ -186,8 +199,8 @@ Card 08 (not a loan, always last, under every tab):
 - Headline: Your property can open *new doors.*
 - Sub: Use the house, shop or building you own to raise funds for your business, your children's studies or a big family need. You keep living in it or using it. We find a lender that fits and look after the papers.
 - Who it's for:
+  - **Home owners and flat owners**: Own a house or flat in your name and need a larger sum for the family.
   - **Business owners**: Need working capital or money to expand, repaid over more years.
-  - **Homeowners**: Own a house in your name and need a larger sum for the family.
   - **Landlords**: Own a rented shop or flat? The rent can often count as income.
   - **Salaried professionals**: Need more than an unsecured loan can give, at a gentler EMI.
 - Documents tab "Salaried": PAN card · Aadhaar card · Last 3 months' salary slips · Last 6 months' bank statements · Form 16 (2 years) · Property papers (sale deed, mutation, land records) · Latest property tax receipt
@@ -199,7 +212,7 @@ Card 08 (not a loan, always last, under every tab):
   - **Does the property have to be in my name?** It must belong to you or to a co-applicant. If several people own it together, all of them usually sign the loan.
   - **What can I use the money for?** Most genuine needs: business, education, a wedding, medical bills or clearing costlier debts. The lender will ask the purpose, and a few uses, such as buying shares, aren't allowed.
 - EMI calculator prefilled: ₹20,00,000 · 10% · 15 years (the "Property" chip)
-- Other loans: Business Loan · Home Loan · Balance Transfer
+- Other loans: Business Loan · Home Loan · LAP Takeover
 - Form title: Get help with your loan against property
 
 ### Loan page: Business Loan (/loans/business-loan)
@@ -213,8 +226,8 @@ Card 08 (not a loan, always last, under every tab):
   - **Small manufacturers**: Units that need a machine, raw material or a bigger shed.
   - **Doctors and professionals**: Clinics and practices buying equipment or setting up a new room.
   - **Contractors and transporters**: Firms that wait on payments and need cash to keep work moving.
-- Documents tab "Proprietor": PAN card · Aadhaar card · GST registration or trade licence · ITR with computation (2 years) · Last 12 months' current account statements · Proof of business address
-- Documents tab "Partnership / company": PAN of the firm or company · KYC of all partners or directors · Partnership deed, or MOA and AOA · GST returns (last 12 months) · Audited financials (2 years) · Last 12 months' bank statements
+- Documents tab "Proprietor": PAN card · Aadhaar card · Trade licence / GST returns / labour licence for the last 3 years or more (business vintage proof) · ITR with computation (2 years) · Last 12 months' current account statements · Proof of business address
+- Documents tab "Partnership / company": PAN of the firm or company · KYC of all partners or directors · Partnership deed, or MOA and AOA · Trade licence / GST returns / labour licence for the last 3 years or more (business vintage proof) · GST returns (last 12 months) · Audited financials (2 years) · Last 12 months' bank statements
 - Note under documents: Lenders look closely at how long the business has been running and how money moves through its account.
 - FAQ (4):
   - **Do I need to give security?** Not always. Many lenders give smaller business loans without security, judging your turnover and bank statements instead. Larger amounts may need property as cover.
@@ -222,50 +235,49 @@ Card 08 (not a loan, always last, under every tab):
   - **How is this different from a loan against property?** A business loan is judged mainly on what your business earns and usually runs for a few years. A loan against property is backed by your building, so it can be larger and spread over longer.
   - **Can I start a new business with a loan?** It's harder. Most lenders want to see a business that is already trading. For a brand-new venture, a government scheme or a loan against property is often the more realistic route.
 - EMI calculator prefilled: ₹10,00,000 · 14% · 5 years (the "Business" chip)
-- Other loans: Loan Against Property · Vehicle Refinance · Personal Loan
+- Other loans: Loan Against Property · Construction Equipment Loan · Vehicle Refinance
 - Form title: Get help with your business loan
 
 ### Loan page: Personal Loan (/loans/personal-loan)
 
-- SEO title: **Personal Loan in Assam | Compare Banks & NBFCs | Northeast Magnate**
-- SEO description: For a wedding, treatment, studies or an urgent need. No property needed. We compare personal loans from banks and NBFCs and keep the paperwork light.
+- SEO title: **Personal Loan in Assam | For Salaried People | Northeast Magnate**
+- SEO description: For a wedding, treatment, studies or an urgent need. For salaried people, no property needed. We compare personal loans from banks and NBFCs and keep the paperwork light.
 - Headline: Help for the moments *that matter.*
-- Sub: A wedding in the family, a hospital bill, college fees, or simply a cushion when money is tight. No property needed. We compare lenders and keep the paperwork light.
+- Sub: A wedding in the family, a hospital bill, college fees, or simply a cushion when money is tight. For salaried people, with no property needed. We compare lenders and keep the paperwork light.
 - Who it's for:
   - **Government and PSU staff**: A steady service record is something lenders look on well.
   - **Private-sector employees**: Working at an established company, with salary paid into your bank.
-  - **Self-employed professionals**: Doctors, lawyers and consultants with a few years of returns filed.
+  - **Teachers and healthcare staff**: School, college or hospital staff with a salary credited every month.
   - **Families facing a big expense**: A wedding, an operation or an admission that needs money now.
-- Documents tab "Salaried": PAN card · Aadhaar card · Last 3 months' salary slips · Last 3 months' salary account statements · Employee ID card · Recent passport-size photo
-- Documents tab "Self-employed": PAN card · Aadhaar card · ITR (2 years) · Last 6 months' bank statements · Proof of office or practice · Professional registration, if you have one
+- Documents (one list, no tabs): PAN card · Aadhaar card · Last 3 months' salary slips · Latest 6 months' salary-credited bank statement · Employee ID card · Recent passport-size photo
 - Note under documents: No security is needed. Your credit score and income matter most, so keep your other EMIs and card bills paid on time.
 - FAQ (4):
   - **What credit score do I need?** There's no single cut-off; each lender sets its own. A higher score gives you more choice. If yours is low, tell us. We'll explain what's possible and what could help.
-  - **Do I need a guarantor or security?** Usually not. A personal loan is given on your income and repayment record. Now and then a lender may ask for a co-applicant.
+  - **Do I need a guarantor or security?** Usually not. A personal loan is given on your salary and repayment record. Now and then a lender may ask for a co-applicant.
   - **Can I repay early?** Most lenders allow it, though some charge a fee, especially in the first months. We'll show you the prepayment terms before you sign anything.
   - **Will applying to many lenders hurt my score?** Lots of applications in a short time can pull your score down. That's one reason to come to us: we shortlist first and apply only where you fit.
 - EMI calculator prefilled: ₹5,00,000 · 12% · 5 years (the "Personal" chip)
-- Other loans: Home Loan · Car Loan · Balance Transfer
+- Other loans: Home Loan · Car Loan · Education Loan
 - Form title: Get help with your personal loan
 
 ### Loan page: Car Loan (/loans/car-loan)
 
-- SEO title: **Car Loan in Assam | New & Used Cars | Northeast Magnate**
-- SEO description: Buying a new or used car? We compare car loans from banks and NBFCs, coordinate with your dealer and keep you updated until you drive home.
+- SEO title: **Car Loan in Assam | New Cars | Compare Banks | Northeast Magnate**
+- SEO description: Buying a new car? We compare car loans from banks and NBFCs for the best rate available to you, coordinate with your dealer and keep you updated until you drive home.
 - Headline: The keys to your next car, *sorted.*
-- Sub: New from the showroom or a good used car from a seller you trust. We compare lenders, coordinate with your dealer, and keep you posted until you drive out.
+- Sub: A new car from the showroom, with an EMI that fits your budget. We compare banks to find you the best interest rate (ROI) available. We coordinate with your dealer and keep you posted until you drive out.
 - Who it's for:
   - **First-time car buyers**: Moving up from a two-wheeler and want each step explained simply.
   - **Monthly salary earners**: Looking for an EMI that sits comfortably inside the budget.
   - **Traders and shopkeepers**: Buying a car for the family, or one to run the business with.
-  - **Used car buyers**: Found a good second-hand car and need the financing arranged.
+  - **Families moving to a bigger car**: Trading up to more seats and more boot space as the family grows.
 - Documents tab "Salaried": PAN card · Aadhaar card · Last 3 months' salary slips · Last 6 months' bank statements · Proforma invoice from the dealer · Address proof, if different from Aadhaar
 - Documents tab "Self-employed": PAN card · Aadhaar card · ITR (2 years) · Last 12 months' bank statements · Proforma invoice from the dealer · Business address proof
-- Note under documents: Buying used? The lender will also want the car's RC, its insurance and a valuation report.
+- Note under documents: After delivery, the lender will also want a copy of the car's RC and insurance in your name.
 - FAQ (4):
-  - **Can I get a loan for a used car?** Yes. Several lenders finance used cars, depending on the car's age and condition. The amount is based on what the car is worth, not the asking price.
+  - **Which bank will give me the lowest rate?** It changes with your income, your credit score, the car and each bank's offers at the time. We compare several banks for your profile and show you the rate (ROI) each one offers, so you can choose.
   - **How much do I need to pay as down payment?** It varies with the lender, the car and your profile. Some finance most of the on-road price; others want a bigger share from you. A larger down payment means a smaller EMI.
-  - **Can I buy from any dealer?** For a new car, almost any authorised dealer works. For a used one, lenders may prefer known dealers, or ask for extra checks on a private sale.
+  - **Can I buy from any dealer?** Almost any authorised dealer works. Tell us the showroom you've chosen and we'll coordinate with them on the invoice and the payment.
   - **Will the car be in my name?** Yes, it's registered to you from day one. The RC also notes the lender's interest. Once you finish paying, you get a no-objection letter and have that note taken off.
 - EMI calculator prefilled: ₹8,00,000 · 9.5% · 7 years (the "Car" chip)
 - Other loans: Vehicle Refinance · Personal Loan · Home Loan
@@ -273,66 +285,146 @@ Card 08 (not a loan, always last, under every tab):
 
 ### Loan page: Vehicle Refinance (/loans/vehicle-refinance)
 
-- SEO title: **Vehicle Refinance in Assam | Cars, Taxis & Trucks | Northeast Magnate**
-- SEO description: Raise funds on the car, taxi or truck you own, or move your vehicle loan to better terms. We find the lender and handle the paperwork across Assam.
+- SEO title: **Vehicle Refinance in Assam | Cars, Trucks & JCBs | Northeast Magnate**
+- SEO description: Raise funds on the car, truck, excavator or JCB you own, or move your loan on it to better terms. We find the lender and handle the paperwork across Assam.
 - Headline: Your vehicle can do *more* for you.
-- Sub: Raise funds against the car or commercial vehicle you already own, or move your existing vehicle loan to better terms. We find the right lender and handle the paperwork.
+- Sub: Raise funds against the car, commercial vehicle or construction equipment you already own, or move your existing loan on it to better terms. We find the right lender and handle the paperwork.
 - Who it's for:
   - **Car owners who need funds**: Your car is paid off, or nearly, and you need money for something else.
   - **Taxi and commercial vehicle owners**: A taxi, pickup or truck can back a loan for repairs or another vehicle.
-  - **Business owners with company vehicles**: Vehicles in the firm's name can help raise working capital.
+  - **Owners of commercial equipment like excavators and JCBs**: A machine you already own can raise funds for your next contract.
   - **Anyone paying a high-rate vehicle loan**: Moving to a lender with better terms could ease your monthly outgo.
+- Under "Who it's for": Buying new equipment? [See Construction Equipment Loan →](/loans/construction-equipment-loan)
 - Documents tab "Salaried": PAN card · Aadhaar card · RC book (registration certificate) · Valid vehicle insurance · Last 3 months' salary slips · Last 6 months' bank statements
 - Documents tab "Self-employed": PAN card · Aadhaar card · RC book · Valid vehicle insurance · ITR (2 years) · Last 12 months' bank statements · Business proof
 - Note under documents: The lender will check your vehicle's age and value. The exact list depends on the bank.
 - FAQ (4):
   - **How much can I get against my vehicle?** It depends on what your vehicle is worth today, how old it is, and your income. The lender values the vehicle and decides the amount. We'll tell you honestly what to expect before you apply.
-  - **Can I refinance a commercial vehicle like a taxi or truck?** Yes. Many lenders refinance taxis, pickups and trucks. They look at the vehicle's age and condition, and at how much it earns for you.
+  - **Can I refinance a commercial vehicle or a machine like a JCB?** Yes. Many lenders refinance taxis, pickups and trucks, and construction equipment such as excavators and JCBs. They look at its age and condition, and at how much it earns for you. Buying a new machine instead? See our Construction Equipment Loan page.
   - **My vehicle loan isn't fully paid yet. Can I still refinance?** Often, yes. The new lender pays off your current loan and you continue with them. Most lenders want to see some months of regular EMIs first. Your current bank may charge a fee to close the loan early, so we'll check together whether the move is worth it.
   - **Will the vehicle stay with me?** Yes. You keep using it as usual. The lender's name is added to your RC until the loan is repaid, and then it is removed.
 - EMI calculator prefilled: ₹3,00,000 · 12% · 3 years (the "Refinance" chip)
-- Other loans: Car Loan · Business Loan · Balance Transfer
+- Other loans: Car Loan · Construction Equipment Loan · Business Loan
 - Form title: Get help with your vehicle refinance
 
-### Loan page: Balance Transfer (/loans/balance-transfer)
+### Loan page: Education Loan (/loans/education-loan)
 
-- SEO title: **Loan Balance Transfer in Assam | Switch Lenders | Northeast Magnate**
-- SEO description: Paying too much on an existing loan? We check whether switching is worth it after charges, then handle the move to a new lender, with a top-up if you need one.
-- Headline: Your loan, *on fairer terms.*
-- Sub: Already paying a home, property or personal loan? If another lender offers better terms, we help you move it, with a top-up if you need extra funds. We check the numbers first, so you only switch when it's worth it.
+- SEO title: **Education Loan in Assam | Study in India or Abroad | Northeast Magnate**
+- SEO description: Planning higher studies in India or abroad? We help students and parents compare education loans from banks and NBFCs and get the paperwork right.
+- Headline: The course you want, *the support you need.*
+- Sub: Got your admission, in India or abroad? We help students and parents find a lender that fits, explain the terms in plain words, and get the file ready before the fees fall due.
 - Who it's for:
-  - **Home loan borrowers**: Your rate hasn't come down while new borrowers are offered less.
-  - **Property loan borrowers**: Want a longer tenure, a lighter EMI or simply better service.
-  - **Personal loan borrowers**: Carrying a costly personal loan you'd like to make lighter.
-  - **Anyone who needs a top-up**: Want extra funds added on top of the balance you're moving.
-- Documents tab "Salaried": PAN card · Aadhaar card · Last 3 months' salary slips · Last 6 months' bank statements · Statement of your current loan · Foreclosure letter from your current lender · Property papers (home and property loans)
-- Documents tab "Self-employed": PAN card · Aadhaar card · ITR with computation (2 years) · Last 12 months' bank statements · Statement of your current loan · Foreclosure letter from your current lender · Property papers (home and property loans)
-- Note under documents: A new lender will want to see a clean record of EMIs on the loan you're moving. Missed payments make a switch harder.
+  - **Students going for higher studies in India**: Degree, postgraduate or professional courses at a recognised college.
+  - **Students going abroad**: Admitted to a university overseas, with tuition, travel and living costs to plan.
+  - **Parents applying as co-applicants**: Most education loans need a parent or guardian to sign with the student.
+  - **Working professionals going back to study**: Taking a break from work for a master's or a specialised course.
+- Documents (one list, no tabs): Admission letter from the college or university · Fee structure · Mark sheets and certificates · Student's PAN and Aadhaar · Co-applicant's (parent's) PAN and Aadhaar · Co-applicant's income proof · Last 6 months' bank statements of the co-applicant · Property documents (only for larger loan amounts, if the bank asks for security)
+- Note under documents: Lenders look at the course, the college and the co-applicant's income. The exact list depends on the bank and the amount you need.
 - FAQ (4):
-  - **When is a balance transfer worth it?** When what you save over the remaining years is clearly more than the cost of switching: processing fees, legal and valuation charges, and any foreclosure fee. We do this sum with you before anything is filed.
-  - **What is a top-up loan?** Extra money the new lender adds on top of the balance it takes over. It's repaid with the same EMI schedule and can work out cheaper than a separate personal loan.
-  - **Will my current bank try to stop me?** It can't stop you, but it may offer you a lower rate to stay. If it does, that might be the simplest win of all. We'll help you compare both options honestly.
-  - **What happens to my property papers?** When the old loan is closed, your current lender hands the original papers over to the new one. We follow up on this handover so nothing is left hanging.
-- EMI calculator prefilled: ₹20,00,000 · 9% · 15 years (no chip selected)
-- Other loans: Home Loan · Loan Against Property · Personal Loan
-- Form title: Get help with your balance transfer
+  - **Can I get an education loan for studying abroad?** Yes. Many banks and NBFCs fund courses abroad once you have an admission letter. They look at the university, the course and the co-applicant's income. Larger amounts may need property as security.
+  - **Do my parents need to be co-applicants?** Usually, yes. Most lenders want a parent, guardian or spouse with an income to sign along with the student, because the student isn't earning yet.
+  - **When do I start repaying?** Most education loans give a break during the course and for a short time after it, called the moratorium. Some lenders ask for the interest to be paid during this time. The terms differ by bank, and we'll explain them before you sign.
+  - **Does the loan cover hostel and other costs?** Often, yes. Besides tuition, many lenders cover hostel or living costs, books, a laptop, exam fees and travel for courses abroad, as long as they are part of the college's cost estimate.
+- EMI calculator prefilled: ₹10,00,000 · 10% · 7 years (the "Education" chip)
+- Other loans: Personal Loan · Loan Against Property · Home Loan
+- Form title: Get help with your education loan
+
+### Loan page: Construction Equipment Loan (/loans/construction-equipment-loan)
+
+- SEO title: **Construction Equipment Loan in Assam | Excavators, JCBs & Cranes | Northeast Magnate**
+- SEO description: Buying an excavator, JCB, crane or other construction machine? We compare equipment loans from banks and NBFCs and prepare a complete file for you.
+- Headline: The right machine, *on the right terms.*
+- Sub: Taking on a bigger contract or adding to your fleet? Tell us the machine you want. We find a lender that finances it, work with your dealer on the quotation, and keep the file moving.
+- Who it's for:
+  - **Contractors and construction companies**: Firms taking on bigger work that needs machines of their own.
+  - **Equipment rental businesses**: Adding machines to hire out to builders and project sites.
+  - **Road and infrastructure project workers**: Roads, bridges and public works that need heavy machines on site.
+  - **First-time equipment buyers with work experience**: You've run machines for others and now want one of your own.
+- Documents (one list, no tabs): Quotation or proforma invoice for the equipment · PAN and Aadhaar · Business vintage proof (trade licence / GST returns for 3+ years) · ITR for the last 2-3 years · Last 12 months' bank statements · RC of existing equipment (if any) · Work orders or contracts (if available)
+- Note under documents: Lenders look at your experience with machines, the work you have lined up, and the make and model you're buying.
+- FAQ (4):
+  - **Can I buy used construction equipment?** Some lenders do finance used machines, depending on their age, condition and papers. The amount is based on the machine's valued price, not the seller's asking price. Tell us about the machine and we'll check which lenders consider it.
+  - **Do I need experience to get this loan?** It helps a lot. Lenders like to see that you have run or owned machines before, or have work orders lined up. First-time buyers with a few years of site experience can still apply.
+  - **What machines can I finance?** Most construction and earth-moving equipment: excavators, backhoe loaders like JCBs, cranes, road rollers, tippers and concrete mixers. The lender will want a quotation from an authorised dealer.
+  - **Will the machine itself be the security?** Usually, yes. The lender's interest is noted on the machine's papers until the loan is repaid. For larger amounts or newer businesses, some lenders may ask for extra security.
+- EMI calculator prefilled: ₹30,00,000 · 11% · 4 years (the "Equipment" chip)
+- Other loans: Vehicle Refinance · Business Loan · Loan Against Property
+- Form title: Get help with your construction equipment loan
 
 Every loan page's copy is unique; don't reuse sentences between pages.
+
+## Existing loan (/loans/existing-loan)
+
+Replaces Balance Transfer. `/loans/balance-transfer` 301-redirects here. Two tabs, `?tab=home` (default) and `?tab=lap`; everything below the hero text follows the open tab, and the tab is kept in the URL.
+
+- SEO title: **Home Loan & LAP Takeover in Assam | Top-up & Rate Review | Northeast Magnate**
+- SEO description: Already paying a home loan or loan against property? We help you move it to another bank, get a top-up on the same property, or have your interest rate reviewed.
+- Breadcrumb: Loans / Existing loan
+- Headline: Already paying a loan? Make it *work better* for you.
+- Sub: For existing home loans and loans against property. We help you move your loan, get extra funds, or get your interest rate reviewed.
+- Buttons: Get a free call back → (to the form) · Talk on WhatsApp
+- Tabs (label "Your current loan", same gold sliding pill): Existing Home Loan · Existing LAP
+- Hero photo card: `loan-takeover-home` (Existing Home Loan tab, widget `YOUR RATE` Old / New) · `loan-takeover-lap` (Existing LAP tab, widget `TOP-UP` ₹ 8,00,000 "Extra funds") · caption "Sample illustration"
+- Services section: `■ HOW WE CAN HELP` · One loan, *three options.*
+- Documents (same for both tabs, one list): Current loan sanction letter · Latest loan account statement (12 months) · List of documents held by the current bank · Property documents · PAN and Aadhaar · Income proof · Last 6 months' bank statements
+- EMI calculator prefilled: ₹20,00,000 · 9% · 15 years (the "Takeover" chip)
+- WhatsApp message: "Hi Northeast Magnate, I'd like help with a {loan}. (From: {page})" ({loan} = home loan takeover / LAP takeover)
+- Order under the hero: services · who it's for · documents · FAQ · EMI calculator · enquiry form · final CTA
+
+### Tab: Existing Home Loan
+
+- Service cards:
+  1. **Takeover**: Move your home loan to a bank offering a better interest rate or better service. We handle the transfer paperwork.
+  2. **Enhancement (top-up)**: Need extra funds? Get a top-up on your existing home loan using the same property.
+  3. **ROI review**: Paying a high interest rate on your home loan? We check if your rate can be reduced, with your current bank or another one.
+- Who it's for:
+  - **Home loan borrowers on a high rate**: Your rate has stayed up while new borrowers are offered less.
+  - **Families who need extra funds**: Repairs, a child's studies or a wedding, using the home you're already paying for.
+  - **Borrowers unhappy with their bank**: Slow replies, unclear statements, or no one to call when you need help.
+  - **Borrowers with a clean EMI record**: Regular payments on your current loan make a move much easier.
+- Note under documents: A new bank will want to see regular EMIs on your current home loan. Missed payments make a takeover harder.
+- FAQ (4):
+  - **Will moving my loan cost me anything?** Usually there are some costs: the new bank's processing fee, legal and valuation charges, and stamp duty on the new papers. Your current bank may also charge a fee to close the loan, depending on your loan terms. We add up every cost with you before you decide.
+  - **How much can I save?** It depends on your current rate and the new bank's offer, along with the balance and the years left on your loan. We'll show you the numbers side by side, after all costs, so you can see whether the move is worth it.
+  - **Can I take a top-up and move my loan at the same time?** Often, yes. The new bank takes over your balance and can add a top-up on the same home, if your income and the property's value allow it. You then pay one EMI for both.
+  - **How long does a takeover take?** It depends on both banks: the new bank's checks, and how quickly your current bank closes the loan and hands over the original papers. We follow up with both so the file doesn't stall.
+- Enquiry form: loan type preselected "Home Loan Takeover" · title "Get help with your home loan takeover"
+
+### Tab: Existing LAP
+
+- Service cards:
+  1. **Takeover**: Move your loan against property to a bank offering a better interest rate or better service. We handle the transfer paperwork.
+  2. **Enhancement (top-up)**: Need extra funds? Get a top-up on your existing loan against property using the same property.
+  3. **ROI review**: Paying a high interest rate on your loan against property? We check if your rate can be reduced, with your current bank or another one.
+- Who it's for:
+  - **Business owners with a LAP**: Need more working capital from the property already pledged.
+  - **Borrowers paying a high LAP rate**: Property loans are often priced higher. It's worth checking yours.
+  - **Owners whose property value has gone up**: A higher value today can support a larger top-up.
+  - **Anyone who wants a lighter EMI**: Spreading the balance over more years can ease the monthly outgo.
+- Note under documents: The new lender will value your property again and check its papers. Any top-up depends on that new value and your income.
+- FAQ (4):
+  - **Will moving my loan cost me anything?** Expect a few charges: the new lender's processing fee, a fresh property valuation, legal checks and stamp duty on the new mortgage papers. Your current lender may charge a closure fee, depending on your loan terms. We list every charge before you decide.
+  - **How much can I save?** That depends on your current rate and what the new lender offers, as well as the balance and the years left. We'll lay out the numbers for you, after every charge, so you can judge whether the switch makes sense.
+  - **Can I take a top-up and move my loan at the same time?** Yes, if the property's current value and your income support it. The new lender pays off your old loan and adds the extra funds on top, all against the same property, in one loan.
+  - **How long does a takeover take?** It varies with the new lender's valuation and legal checks, and with how fast your current lender releases the property papers. We stay on both sides of the handover until it's done.
+- Enquiry form: loan type preselected "LAP Takeover" · title "Get help with your LAP takeover"
 
 ## Loans overview (/loans)
 
 - SEO title: All Loans | Home, Business, Personal & More | Northeast Magnate
-- SEO description: Home, property, business, personal, car, vehicle refinance and balance transfer loans. Compare banks and NBFCs with one advisor in Assam and the Northeast.
-- Hero: breadcrumb "Home / Loans" · label "■ ALL LOANS" · headline "Find the right loan for your *next step.*" · sub "Seven kinds of loans, many banks, one advisor who does the running around for you." · buttons "Get a free call back →" and "Talk on WhatsApp"
-- All loans grid: same tabs and cards as the home page (All · For families · For business), with the "Not sure which loan?" card last.
+- SEO description: Home, property, business, personal, car, vehicle refinance, education and construction equipment loans, plus takeovers and top-ups. Compare banks and NBFCs with one advisor in Assam and the Northeast.
+- Hero: breadcrumb "Home / Loans" · label "■ ALL LOANS" · headline "Find the right loan for your *next step.*" · sub "Eight kinds of loans, help with the one you already have, and one advisor who does the running around for you." · buttons "Get a free call back →" and "Talk on WhatsApp"
+- All loans grid: same tabs and cards as the home page (All · For families · For business · Existing loan), swipe row on phones.
 - Quick guide: label "■ QUICK GUIDE" · title "Not sure? Start with *what you need.*"
   - I want to buy, build or extend a house → Home Loan
   - I need funds and I own land or a house → Loan Against Property
   - I want to grow my shop or business → Business Loan
   - I need money for a wedding, treatment or emergency → Personal Loan
-  - I want to buy a new or used car → Car Loan
-  - I need funds and I own a car or commercial vehicle → Vehicle Refinance
-  - I'm paying a loan and want better terms → Balance Transfer
+  - I want to buy a new car → Car Loan
+  - I need funds and I own a vehicle, excavator or JCB → Vehicle Refinance
+  - I'm going for higher studies, in India or abroad → Education Loan
+  - I want to buy an excavator, JCB or other machine → Construction Equipment Loan
+  - I'm paying a home loan or LAP and want better terms or a top-up → Existing loan takeover
 - At a glance: label "■ AT A GLANCE" · columns Loan · Best for · Needs security? · Typical documents ("6 documents · View list", linking to the loan page's documents section)
 
   | Loan | Best for | Needs security? |
@@ -341,9 +433,11 @@ Every loan page's copy is unique; don't reuse sentences between pages.
   | Loan Against Property | Raising funds on land or a house you own | Yes, your property |
   | Business Loan | Stock, growth or a new branch | Depends on the lender |
   | Personal Loan | A wedding, treatment, studies or an emergency | Usually no |
-  | Car Loan | A new or used car | Yes, the car |
-  | Vehicle Refinance | Raising funds on a car or commercial vehicle you own | Yes, your vehicle |
-  | Balance Transfer | Moving a loan you're paying to better terms | Same as your current loan |
+  | Car Loan | A new car | Yes, the car |
+  | Vehicle Refinance | Raising funds on a vehicle or machine you own | Yes, your vehicle |
+  | Education Loan | Higher studies in India or abroad | Depends on the amount |
+  | Construction Equipment Loan | Buying an excavator, JCB or other machine | Yes, the equipment |
+  | Existing loan takeover | Moving, topping up or re-pricing a home loan or LAP | Same property as your current loan |
 
   Note: "General guide only. Every bank has its own rules, and we'll tell you exactly what applies to you."
 - Help panel: "Still deciding? Tell us your situation in one message and we'll suggest the right loan." · "Get a free call back →" · "Talk on WhatsApp"
@@ -429,6 +523,20 @@ Every loan page's copy is unique; don't reuse sentences between pages.
 - Delete data: Request deletion of my data. We'll remove it unless the law or an active loan file requires us to keep it, and we'll tell you either way.
 - WhatsApp message staff send (admin panel template): "Hi {firstName}, this is {advisorName} from Northeast Magnate. You can track your {loanType} and upload documents here: {link}. You'll be asked for your date of birth to confirm it's you. Please don't share this link."
 
+## Login (/login)
+
+Not indexed (noindex). Linked from the header (after "Track my loan"), the mobile menu and the footer.
+
+- Title: Welcome *back.*
+- Sub: Choose how you'd like to sign in.
+- Three cards (side by side, stacked on phones), each with a thin gold line icon:
+  - **Customer**: Track your loan, see pending documents and upload them. Button: "Track my loan →" → /track
+  - **Employee**: Sign in to manage leads, follow-ups, documents and attendance. Button: "Employee sign in →" → `NEXT_PUBLIC_ADMIN_URL/sign-in?role=employee`
+  - **Admin**: Full access for Northeast Magnate administrators. Button: "Admin sign in →" → `NEXT_PUBLIC_ADMIN_URL/sign-in?role=admin`
+- Note under the cards: Staff accounts are created by your administrator. Customers never need a password.
+- Until the staff panel exists (`NEXT_PUBLIC_ADMIN_URL` empty), the Employee and Admin buttons open `/login/staff`: "Staff panel *coming soon.*" · "Employee and admin sign-in will open here once the staff panel is ready. Customers can track their loan any time." · buttons "Track my loan →" and "Back to login".
+- Employee and admin screens are never built in this website; they live in the separate staff panel.
+
 ## Enquiry form
 
 - Fields: Full name · Mobile number · City / district · Loan type · Approximate amount (optional) · Best time to call (optional) · Anything else? (optional)
@@ -437,7 +545,7 @@ Every loan page's copy is unique; don't reuse sentences between pages.
 - Success: Thank you, {firstName}! Our team will call you soon. Want a faster reply? Message us on WhatsApp.
 - Errors: Please enter a valid 10-digit mobile number. · Please tell us your name. · Please accept to continue. · Please choose your city or district. · Please choose a loan type.
 - Placeholders: Choose your city · Choose a loan · Any time; optional fields are marked "Optional"
-- City list: the coverage cities, plus "Other" (shows a text field). Loan type list: every loan, plus "Not sure yet"
+- City list: the coverage cities, plus "Other" (shows a text field). Loan type list: Home Loan · Loan Against Property · Business Loan · Personal Loan · Car Loan · Vehicle Refinance · Education Loan · Construction Equipment Loan · Home Loan Takeover · LAP Takeover · Not sure yet (no Balance Transfer)
 - Best time to call: Morning · Afternoon · Evening
 
 ## SEO meta (examples)
