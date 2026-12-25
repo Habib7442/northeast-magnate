@@ -13,17 +13,17 @@ Put all copy in `src/content/site.ts` (typed objects) so it's easy to edit or tr
 - **Since:** 2025
 - **Phone:** +91 80111 14412
 - **WhatsApp:** +91 80111 14412
-- **Email:** [[PLACEHOLDER: email]]
-- **Address:** [[PLACEHOLDER: office address, Silchar, Assam]]
-- **Hours:** [[PLACEHOLDER: Mon–Sat, 10:00 AM – 7:00 PM]]
+- **Email:** info@northeastmagnate.com
+- **Address:** H.No - 8, Lane No. 2, Vivekananda Road, Silchar, Cachar, Assam 788007
+- **Hours:** Mon–Fri 10 AM – 6 PM · Sat 10 AM – 4 PM · Sunday closed
 - **WhatsApp prefill:** "Hi Northeast Magnate, I'd like to know about a loan. (From: {page title})"
 
-**Nav:** Home · Loans · EMI Calculator · Free Consultation · FAQ · About · Contact, then "Login / Register" (text link) and the gold pill [Book free consultation]. Under 1440px, About and Contact sit under a "More" dropdown. "Track my loan" is on the Login page and in the footer, not in the main nav. Mobile menu: the same items in the same order, the gold button at the bottom.
+**Nav:** Home · Loans · About · Contact, then "Login / Register" (text link) and the gold pill [Book free consultation]. "Track my loan" is on the Login page and in the footer, not in the main nav. Mobile menu: Home, Loans, About, Contact, a divider, then EMI Calculator, Free Consultation and FAQ as smaller links, then "Login / Register" and "Talk on WhatsApp", with the gold button at the bottom.
 
 **Footer disclosure (every page):**
 > Northeast Magnate is a Direct Selling Agent (DSA). We are not a bank or a lender. Loans are approved and given by our partner banks and NBFCs, as per their own rules and checks. We never ask for money to "guarantee" a loan approval.
 
-Footer links: Lending partners · Privacy policy · Terms · Grievance · Contact
+Footer links: Lending partners · Privacy policy · Terms · Refund Policy · Grievance · Contact
 
 ---
 
@@ -36,7 +36,7 @@ Footer links: Lending partners · Privacy policy · Terms · Grievance · Contac
 - Primary CTA: Book free consultation
 - Secondary CTA: Talk on WhatsApp
 - Card caption: Sample illustration
-- Meta row: HOME LOAN · BUSINESS LOAN · PERSONAL LOAN · LOAN AGAINST PROPERTY
+- Meta row: HOME LOAN · BUSINESS LOAN · PERSONAL LOAN · LOAN AGAINST PROPERTY · BALANCE TRANSFER / TAKEOVER (left out on tablets, 768–1023px, where it doesn't fit on one line)
 
 ### Manifesto
 - Label: `■ WHY WE EXIST`
@@ -60,22 +60,23 @@ New loans (each has its own page at `/loans/{slug}`):
 | 07 | Education *Loan* | Higher studies in India or abroad. We help students and parents find the right education loan. | for the future you're working towards. | education-loan |
 | 08 | Construction *Equipment* Loan | Buying an excavator, JCB, crane or other construction equipment? We find the right lender for your machine. | to buy the machines that build. | construction-equipment-loan |
 
-Card hover widgets (sample illustrations only): Home `HOME LOAN · SILCHAR` ₹ 28,00,000 "Sanctioned ✓" · LAP `PROPERTY VALUE` 60% "Funds unlocked" · Business `SHOP GROWTH` bars · Personal `FOR YOUR` Wedding / Treatment / Education / Emergency · Car `ESTIMATED EMI` ₹ 12,480 / month · Vehicle Refinance `VEHICLE VALUE` ₹ 3,50,000 "Funds available" · Education `COURSE FEES` ₹ 12,00,000 "Admission confirmed" · Construction Equipment `NEW EXCAVATOR` ₹ 35,00,000 "Funded".
+Ninth card, always last: Balance Transfer / *Takeover*, muted line "could pay less on the loan you already have.", photo `loan-transfer`, opens `/loans/existing-loan` (it has no page of its own).
 
-Card icons (thin gold line): house · building with key · shopfront · person · car · car with refresh arrow · graduation cap · excavator.
+Card hover widgets (sample illustrations only): Home `HOME LOAN · SILCHAR` ₹ 28,00,000 "Sanctioned ✓" · LAP `PROPERTY VALUE` 60% "Funds unlocked" · Business `SHOP GROWTH` bars · Personal `FOR YOUR` Wedding / Treatment / Education / Emergency · Car `ESTIMATED EMI` ₹ 12,480 / month · Vehicle Refinance `VEHICLE VALUE` ₹ 3,50,000 "Funds available" · Education `COURSE FEES` ₹ 12,00,000 "Admission confirmed" · Construction Equipment `NEW EXCAVATOR` ₹ 35,00,000 "Funded" · Balance Transfer `YOUR RATE` with Old (longer, grey) / New (shorter, gold) bars and a down arrow.
+
+Card icons (thin gold line): house · building with key · shopfront · person · car · car with refresh arrow · graduation cap · excavator · two curved arrows.
 
 Tabs:
-- **All:** the 8 loans + the "Not sure which loan?" card = 9 cards (3 × 3 on desktop, 2 columns on tablet, swipe row on phones; cards 4:5; numbered "01 / 08" to "08 / 08"). Under the grid: "Already have a home loan or LAP? See takeover and top-up options →" (switches to the Existing loan tab).
-- **For families:** Home Loan · Personal Loan · Car Loan · Vehicle Refinance · Education Loan + "Not sure".
-- **For business:** Business Loan · Loan Against Property · Vehicle Refinance · Construction Equipment Loan + "Not sure".
-- **Existing loan:** two cards (same card design, numbered "01 / 02") and an info card:
+- **All:** the 8 loans + Balance Transfer / Takeover = 9 cards (3 × 3 on desktop, 2 columns on tablet, swipe row on phones; cards 4:5).
+- **For families:** Home Loan · Personal Loan · Car Loan · Vehicle Refinance · Education Loan · Balance Transfer / Takeover.
+- **For business:** Business Loan · Loan Against Property · Vehicle Refinance · Construction Equipment Loan · Balance Transfer / Takeover.
+- **Existing loan:** two cards (same card design) and an info card:
   - Home Loan *Takeover*, muted line "move, top up or lower your rate.", photo `loan-takeover-home`, widget `YOUR RATE` with Old / New bars. Opens `/loans/existing-loan?tab=home`.
   - LAP *Takeover*, muted line "get more from your property loan.", photo `loan-takeover-lap`, widget `TOP-UP` ₹ 8,00,000 "Extra funds". Opens `/loans/existing-loan?tab=lap`.
   - Info card: One loan, *three* options. 01 **Takeover**: Move to a bank with a better rate or service. 02 **Enhancement**: Get a top-up on the same property. 03 **ROI review**: Check if your current rate can come down. Link: Learn more → (`/loans/existing-loan`)
 
-"Not sure" card (not a loan, always last under the new-loan tabs):
-- Title: Not sure *which* loan?
-- Line: Tell us your need. We'll suggest the right one.
+"Not sure" banner (full width, directly under the cards, every tab):
+- Text: Not sure *which* loan? Tell us your need and we'll suggest the right one.
 - Button: Book free consultation → (opens the "Call me now" form in a dialog)
 
 [[PLACEHOLDER: confirm exact products with the client]]
@@ -128,7 +129,7 @@ Tabs:
 - Label: `■ FAQ`
 - Title: Questions, *answered.*
 1. **Are you a bank?** No. We are a Direct Selling Agent (DSA). We work with banks and NBFCs and help you get a loan from them. The loan itself comes from the bank.
-2. **Do I have to pay you?** [[PLACEHOLDER: client to confirm fee policy, e.g. "Our service is free for you. The bank pays us after your loan is disbursed."]]
+2. **Do I have to pay you?** Your first consultation is always free. If you decide to go ahead with an application, we may charge a one-time service fee, and we'll tell you the exact amount before you pay. If the bank rejects your application, we refund the fee minus a ₹1,000 File Preparation Charge. See our [Refund Policy](/refund-policy) for full details.
 3. **Can you guarantee my loan will be approved?** No one honestly can. The bank decides. What we do is match you with lenders where your chances are best and make sure your file is complete.
 4. **What documents will I need?** It depends on the loan and whether you're salaried or self-employed. Usually ID proof, address proof, income proof and bank statements. Each loan page has a full list.
 5. **How long does it take?** Personal loans can take a few days. Home loans and loans against property usually take a few weeks, depending on the bank and property checks.
@@ -355,11 +356,12 @@ Every loan page's copy is unique; don't reuse sentences between pages.
 
 ## Existing loan (/loans/existing-loan)
 
-Replaces Balance Transfer. `/loans/balance-transfer` 301-redirects here. Two tabs, `?tab=home` (default) and `?tab=lap`; everything below the hero text follows the open tab, and the tab is kept in the URL.
+This is the balance transfer (takeover) service. `/loans/balance-transfer` 301-redirects here. Two tabs, `?tab=home` (default) and `?tab=lap`; everything below the hero text follows the open tab, and the tab is kept in the URL.
 
 - SEO title: **Home Loan & LAP Takeover in Assam | Top-up & Rate Review | Northeast Magnate**
 - SEO description: Already paying a home loan or loan against property? We help you move it to another bank, get a top-up on the same property, or have your interest rate reviewed.
 - Breadcrumb: Loans / Existing loan
+- Label: `■ BALANCE TRANSFER / TAKEOVER`
 - Headline: Already paying a loan? Make it *work better* for you.
 - Sub: For existing home loans and loans against property. We help you move your loan, get extra funds, or get your interest rate reviewed.
 - Buttons: Book free consultation → (to the form) · Talk on WhatsApp
@@ -424,7 +426,7 @@ Replaces Balance Transfer. `/loans/balance-transfer` 301-redirects here. Two tab
   - I need funds and I own a vehicle, excavator or JCB → Vehicle Refinance
   - I'm going for higher studies, in India or abroad → Education Loan
   - I want to buy an excavator, JCB or other machine → Construction Equipment Loan
-  - I'm paying a home loan or LAP and want better terms or a top-up → Existing loan takeover
+  - I'm paying a loan and want better terms → Balance Transfer / Takeover
 - At a glance: label "■ AT A GLANCE" · columns Loan · Best for · Needs security? · Typical documents ("6 documents · View list", linking to the loan page's documents section)
 
   | Loan | Best for | Needs security? |
@@ -437,7 +439,7 @@ Replaces Balance Transfer. `/loans/balance-transfer` 301-redirects here. Two tab
   | Vehicle Refinance | Raising funds on a vehicle or machine you own | Yes, your vehicle |
   | Education Loan | Higher studies in India or abroad | Depends on the amount |
   | Construction Equipment Loan | Buying an excavator, JCB or other machine | Yes, the equipment |
-  | Existing loan takeover | Moving, topping up or re-pricing a home loan or LAP | Same property as your current loan |
+  | Balance Transfer / Takeover | Moving, topping up or re-pricing a home loan or LAP | Same property as your current loan |
 
   Note: "General guide only. Every bank has its own rules, and we'll tell you exactly what applies to you."
 - Help panel: "Still deciding? Tell us your situation in one message and we'll suggest the right loan." · "Book free consultation →" · "Talk on WhatsApp"
@@ -533,7 +535,7 @@ Not indexed (noindex). Linked from the header (after "Track my loan"), the mobil
   - **Customer**: Track your loan, see pending documents and upload them. Button: "Track my loan →" → /track
   - **Employee**: Sign in to manage leads, follow-ups, documents and attendance. Button: "Employee sign in →" → `NEXT_PUBLIC_ADMIN_URL/sign-in?role=employee`
   - **Admin**: Full access for Northeast Magnate administrators. Button: "Admin sign in →" → `NEXT_PUBLIC_ADMIN_URL/sign-in?role=admin`
-- Note under the cards: Staff accounts are created by your administrator. Customers never need a password.
+- Note under the cards: Staff accounts are created by your administrator. Customers never need a password. By continuing, you agree to our [Terms] and [Privacy Policy].
 - Until the staff panel exists (`NEXT_PUBLIC_ADMIN_URL` empty), the Employee and Admin buttons open `/login/staff`: "Staff panel *coming soon.*" · "Employee and admin sign-in will open here once the staff panel is ready. Customers can track their loan any time." · buttons "Track my loan →" and "Back to login".
 - Employee and admin screens are never built in this website; they live in the separate staff panel.
 
@@ -545,7 +547,7 @@ Not indexed (noindex). Linked from the header (after "Track my loan"), the mobil
 - **Call me now:** Full name · Mobile number (+91) · Loan type (optional) · Details / message (optional) · consent. Button: Request a call back
 - **Book an appointment:** Full name · Mobile number · Loan type (optional) · Preferred date (next 14 days, Sundays disabled; hint "Next 14 days. We're closed on Sundays.") · Preferred time slot (10–12 · 12–2 · 2–4 · 4–7) · Meeting type (Phone call · Office visit · Home/shop visit) · Details (optional) · consent. Button: Book appointment
 - Details placeholder: Anything you'd like us to know before we talk
-- Side card "What happens next": 1. We confirm your booking on WhatsApp or by call. 2. A loan expert talks to you about your needs. 3. We suggest the best options. No charges.
+- Side card "What happens next": 1. We confirm your booking on WhatsApp or by call. 2. A loan expert talks to you about your needs. 3. We suggest the best options. This first consultation is free, and any service fee is explained before you pay.
 - Success: Thank you, {firstName}! Your request is received. We'll contact you soon. [Message us on WhatsApp]
 - Errors: Please choose a date in the next 14 days (not a Sunday). · Please choose a time slot. · Please choose how you'd like to meet. · Please wait a moment while we check you're not a robot, then try again. · You've sent a few requests already. Please try again in a few minutes, or message us on WhatsApp. · Something went wrong and your request wasn't sent. Please try again, or message us on WhatsApp.
 
@@ -556,7 +558,7 @@ Not indexed (noindex). Linked from the header (after "Track my loan"), the mobil
 - Inline "Call me now" form: Full name · Mobile number · Loan type (optional) · [Request a call back], consent underneath
 - Link: Prefer a fixed time? Book an appointment → (/free-consultation?mode=appointment)
 
-### "Not sure which loan?" dialog (loan cards)
+### "Not sure which loan?" dialog (banner under the loan cards)
 - Title: Talk to a loan expert, *free.*
 - Line: Tell us your name and number. We'll call you and suggest the right loan.
 
@@ -585,15 +587,368 @@ Not indexed (noindex). Linked from the header (after "Track my loan"), the mobil
   4. **Can I reduce my EMI later?** Often, yes. You can pay part of the loan early, or move your loan to a lender with a lower rate. See our existing loan page, or ask us what's possible for your loan.
 - Then the final CTA.
 
+## Refund policy (/refund-policy)
+
+Indexed. Linked from the footer's legal links and the FAQ; link it from the payment step and receipts too when those are built. The amounts and unconfirmed terms are in `refundTerms` in `src/content/site.ts`.
+
+**Naming rule:** our ₹1,000 deduction is always the "File Preparation Charge". Never call it a "processing fee" or "processing charge": that is the bank's own, separate fee. Wherever the charge is described, use: "The ₹1,000 File Preparation Charge covers the work already done on your file: checking your documents, preparing your loan file and submitting it to the bank."
+
+**Pricing rule:** never say or imply that the whole service is free. The *first consultation* is free, and any service fee is explained before you pay.
+
+- SEO title: Refund Policy | Northeast Magnate
+- SEO description: What our service fee covers and what you get back if the bank rejects your loan application: your fee minus a ₹1,000 File Preparation Charge.
+- Label: `■ REFUND POLICY`
+- Title: Clear terms. *No surprises.*
+- Intro: We believe you should know exactly what you're paying for and what happens to your money, before you pay anything. This page explains our service fee and our refund promise in plain words.
+- Last updated: [[PLACEHOLDER: date]]
+- Contents list: On this page
+
+**1. What the *service fee* is for**
+When you choose to go ahead with a loan application through Northeast Magnate, we may charge a one-time service fee. This fee covers the work our team does for you:
+- Understanding your needs and checking which loans and banks suit your profile
+- Collecting, checking and organising your documents
+- Preparing your loan file and submitting it to the bank
+- Following up with the bank at every step until a decision is made
+
+Our first consultation is always free. You pay the service fee only if you decide to go ahead with an application.
+
+The exact fee for your case is told to you before you pay, and you'll get a receipt for every payment. [[PLACEHOLDER: fee amount or how it is calculated, whether GST applies, and when it is collected]]
+
+**2. Our *refund promise* if the bank rejects your application**
+We work hard to send your file to the banks where your chances are best, but the final decision is always the bank's. If the bank rejects your loan application, we refund your service fee minus a fixed File Preparation Charge of ₹1,000.
+
+The ₹1,000 File Preparation Charge covers the work already done on your file: checking your documents, preparing your loan file and submitting it to the bank. Everything else comes back to you.
+
+Card "How your *refund* works": Fee paid ₹10,000 − File Preparation Charge ₹1,000 = You get back ₹9,000
+
+More examples:
+
+| Service fee paid | File Preparation Charge | Refund to you |
+|---|---|---|
+| ₹10,000 | ₹1,000 | ₹9,000 |
+| ₹5,000 | ₹1,000 | ₹4,000 |
+| ₹2,500 | ₹1,000 | ₹1,500 |
+
+Note: If the service fee paid is ₹1,000 or less, it covers the File Preparation Charge and no refund is due.
+
+**3. How to get your *refund***
+1. When the bank rejects your application, we'll inform you by phone or WhatsApp and share the bank's decision with you.
+2. Your refund is started automatically. You don't need to fill in a separate request. If you prefer, you can also ask for it by calling us, messaging us on WhatsApp or emailing us.
+3. The refund is paid to [[PLACEHOLDER: the same payment method you used / your bank account]] within [[PLACEHOLDER: number]] working days of the bank's rejection being confirmed.
+4. You'll receive a confirmation message once the refund is sent.
+
+**4. When the refund *doesn't apply***
+To be fair and transparent, these situations are handled differently:
+- If your loan is approved (sanctioned) by the bank, the service fee is not refundable, because the service has been completed.
+- [[PLACEHOLDER: what happens if the customer cancels or withdraws the application themselves, before or after submission]]
+- [[PLACEHOLDER: what happens if the application is rejected because of incorrect, incomplete or false information given by the customer]]
+- [[PLACEHOLDER: what happens if the customer applies to more than one bank through us]]
+
+**5. What we will *never* do**
+- We never charge any fee without telling you the amount first and giving you a receipt.
+- We never ask for money to "guarantee" a loan approval. No one can guarantee approval, because only the bank decides.
+- We never ask you to pay in cash to a personal account. [[PLACEHOLDER: accepted payment methods, e.g. UPI to the company account, bank transfer]]
+- Any fees charged by the bank itself (such as the bank's processing fee, stamp duty or valuation charges) are separate, are decided by the bank, and are not covered by this policy.
+
+**6. Questions or *complaints***
+If you have any question about a payment or a refund, we're happy to help. Call or WhatsApp us on the number below, or email us. If you're not satisfied with our response, you can reach our grievance officer.
+(Call us · WhatsApp · Email · Grievance officer · How we handle complaints → · Privacy Policy →)
+
+Closing panel: Our promise is simple: you'll always know what you're paying, why, and what comes back to you.
+
+## Privacy policy (/privacy-policy)
+
+Indexed. Linked from the footer, every form's consent checkbox, the login page, the Refund Policy and the Grievance page. Link it from the chat assistant's footer and the registration page when those are built. Dates and time limits are in `privacyTerms`, and the companies that process data for us are in `serviceProviders`, both in `src/content/site.ts`; company details come from `getSiteSettings()`.
+
+**Keep it true:** update this page whenever a service is added or dropped, or what we collect changes.
+
+- SEO title: Privacy Policy | Northeast Magnate
+- SEO description: What personal information Northeast Magnate collects, why, who we share it with, how long we keep it, and your rights under India's DPDP Act.
+- Label: `■ PRIVACY POLICY`
+- Title: Your information, handled *with care.*
+- Intro: Northeast Magnate helps people find the right loan from banks and NBFCs. To do that, we need some of your personal information. This page explains, in plain words, what we collect, why, who we share it with, how long we keep it, and the rights you have. It follows India's Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025.
+- Last updated: [[PLACEHOLDER: date]]
+- Who we are: NorthEast Magnate, (address from settings). We are a Direct Selling Agent (DSA), not a bank or lender.
+
+Card "The *short* version" (gold check icons):
+- We collect only what we need to help you with a loan.
+- We share your details with a bank or NBFC only for your loan, and only with your consent.
+- We never sell your data.
+- Our AI chat assistant never asks for Aadhaar, PAN, bank details or documents.
+- You can ask us to see, correct or delete your data at any time.
+
+Contents list: On this page
+
+**1. What we collect, *and when***
+
+| When | What we collect |
+|---|---|
+| Enquiry, call-back and free consultation forms | Name, mobile number, city or district, loan type, approximate amount, preferred date and time, and your message |
+| AI chat assistant (Magna) | Your chat messages, and if you agree, your name, mobile number, loan type, loan purpose, city, approximate amount and preferred call time. Numbers that look like Aadhaar, PAN, card or bank account numbers are automatically hidden. |
+| Creating an account (Google or email sign-in) | Your name, email address, and the mobile number and city you give us |
+| Loan applications | Loan details, date of birth, employment type, monthly income, existing EMIs and contact details |
+| Document uploads (only in your secure account or tracking page, never in chat) | The documents your loan needs, such as identity proof, address proof, income proof, bank statements and property documents |
+| Tracking links | A verification detail (your date of birth or the last 4 characters of your PAN) to confirm it's you. We store it only in a protected (hashed) form. |
+| Complaints | The details you give in the grievance form |
+| When you visit the website | Basic technical information (device, browser, pages visited, approximate location from your IP address) through analytics and security tools |
+
+**2. Why we *use it***
+- To contact you about your enquiry or loan, and to book consultations
+- To understand your needs and suggest suitable loans and lenders
+- To prepare your loan file and submit it to the bank or NBFC you choose
+- To keep you updated on your application status
+- To answer your questions through our AI assistant
+- To handle refunds and complaints
+- To keep the website secure and prevent fraud or misuse
+- To improve our website and services (using anonymous usage data)
+- To meet legal and regulatory requirements
+
+We do not use your information for anything unrelated to these purposes without asking you first.
+
+**3. Your *consent***
+We ask for your consent before we collect your details through forms, the chat assistant or account registration. You can withdraw your consent at any time by contacting us (details below). Withdrawing consent won't affect anything we did before you withdrew it, but we may not be able to continue helping with your loan without the information we need.
+
+**4. Who we *share it with***
+- **Banks and NBFCs:** only the lenders you agree to apply with, and only the information needed for your loan application.
+- **Service providers** who help us run the website, under strict confidentiality and only for these purposes:
+  - Vercel (website hosting)
+  - Supabase (secure database and document storage)
+  - Clerk (account sign-in)
+  - Google (Gemini AI for the chat assistant, Google sign-in, and Google Analytics)
+  - Cloudflare (security and bot protection)
+  - Resend (email notifications to our team)
+  - Upstash (security and rate limiting)
+- **Government or regulators:** only when the law requires it.
+
+We never sell, rent or trade your personal information.
+
+**5. Information stored *outside India***
+Some of our service providers may store or process data on servers outside India. We use only well-known providers with strong security, and any such transfer follows the DPDP Act and any restrictions the Government of India notifies.
+
+**6. How long we *keep it***
+- **Enquiries and leads that don't become an application:** [[PLACEHOLDER: e.g. 12 months]]
+- **Chat history:** 90 days, then deleted automatically
+- **Loan application details and documents:** as long as your loan file is active, and afterwards only as long as the law or our agreements with banks require [[PLACEHOLDER: retention period]]
+- **Complaints:** [[PLACEHOLDER: e.g. 3 years]]
+
+When we no longer need your information, we delete it or make it anonymous.
+
+**7. How we *protect it***
+- Documents are stored in private storage and are never publicly accessible. They're opened only through short-lived secure links.
+- Each customer can see only their own information.
+- Every access to documents is logged.
+- Our team only sees what they need for their work.
+- Sensitive numbers are hidden in chat, and verification details are stored in protected (hashed) form.
+- The website uses encrypted connections (HTTPS) and security protections against attacks.
+
+If a data breach affects you, we'll inform you and the Data Protection Board as required by law, explaining what happened and what we're doing about it.
+
+**8. Your *rights***
+Under the DPDP Act, you have the right to:
+
+- **Access:** ask what personal data we hold about you and how we use it
+- **Correction:** ask us to correct or update inaccurate information
+- **Erasure:** ask us to delete your information (unless we must keep it by law or for an active loan file)
+- **Withdraw consent:** at any time
+- **Grievance redressal:** complain to us and get a response
+- **Nominate:** name someone to exercise your rights if you're unable to
+
+You can use the "Request deletion of my data" option in your account, or contact us using the details below. We'll respond within [[PLACEHOLDER: e.g. 30 days]].
+
+**9. Cookies and *analytics***
+We use essential cookies to keep the website working and secure (for example, keeping you signed in). We use Google Analytics to understand how visitors use the site, in aggregate. We don't use advertising cookies. You can block cookies in your browser settings, but some features may not work.
+
+**10. *Children***
+Our services are for adults. We don't knowingly collect information from anyone under 18. For education loans, the parent or guardian applies as co-applicant and gives consent.
+
+**11. Complaints and *contact***
+If you have a question or concern about your privacy, contact our Grievance Officer:
+
+(Card: Name · Email · Phone. Link: How we handle complaints →)
+
+If you're not satisfied with our response, you can complain to the Data Protection Board of India.
+
+**12. Changes to *this policy***
+We may update this policy when our services or the law change. We'll show the new date at the top, and for important changes we'll inform registered users by email.
+
+Closing panel: Your trust matters more to us than anything. If anything here is unclear, just ask us.
+
+---
+
+## Terms of use (/terms)
+
+Indexed. Linked from the footer, the login page and (when built) the registration page. Unconfirmed details are in `termsDetails` in `src/content/site.ts`; company details come from `getSiteSettings()`.
+
+- SEO title: Terms of Use | Northeast Magnate
+- SEO description: The terms for using the Northeast Magnate website and loan services: what we do, what the bank decides, fees and refunds, and your responsibilities.
+- Label: `■ TERMS OF USE`
+- Title: Simple rules, *fair for everyone.*
+- Intro: These terms explain how you can use the Northeast Magnate website and our services, and what you can expect from us. By using this website, you agree to these terms. Please read them along with our [Privacy Policy](/privacy-policy) and [Refund Policy](/refund-policy).
+- Last updated: [[PLACEHOLDER: date]]
+
+Card "In *short*" (gold check icons):
+- We're a loan advisor (DSA), not a bank. The bank makes the final loan decision.
+- Please give us true information and genuine documents.
+- EMI figures and examples on this site are estimates, not offers.
+- Your first consultation is free. Any service fee is explained before you pay.
+- If something goes wrong, talk to us. We'll make it right where we can.
+
+Contents list: On this page
+
+**1. Who *we are***
+NorthEast Magnate, (address from settings), is a Direct Selling Agent (DSA). We help customers find suitable loans from our partner banks and NBFCs, prepare their loan files and follow up with the lender. We do not lend money, and we do not approve, sanction or disburse loans.
+
+**2. No guarantee *of approval***
+Loan approval, the loan amount, the interest rate, charges and terms are decided only by the bank or NBFC, based on their own rules and checks. We do our best to match you with lenders where your chances are good, but we cannot guarantee approval or any specific rate, amount or timeline. Anyone who promises a guaranteed approval in our name is not authorised to do so. Please [report it to us](#contact-us).
+
+**3. Information on *this website***
+- Loan information, eligibility, document lists, EMI calculations and examples on this website are general guidance and estimates only. They are not loan offers.
+- Example widgets and numbers shown on loan cards are sample illustrations.
+- Each lender has its own rules, which can change. We'll confirm what applies to you personally.
+- We try to keep everything accurate and up to date, but we can't promise the website is free of errors.
+
+**4. Your *responsibilities***
+When you use our services, you agree to:
+
+- Give true, complete and up-to-date information
+- Provide only genuine documents that belong to you (or that you're authorised to share)
+- Tell us if your details change during your application
+- Use the website only for lawful purposes
+
+Giving false information or forged documents can lead to rejection by the bank and may be a criminal offence. We'll stop working on any application where we find false information.
+
+**5. Fees and *refunds***
+Your first consultation is always free. If you choose to go ahead with an application, we may charge a one-time service fee, and we'll tell you the exact amount before you pay. If the bank rejects your application, we refund the fee minus the ₹1,000 File Preparation Charge, as explained in our [Refund Policy](/refund-policy). Charges made by the bank itself (such as the bank's processing fee, stamp duty or valuation charges) are separate and decided by the bank.
+
+**6. Your account and *tracking links***
+- You can create an account using Google or an email code. Keep access to your email and Google account secure.
+- Tracking links sent by our team are personal to you. Please don't share them.
+- You're responsible for activity in your account. Tell us immediately if you think someone else has accessed it.
+- We may suspend access if we see misuse or a security risk.
+
+**7. Our *AI chat* assistant**
+Our website has an AI assistant (Magna) to answer general questions and arrange call backs. It can make mistakes. Its answers are general information, not financial advice or a loan offer. Please don't share Aadhaar, PAN, bank, card details or documents in the chat. Our team will collect what's needed securely. For anything important, please confirm with our team.
+
+**8. Calls and *messages***
+When you share your mobile number or email with us and agree to be contacted, you allow us to call, WhatsApp, SMS or email you about your enquiry, consultation or loan application. We won't send unrelated promotional messages without your consent. You can ask us to stop contacting you at any time.
+
+**9. Things you *must not do***
+- Copy, scrape or misuse the website's content or data
+- Try to access other people's information or accounts
+- Upload viruses, harmful files or someone else's documents without permission
+- Pretend to be someone else, or misuse our name or brand
+- Interfere with the website's security or normal working
+
+**10. Our *content***
+The Northeast Magnate name, rhino logo, website design, text and images belong to Northeast Magnate or are used with permission. You may not copy or use them without our written permission.
+
+**11. Links to *other websites***
+Our website may link to other websites (such as banks, WhatsApp or Google Maps). We're not responsible for their content or privacy practices.
+
+**12. Limitation of *liability***
+We provide our services with care and in good faith. To the extent permitted by law, we're not responsible for losses caused by a lender's decision, by delays or actions of banks or third parties, by information you gave us that was incorrect, or by temporary problems with the website. Nothing in these terms limits any rights you have under Indian consumer protection law.
+
+**13. *Privacy***
+How we collect and use your personal information is explained in our [Privacy Policy](/privacy-policy).
+
+**14. *Complaints***
+If you have a complaint, please contact us first. Our Grievance Officer's details and the complaint process are on our [Grievance page](/grievance).
+
+**15. Governing *law***
+These terms are governed by the laws of India. Any dispute will be subject to the courts at [[PLACEHOLDER: Silchar, Assam]].
+
+**16. Changes to *these terms***
+We may update these terms from time to time. The latest version will always be on this page, with the date at the top.
+
+**17. Contact *us***
+(Large rows: Call us · WhatsApp · Email · Office address)
+
+Closing panel: We'd rather explain than surprise you. If anything here isn't clear, just ask.
+
+---
+
+## Grievance redressal (/grievance)
+
+Indexed. Linked from the footer's legal links, the Refund Policy, the Privacy Policy, Contact and About. The response times are in `grievanceTerms` in `src/content/site.ts`; every contact detail comes from `getSiteSettings()`.
+
+- SEO title: Grievance Redressal | Northeast Magnate
+- SEO description: How to raise a complaint with Northeast Magnate: who to contact, how we handle it, and where to go if it's about a bank or your privacy.
+- Label: `■ GRIEVANCE REDRESSAL`
+- Title: We're *listening.*
+- Intro: If something hasn't gone the way it should, we want to know, and we want to fix it. This page explains how to raise a complaint and what you can expect from us.
+- Contents list: On this page
+
+**1. Talk to us *first***
+Most issues are solved quickly with a simple call or message. Reach our team on the phone or WhatsApp number below, or email us. Tell us your name, mobile number and what went wrong.
+(Large rows: Call us · WhatsApp · Email)
+
+**2. Our *Grievance Officer***
+If your issue isn't solved, or you'd like to make a formal complaint, contact our Grievance Officer directly:
+(Card: Name · Email · Phone · Office address · Hours)
+
+**3. How we *handle* your complaint**
+1. We acknowledge your complaint within [[PLACEHOLDER: 2 working days]] and give you a reference number.
+2. We look into it and keep you updated.
+3. We give you a written response within [[PLACEHOLDER: 15 working days]].
+
+**4. What you can *raise* with us**
+- Our service, staff behaviour or communication
+- Fees and refunds (see our Refund Policy)
+- How we've handled your personal information (privacy)
+- Wrong or misleading information you received from us
+
+**5. If your complaint is about the *bank's decision***
+Loans are approved and given by our partner banks and NBFCs, not by us. If your complaint is about the bank's decision, interest rate, charges or loan account, we'll help you take it to the bank's own grievance team. You can also use the bank's grievance redressal process directly. If the bank doesn't resolve it, you can approach the Reserve Bank of India through its complaint management system (cms.rbi.org.in).
+
+**6. *Privacy* complaints**
+If your complaint is about your personal data and you're not satisfied with our response, you have the right to approach the Data Protection Board of India under the Digital Personal Data Protection Act, 2023.
+
+Our [Privacy Policy] explains what we collect, why, and your rights.
+
+**7. Raise a complaint *online*** (hidden until the admin panel is set up: `flags.showGrievanceForm`)
+- Note above the form: Please don't include Aadhaar, PAN, bank account or card numbers in your message.
+- Fields: Full name · Mobile number · Email (optional) · Complaint type (Service / Fees and refunds / Privacy / Wrong information / About a bank / Other) · Loan or application reference (optional) · Describe the issue (max 2,000 characters)
+- Consent: I agree that Northeast Magnate may use my details to look into my complaint and contact me about it, and I have read the [privacy policy].
+- Button: Submit complaint
+- Success: Thank you. Your complaint has been received. Your reference number is NM-G-2026-0001. We'll get back to you within [[PLACEHOLDER: 2 working days]].
+
+Closing line: Every complaint is read by a real person, and every customer is treated with respect.
+
+---
+
+## Chatbot: privacy
+
+The chat window's footer must link to /privacy-policy. The policy also promises that the assistant never asks for Aadhaar, PAN, bank details or documents, hides numbers that look like them, and deletes chats after 90 days, so build it that way.
+
+## Chatbot: balance transfer
+
+For the chatbot's system prompt when it is built (`chatbotTakeoverInstructions` in `src/content/site.ts`):
+
+- "Balance transfer", "loan transfer", "BT" and "takeover" all mean the same service: moving a loan the customer is already paying to another bank with a better rate or better service.
+- We do this for existing home loans and loans against property (LAP). On the same page we also help with a top-up (enhancement) and a review of the current interest rate (ROI review).
+- Always link to /loans/existing-loan when you answer a question about a balance transfer or takeover. If the loan is against property, link to /loans/existing-loan?tab=lap.
+- If the loan is on a car, commercial vehicle or construction equipment, link to /loans/vehicle-refinance instead.
+- Never promise a lower rate, a saving or an approval. The bank decides.
+
+## Chatbot: fees and refunds
+
+There is no chatbot yet. When it is built, its system prompt must include these rules (`chatbotFeeInstructions` in `src/content/site.ts`):
+
+- If someone asks about fees: the first consultation is free. Any service fee is explained by the team before payment.
+- If the bank rejects the application, the service fee is refunded minus a ₹1,000 File Preparation Charge. The ₹1,000 File Preparation Charge covers the work already done on your file: checking your documents, preparing your loan file and submitting it to the bank.
+- Always link to /refund-policy when you answer a question about fees or refunds.
+- Never quote a specific service fee amount unless one is set in the site settings.
+- Always call the ₹1,000 deduction the "File Preparation Charge". Don't use any other name for it, so it isn't confused with the bank's own fees.
+
 ## Enquiry form
 
 - Fields: Full name · Mobile number · City / district · Loan type · Approximate amount (optional) · Best time to call (optional) · Anything else? (optional)
-- Consent: I agree that Northeast Magnate may contact me about my enquiry, and I have read the [privacy policy].
+- Consent: I agree that Northeast Magnate may use my details to contact me about my enquiry and help me find a suitable loan, and I have read the [privacy policy].
 - Button: Request a call back
 - Success: Thank you, {firstName}! Our team will call you soon. Want a faster reply? Message us on WhatsApp.
 - Errors: Please enter a valid 10-digit mobile number. · Please tell us your name. · Please accept to continue. · Please choose your city or district. · Please choose a loan type.
 - Placeholders: Choose your city · Choose a loan · Any time; optional fields are marked "Optional"
-- City list: the coverage cities, plus "Other" (shows a text field). Loan type list: Home Loan · Loan Against Property · Business Loan · Personal Loan · Car Loan · Vehicle Refinance · Education Loan · Construction Equipment Loan · Home Loan Takeover · LAP Takeover · Not sure yet (no Balance Transfer)
+- City list: the coverage cities, plus "Other" (shows a text field). Loan type list: Home Loan · Loan Against Property · Business Loan · Personal Loan · Car Loan · Vehicle Refinance · Education Loan · Construction Equipment Loan · Balance Transfer / Takeover (saved as `home_loan_takeover`) · Home Loan Takeover · LAP Takeover · Not sure yet
 - Best time to call: Morning · Afternoon · Evening
 
 ## SEO meta (examples)

@@ -8,6 +8,7 @@ export type LoanIconName =
   | "car"
   | "car-refresh"
   | "arrows"
+  | "arrows-curved"
   | "graduation-cap"
   | "excavator";
 
@@ -69,6 +70,14 @@ const paths: Record<LoanIconName, React.ReactNode> = {
       <path d="M20 15.5H4.5L8 19" />
     </>
   ),
+  "arrows-curved": (
+    <>
+      <path d="M4 10.5C5.5 6.5 9 4.5 12.5 4.75c3 .2 5.5 1.75 7 4.25" />
+      <path d="M20 4.75V9h-4.25" />
+      <path d="M20 13.5c-1.5 4-5 6-8.5 5.75-3-.2-5.5-1.75-7-4.25" />
+      <path d="M4 19.25V15h4.25" />
+    </>
+  ),
   "graduation-cap": (
     <>
       <path d="M2.5 9.5 12 5l9.5 4.5L12 14z" />
@@ -106,7 +115,7 @@ export function LoanIcon({ name, size = 22, ...props }: IconProps & { name: Loan
   );
 }
 
-/** Thin line-art question mark for the "Not sure which loan?" card (64px, 1.5px stroke). */
+/** Thin line-art question mark for the "Not sure which loan?" banner (64px by default, 1.5px stroke). */
 export function QuestionMarkArt({ size = 64, ...props }: IconProps) {
   return (
     <svg

@@ -13,7 +13,10 @@ export type SiteSettings = {
   whatsapp: string;
   email: string;
   address: string;
-  /** Hours as shown to people, e.g. "Mon–Sat, 10:00 AM – 7:00 PM". */
+  /** Street line and PIN code on their own, for structured data. */
+  streetAddress: string;
+  postalCode: string;
+  /** Hours as shown to people, e.g. "Mon–Fri 10 AM – 6 PM · Sat 10 AM – 4 PM". */
   hours: string;
   /** The same hours as data (IST), for the "Open now" status and schema. */
   schedule: readonly OpeningHours[];
@@ -21,8 +24,9 @@ export type SiteSettings = {
   mapUrl: string;
   /** Google Maps embed URL for the contact page's map (loaded only on click). */
   mapEmbedUrl: string;
+  registeredName: string;
   registration: string;
-  grievanceOfficer: { name: string; email: string };
+  grievanceOfficer: { name: string; email: string; phone: string };
 };
 
 /**
@@ -34,8 +38,8 @@ export type SiteSettings = {
  * project adds a settings table to the shared schema (docs/DATABASE.md), keeping
  * site.ts as the fallback. This function is async so callers don't change then.
  *
- * Until the real address and map link are confirmed, the map and the directions
- * link point at the city (Silchar, Assam), not at a made-up address.
+ * The map and the directions link search for the office address, until the
+ * client's own Google Maps link is added (companyDetails.mapUrl).
  */
 export async function getSiteSettings(): Promise<SiteSettings> {
   const cityQuery = `${brand.city}, ${brand.region}`;
@@ -46,12 +50,15 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     whatsapp: contact.whatsapp,
     email: contact.email,
     address: contact.address,
+    streetAddress: contact.streetAddress,
+    postalCode: contact.postalCode,
     hours: contact.hours,
     schedule: companyDetails.schedule,
     mapUrl: isPlaceholder(companyDetails.mapUrl)
       ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`
       : companyDetails.mapUrl,
     mapEmbedUrl: `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`,
+    registeredName: companyDetails.registeredName,
     registration: companyDetails.registration,
     grievanceOfficer: companyDetails.grievanceOfficer,
   };

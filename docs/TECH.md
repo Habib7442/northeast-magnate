@@ -31,7 +31,7 @@ src/
       loans/page.tsx
       loans/[slug]/page.tsx     generateStaticParams from site.ts
       emi-calculator/page.tsx
-      about/ contact/ privacy-policy/ terms/ grievance/
+      about/ contact/ privacy-policy/ terms/ refund-policy/ grievance/
       [city]/page.tsx           city landing pages (static params)
       template.tsx              page transition
       layout.tsx
@@ -44,6 +44,7 @@ src/
       layout.tsx
     api/
       enquiry/route.ts          POST: Turnstile + rate limit + insert
+      grievance/route.ts        POST: complaint form; same checks, masks ID/card numbers, emails the officer
       track/verify/route.ts     POST: token + DOB/PAN check → session cookie
       track/logout/route.ts     POST: end session
       documents/upload-url/route.ts   POST: signed upload URL
@@ -99,7 +100,8 @@ UPSTASH_REDIS_REST_URL=
 UPSTASH_REDIS_REST_TOKEN=
 IP_HASH_SALT=                         # server only; 32+ random chars, mixed into enquiries.ip_hash
 ENQUIRY_DRY_RUN=                      # "1" = accept enquiries without saving (local testing; ignored on Vercel production)
-RESEND_API_KEY=
+RESEND_API_KEY=                       # server only
+ALERT_FROM_EMAIL=                     # sender of alert emails, on a domain verified in Resend
 ENQUIRY_ALERT_EMAIL=
 SENTRY_DSN=
 NEXT_PUBLIC_GA_ID=
@@ -135,6 +137,7 @@ Validate env vars at boot with Zod (`src/lib/env.ts`). Fail the build if any req
 
 - Public pages are static (SSG/ISR). No database calls at render time except city/loan content (which lives in `site.ts`, not the DB).
 - Enquiry insert (`POST /api/enquiry`, used by the free-consultation forms, the home band, the loan-card dialog, the loan-page form and the contact form): same-origin check → 16 KB body limit → Zod validation (`src/lib/validators.ts`, shared with the forms) → honeypot → Turnstile siteverify (`src/lib/turnstile.ts`) → rate limit 3 / 10 min per hashed IP (`src/lib/ratelimit.ts`) → insert with the **service-role client on the server** (`src/lib/supabase/admin.ts`). All of these files are `server-only`. Fails closed: if Turnstile, Upstash or Supabase isn't configured or errors, the API returns 503 and nothing is saved (in `next dev` it accepts without saving). The response never echoes database data. The `enquiries` table has no insert policy for anon users.
+- Complaint insert (`POST /api/grievance`, the form on `/grievance`): the same checks in the same order (shared in `src/lib/api-guard.ts`), with a rate limit of 3 / hour per hashed IP. `src/lib/mask.ts` hides Aadhaar, PAN and card numbers in the message before the insert. The database makes the reference number (`NM-G-2026-0001`), the only thing sent back. After the response, `src/lib/grievance-alert.ts` emails the grievance officer (address from `getSiteSettings()`) through Resend with the reference number and type only, no personal details. If the email can't be sent, the complaint is still saved and the server logs a warning. A filled honeypot is refused, not faked as a success.
 - Tracking reads: Google users go through the Clerk-scoped client (RLS). Link users go through server-only service-role reads filtered by `getTrackedAccess()`. Either way, return whitelisted fields only.
 - Document upload:
   1. `POST /api/documents/upload-url` with `{ applicationId, requirementId, fileName, mimeType, size }`.
@@ -152,9 +155,9 @@ Validate env vars at boot with Zod (`src/lib/env.ts`). Fail the build if any req
 - [ ] RLS enabled on **every** table (DATABASE.md). A test script tries to read another customer's rows with a customer token and must fail.
 - [ ] Service role key only in files marked `import 'server-only'`
 - [ ] Zod validation on every API route and server action, on both input and output shape
-- [ ] Rate limits: enquiry 3/10min/IP; track/verify 10/10min per IP and per token; upload-url 30/hour/session; view-url 120/hour/session
+- [ ] Rate limits: enquiry 3/10min/IP; grievance 3/hour/IP; track/verify 10/10min per IP and per token; upload-url 30/hour/session; view-url 120/hour/session
 - [ ] Tracking links: hashed tokens, 5-attempt lockout, expiry, revocation; `/track/*` sends `X-Robots-Tag: noindex, nofollow` and `Referrer-Policy: no-referrer`; no third-party scripts (GA, etc.) on `/track/*`
-- [ ] Turnstile on enquiry and contact forms (server-side verification)
+- [ ] Turnstile on enquiry, contact and complaint forms (server-side verification)
 - [ ] No PII in URLs, logs or analytics events (mask phone numbers in logs: `98******21`)
 - [ ] Sentry `beforeSend` scrubs phone numbers, names and document paths
 - [ ] Audit log row for every document upload, view and delete

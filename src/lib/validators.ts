@@ -3,6 +3,8 @@ import {
   consultationForm,
   consultationSlots,
   enquiryForm,
+  grievanceForm,
+  grievanceTypes,
   meetingTypes,
 } from "@/content/site";
 
@@ -138,3 +140,39 @@ export const enquiryRequestSchema = z.object({
 });
 
 export type EnquiryRequest = z.input<typeof enquiryRequestSchema>;
+
+/* ── Complaints (/grievance) ── */
+
+export const GRIEVANCE_MESSAGE_MAX = 2000;
+
+const grievanceTypeValues = grievanceTypes.map((t) => t.value) as [
+  (typeof grievanceTypes)[number]["value"],
+  ...(typeof grievanceTypes)[number]["value"][],
+];
+
+/** The complaint form. Shared by the form and /api/grievance. */
+export const grievanceSchema = z.object({
+  name: enquirySchema.shape.name,
+  mobile: enquirySchema.shape.mobile,
+  // Optional: an empty field is sent as undefined and passes.
+  email: z.string().trim().max(254, grievanceForm.errors.email).pipe(z.email(grievanceForm.errors.email)).optional(),
+  type: z.enum(grievanceTypeValues, { error: grievanceForm.errors.type }),
+  reference: z.string().trim().max(60, grievanceForm.errors.reference).optional(),
+  message: z
+    .string()
+    .trim()
+    .min(10, grievanceForm.errors.message)
+    .max(GRIEVANCE_MESSAGE_MAX, grievanceForm.errors.messageLong),
+  consent: enquirySchema.shape.consent,
+});
+
+export type Grievance = z.output<typeof grievanceSchema>;
+
+/** Body of POST /api/grievance. */
+export const grievanceRequestSchema = z.object({
+  form: grievanceSchema,
+  turnstileToken: z.string().max(4096).default(""),
+  website: z.string().max(200).optional(),
+});
+
+export type GrievanceRequest = z.input<typeof grievanceRequestSchema>;

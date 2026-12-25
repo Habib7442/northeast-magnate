@@ -131,11 +131,11 @@ Every section below the hero uses `<Reveal>` / `<RevealStagger>` (MOTION.md §2)
 ### 03 · Loan types
 - Title: "Every kind of loan. *One* trusted door."
 - Tabs (gold sliding pill): **All** · **For families** · **For business** · **Existing loan** (CONTENT.md "Loan types").
-- **All tab, desktop (1024px+)**: a 3 × 3 grid of tall cards (aspect 4:5): the eight loans plus a "Not sure *which* loan?" card, inside a 1400px-wide grid with 24px gaps. **Tablet**: 2 columns. **Mobile**: a native horizontal swipe carousel (CSS scroll-snap, peeking next card), no JS; the "Not sure" card is last. Under the grid, a link switches to the Existing loan tab.
-- **For families / For business**: the matching loans plus the "Not sure" card.
-- **Existing loan tab**: the two takeover cards (Home Loan *Takeover*, LAP *Takeover*, numbered `01 / 02`) and an info card "One loan, *three* options" (Takeover · Enhancement · ROI review) linking to `/loans/existing-loan`. No "Not sure" card on this tab.
-- Each loan card: editorial photo (graded dark, gradient to black at the bottom), `01 / 08` in Geist Mono, loan name in display-s with its italic word, one line on who it's for, a thin gold line-art icon top right, and "Explore →".
-- The "Not sure" card (always last, under the All, For families and For business tabs): same size and frame, no photo. `#0B0B0D` with a soft gold radial glow at the top, a thin gold line-art question mark (64px) in the centre, the title, a muted line and a gold pill "Book free consultation →" that opens the "Call me now" form in a dialog.
+- **All tab, desktop (1024px+)**: a 3 × 3 grid of tall cards (aspect 4:5): the eight loans plus Balance Transfer / *Takeover* (always last), inside a 1400px-wide grid with 24px gaps. **Tablet**: 2 columns. **Mobile**: a native horizontal swipe carousel (CSS scroll-snap, peeking next card), no JS.
+- **For families / For business**: the matching loans, each ending with Balance Transfer / *Takeover*.
+- **Existing loan tab**: the two takeover cards (Home Loan *Takeover*, LAP *Takeover*) and an info card "One loan, *three* options" (Takeover · Enhancement · ROI review) linking to `/loans/existing-loan`.
+- Each loan card: editorial photo (warm and bright; only the bottom half darkens, to 75% `#060607`), loan name in display-s with its italic word, one line on who it's for, a thin gold line-art icon top right, and "Explore →".
+- "Not sure *which* loan?" banner (directly under the cards, every tab): a slim full-width glass panel with a thin gold question-mark icon on the left, one line of text in the middle and the gold pill "Book free consultation →" on the right, which opens the "Call me now" form in a dialog. Stacked on phones.
 - Hover (desktop): the image scales to 1.04 (transform) and the arrow nudges right. Cards reveal with a small stagger.
 
 ### 04 · How it works: "The Climb"
@@ -191,8 +191,8 @@ Every section below the hero uses `<Reveal>` / `<RevealStagger>` (MOTION.md §2)
 
 ## 7. Header
 
-- Always visible (never hides on scroll). Transparent at the very top; past 20px it gets a solid `rgba(6,6,7,0.92)` background and a 1px `--gold-line` bottom border. No backdrop-filter.
-- Left: rhino mark (44px tall; 36px on phones) + wordmark "NORTHEAST MAGNATE" (clamp(18px, 1.4vw, 22px); 16px on phones; italic gold, letter-spacing 0.12em). The wordmark hides between 1024 and 1279px. Centre: Home, Loans, EMI Calculator, Free Consultation, FAQ, About, Contact (14–15px Manrope 500); under 1440px About and Contact move into a "More" dropdown so the nav never wraps (the client asked for 1280px, but with the bigger logo all seven links only fit from 1440px). Right: "Login / Register" text link and the "Book free consultation" gold pill. "Track my loan" lives on /login and in the footer. Height stays 72px desktop / 64px mobile. Footer logo: mark 56px, wordmark 22px.
+- Always visible (never hides on scroll). Transparent at the very top; past 10px it gets a fully solid `--ink-950` background and a 1px `--gold-line` bottom border. No backdrop-filter.
+- Left: stacked logo, linked to the home page: rhino mark (38px tall; 32px on phones) with "NORTHEAST MAGNATE" centred 4px under it (Manrope 600 italic, 11px; 9.5px on phones; letter-spacing 0.22em, `--gold-300`). Centre: Home, Loans, About, Contact (15px Manrope 500; the active page in `--text-hi`). Right: "Login / Register" text link and the "Book free consultation" gold pill. EMI Calculator, Free Consultation and FAQ are in the footer and the mobile menu, not the header. "Track my loan" lives on /login and in the footer. Height: 84px desktop / 68px mobile. Footer logo: side by side, mark 56px, wordmark 22px.
 - Mobile: logo + menu button; the menu is a full-screen `<dialog>` that fades in.
 
 ## 8. Inner pages

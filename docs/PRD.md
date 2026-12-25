@@ -61,6 +61,7 @@ Most local DSAs in Assam have no proper website — just IndiaMART listings or a
 /loan-agent-silchar
 /privacy-policy
 /terms
+/refund-policy            Service fee and refund terms
 /grievance                Grievance officer and complaint process
 /track                    "Track my loan" landing: explains how to get a link + Google sign-in button
 /track/[token]            Tracking link entry → identity check (DOB or PAN last 4)
@@ -112,6 +113,7 @@ Loan types and cities are **placeholders until the client confirms**. Keep them 
 **F9. Legal & compliance**:
 - Privacy policy (written for India's DPDP Act: what we collect, why, how long, how to delete, grievance contact).
 - Terms.
+- Refund policy (`/refund-policy`): what the service fee covers, and the refund (minus the File Preparation Charge) if the bank rejects the application. Link it from the payment step and from receipts when those are built.
 - Grievance page with the grievance officer's name, email, phone and response time.
 - Footer disclosure on **every page**: "Northeast Magnate is a Direct Selling Agent (DSA). We are not a lender. Loans are approved and given by our partner banks and NBFCs, subject to their terms." Plus a link to the list of lending partners.
 

@@ -1,13 +1,10 @@
-import { createHash } from "node:crypto";
-import { enquiryLoanOptions } from "@/content/site";
-import { enquiryDryRun, missingEnquiryConfig, serverEnv } from "@/lib/env.server";
+import { balanceTransferCard, enquiryLoanOptions } from "@/content/site";
+import { clientIp, fail, hashIp, readJsonBody } from "@/lib/api-guard";
+import { enquiryDryRun, missingEnquiryConfig } from "@/lib/env.server";
 import { allowEnquiry } from "@/lib/ratelimit";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { verifyTurnstile } from "@/lib/turnstile";
 import { enquiryRequestSchema } from "@/lib/validators";
-
-/** Bigger bodies are refused before parsing (the largest real form is ~2 KB). */
-const MAX_BODY_BYTES = 16 * 1024;
 
 /** Form values that are real `loan_type` enum values (slug with "-" → "_"). */
 const LOAN_TYPE_VALUES = new Set([
@@ -15,32 +12,11 @@ const LOAN_TYPE_VALUES = new Set([
   "other",
 ]);
 
-type ErrorCode = "invalid" | "verify" | "rate_limited" | "unavailable" | "forbidden";
-
-function fail(code: ErrorCode, status: number) {
-  return Response.json({ ok: false, error: code }, { status, headers: { "Cache-Control": "no-store" } });
-}
-
-function clientIp(request: Request): string | null {
-  const real = request.headers.get("x-real-ip");
-  if (real) return real.trim();
-  const forwarded = request.headers.get("x-forwarded-for");
-  return forwarded?.split(",")[0]?.trim() || null;
-}
-
-function sameOrigin(request: Request): boolean {
-  const origin = request.headers.get("origin");
-  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
-  if (!origin || !host) return false;
-  try {
-    return new URL(origin).host === host;
-  } catch {
-    return false; // e.g. "null" from a sandboxed frame
-  }
-}
-
 function toLoanType(value: string | undefined): string | null {
   if (!value || !LOAN_TYPE_VALUES.has(value)) return null;
+  // "Balance Transfer / Takeover" is the takeover service (the enum's own
+  // balance_transfer value is retired, docs/DATABASE.md §2).
+  if (value === balanceTransferCard.id) return "home_loan_takeover";
   return value.replace(/-/g, "_");
 }
 
@@ -53,20 +29,10 @@ function toLoanType(value: string | undefined): string | null {
  * client. Nothing here is cached, and nothing the database returns is sent back.
  */
 export async function POST(request: Request): Promise<Response> {
-  // Same-origin only: browsers always send Origin on a cross-site POST.
-  if (!sameOrigin(request)) return fail("forbidden", 403);
+  const body = await readJsonBody(request);
+  if (!body.ok) return body.response;
 
-  const raw = await request.text();
-  if (raw.length > MAX_BODY_BYTES) return fail("invalid", 413);
-
-  let json: unknown;
-  try {
-    json = JSON.parse(raw);
-  } catch {
-    return fail("invalid", 400);
-  }
-
-  const parsed = enquiryRequestSchema.safeParse(json);
+  const parsed = enquiryRequestSchema.safeParse(body.json);
   if (!parsed.success) return fail("invalid", 400);
   const { form, turnstileToken, pagePath, website } = parsed.data;
 
@@ -87,9 +53,7 @@ export async function POST(request: Request): Promise<Response> {
   const ip = clientIp(request);
   if (!(await verifyTurnstile(turnstileToken, ip))) return fail("verify", 400);
 
-  const ipHash = createHash("sha256")
-    .update(`${ip ?? "unknown"}:${serverEnv.IP_HASH_SALT}`)
-    .digest("hex");
+  const ipHash = hashIp(ip);
   if (!(await allowEnquiry(ipHash))) return fail("rate_limited", 429);
 
   const supabase = getSupabaseAdmin();

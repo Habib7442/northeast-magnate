@@ -4,7 +4,7 @@ import { existingLoanInfoCard as card } from "@/content/site";
 /**
  * Third card under the "Existing loan" tab, next to the two takeover cards: the
  * three services in one line each, and a link to /loans/existing-loan. Same
- * frame as the "Not sure which loan?" card (ink-900, soft gold glow, no photo).
+ * size as a loan card, with no photo: ink-900 and a soft gold glow.
  */
 export function ExistingLoanInfoCard() {
   const { title } = card;

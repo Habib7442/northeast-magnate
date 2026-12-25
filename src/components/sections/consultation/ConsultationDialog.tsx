@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/Button";
  * A button that opens the "Call me now" form in a <dialog> (focus trap, Esc to
  * close and an inert page come with the element). The panel fades and rises in
  * once each time it opens. Used where leaving the page would break the flow,
- * such as the "Not sure which loan?" card.
+ * such as the "Not sure which loan?" banner.
  */
 export function ConsultationDialog({
   children,

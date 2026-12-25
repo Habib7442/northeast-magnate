@@ -13,9 +13,6 @@ export function LoansGrid() {
           {loansOverview.grid.title}
         </h2>
         <LoanTypesGrid cta={loanTypesSection.cardCta} />
-        <p aria-hidden className="label mt-5 text-text-lo md:hidden">
-          {loanTypesSection.swipeHint} →
-        </p>
       </div>
     </section>
   );

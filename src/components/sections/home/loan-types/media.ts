@@ -2,7 +2,7 @@ import type { LoanCardMedia } from "./LoanCard";
 
 /**
  * Photo (from `pnpm images`), line icon and photo position for each card, by card
- * id: the eight loan slugs and the two existing-loan takeover cards.
+ * id: the eight loan slugs, balance transfer and the two existing-loan takeover cards.
  */
 export const LOAN_MEDIA: Record<string, LoanCardMedia> = {
   "home-loan": { image: "loan-home", icon: "house", position: "center 60%" },
@@ -36,6 +36,11 @@ export const LOAN_MEDIA: Record<string, LoanCardMedia> = {
     image: "loan-construction",
     icon: "excavator",
     position: "center 35%",
+  },
+  "balance-transfer": {
+    image: "loan-transfer",
+    icon: "arrows-curved",
+    position: "center 55%",
   },
   "home-loan-takeover": {
     image: "loan-takeover-home",

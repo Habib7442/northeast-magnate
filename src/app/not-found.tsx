@@ -6,7 +6,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 export default function NotFound() {
   return (
     <main className="site-container flex min-h-dvh flex-col justify-between py-8">
-      <Logo />
+      <Logo size="inline" />
       <div className="max-w-3xl">
         <SectionLabel>404</SectionLabel>
         <h1 className="mt-6 display-l">

@@ -2,12 +2,10 @@
 
 import { useReducedMotion } from "motion/react";
 import {
-  existingLoanCards,
   loanCardLink,
   loanCardPhrases,
   loanCardWidgets,
   loanPageCopy as copy,
-  loanTypes,
   loanTypesSection,
 } from "@/content/site";
 import { Reveal, RevealStagger } from "@/components/motion/Reveal";
@@ -35,11 +33,6 @@ export function OtherLoans({
       const link = loanCardLink(id);
       return link ? [{ id, ...link }] : [];
     });
-  // "01 / 08" for loan types, "01 / 02" for the existing-loan cards.
-  const totalFor = (id: string) =>
-    String(
-      loanTypes.some((l) => l.slug === id) ? loanTypes.length : existingLoanCards.length,
-    ).padStart(2, "0");
 
   return (
     <section
@@ -76,7 +69,6 @@ export function OtherLoans({
                   media={media}
                   phrase={loanCardPhrases[card.id] ?? ""}
                   widget={widget}
-                  total={totalFor(card.id)}
                   cta={loanTypesSection.cardCta}
                   reduced={reduced}
                   sizes={SIZES}

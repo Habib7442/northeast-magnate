@@ -103,6 +103,7 @@ export function ConsentField({
   invalid,
   errorId,
   error,
+  before = enquiryForm.consent.before,
 }: {
   id: string;
   checked: boolean;
@@ -110,6 +111,8 @@ export function ConsentField({
   invalid: boolean;
   errorId: string;
   error?: string;
+  /** What the person agrees to, up to the privacy-policy link. */
+  before?: string;
 }) {
   const { consent } = enquiryForm;
   return (
@@ -133,7 +136,7 @@ export function ConsentField({
           />
         </span>
         <label htmlFor={id} className="cursor-pointer text-[14px] leading-relaxed text-text-md">
-          {consent.before}{" "}
+          {before}{" "}
           <Link
             href={consent.link.href}
             className="text-gold-100 underline decoration-gold-line underline-offset-4 hover:decoration-gold-300"

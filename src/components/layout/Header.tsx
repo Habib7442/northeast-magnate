@@ -10,23 +10,20 @@ import { useUiStore } from "@/stores/ui";
 import { Logo } from "@/components/brand/Logo";
 import { ButtonLink } from "@/components/ui/Button";
 import { MobileMenu } from "./MobileMenu";
-import { NavMore } from "./NavMore";
 
-const SOLID_AFTER = 20;
+const SOLID_AFTER = 10;
 
-/** Nav links: Manrope 14–15px; hover turns them gold-100 and draws a 1px
- *  underline from left to right (.link-underline, CSS only). */
+/** Nav links: Manrope 15px; hover turns them gold-100 and draws a 1px
+ *  underline from left to right (.link-underline, CSS only). Active page: text-hi. */
 const NAV_LINK =
-  "link-underline py-1 text-[14px] font-medium whitespace-nowrap text-text-md transition-colors duration-300 hover:text-gold-100 focus-visible:text-gold-100 aria-[current=page]:text-gold-100 min-[1440px]:text-[15px]";
-
-/** About and Contact: in the bar from 1440px, in the "More" dropdown below it
- *  (with the larger logo, all seven links only fit from 1440px without wrapping). */
-const moreItems = nav.filter((item) => item.more);
+  "link-underline py-1 text-[15px] font-medium whitespace-nowrap text-text-md transition-colors duration-300 hover:text-gold-100 focus-visible:text-gold-100 aria-[current=page]:not-hover:not-focus-visible:text-text-hi";
 
 /**
- * Always visible: 64px tall on phones, 72px from lg (--header-h). Transparent at the very top; past 20px it gets a solid ink
- * background and a gold hairline so content never shows through. The solid
- * layer fades in with opacity only (no backdrop-filter).
+ * Always visible: 68px tall on phones, 84px from lg (--header-h). From lg the two
+ * outer grid columns are equal, so the links sit in the centre of the header.
+ * Transparent at the very top; past 10px it gets a solid ink background and a gold
+ * hairline. The solid layer switches on at once, so content never shows through
+ * mid-fade, and fades out (opacity only) back at the top. No backdrop-filter.
  */
 export function Header() {
   const [solid, setSolid] = useState(false);
@@ -47,17 +44,17 @@ export function Header() {
         <div
           aria-hidden
           className={cn(
-            "absolute inset-0 border-b border-gold-line bg-[rgba(6,6,7,0.92)] transition-opacity duration-300",
-            solid ? "opacity-100" : "opacity-0",
+            "absolute inset-0 border-b border-gold-line bg-ink-950 transition-opacity",
+            solid ? "opacity-100 duration-0" : "opacity-0 duration-300",
           )}
         />
-        <div className="site-container relative flex h-[var(--header-h)] items-center justify-between gap-5">
-          <Logo wordClassName="lg:max-xl:hidden" />
+        <div className="site-container relative flex h-[var(--header-h)] items-center justify-between gap-5 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+          <Logo className="lg:justify-self-start" />
 
           <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-5">
+            <ul className="flex items-center gap-8">
               {nav.map((item) => (
-                <li key={item.href} className={item.more ? "hidden min-[1440px]:block" : undefined}>
+                <li key={item.href} className="flex">
                   <Link
                     href={item.href}
                     aria-current={item.href === pathname ? "page" : undefined}
@@ -67,14 +64,6 @@ export function Header() {
                   </Link>
                 </li>
               ))}
-              <li className="min-[1440px]:hidden">
-                <NavMore
-                  label={navActions.more}
-                  items={moreItems}
-                  linkClassName={NAV_LINK}
-                  activeHref={pathname}
-                />
-              </li>
             </ul>
           </nav>
 

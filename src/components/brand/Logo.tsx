@@ -5,30 +5,42 @@ import { cn } from "@/lib/cn";
 import mark from "../../../public/brand/mark-sm.png";
 
 const SIZES = {
-  /** Header: mark 36px / wordmark 16px on phones; 44px / clamp(18px, 1.4vw, 22px) from lg. */
+  /** Header: stacked, mark above the wordmark. Mark 32px / wordmark 9.5px on phones;
+   *  38px / 11px from lg. The negative margin cancels the letter-spacing after the
+   *  last letter, so the word is truly centred under the mark. */
   header: {
-    mark: "h-9 lg:h-11",
-    word: "text-[16px] lg:text-[clamp(18px,1.4vw,22px)]",
-    gap: "gap-2.5 lg:gap-3",
+    layout: "flex-col gap-1",
+    mark: "h-8 lg:h-[38px]",
+    word: "-mr-[0.22em] text-[9.5px] tracking-[0.22em] text-gold-300 lg:text-[11px]",
+    sizes: "(min-width: 1024px) 35px, 30px",
   },
-  /** Footer: mark 56px, wordmark 22px. */
-  footer: { mark: "h-14", word: "text-[22px]", gap: "gap-3.5" },
+  /** 404 page: side by side, mark 36px / wordmark 16px on phones; 44px / clamp(18px, 1.4vw, 22px) from lg. */
+  inline: {
+    layout: "gap-2.5 lg:gap-3",
+    mark: "h-9 lg:h-11",
+    word: "text-gold-grad text-[16px] tracking-[0.12em] lg:text-[clamp(18px,1.4vw,22px)]",
+    sizes: "(min-width: 1024px) 41px, 34px",
+  },
+  /** Footer: side by side, mark 56px, wordmark 22px. */
+  footer: {
+    layout: "gap-3.5",
+    mark: "h-14",
+    word: "text-gold-grad text-[22px] tracking-[0.12em]",
+    sizes: "52px",
+  },
 } as const;
 
 /**
- * Header/footer logo: the rhino mark and the italic gold wordmark (letter-spacing
- * 0.12em). The mark is cropped from docs/assets/logo-source.png until the
+ * The rhino mark and the italic gold wordmark: stacked in the header, side by side
+ * in the footer and on the 404 page. The mark is cropped from docs/assets/logo-source.png until the
  * client's vector file (or our hand-traced SVG) is ready (ASSETS.md §1).
- * `wordClassName` lets the header hide the wordmark where space is tight.
  */
 export function Logo({
   className,
-  wordClassName,
   showTagline = false,
   size = "header",
 }: {
   className?: string;
-  wordClassName?: string;
   showTagline?: boolean;
   size?: keyof typeof SIZES;
 }) {
@@ -37,22 +49,22 @@ export function Logo({
     <Link
       href="/"
       aria-label={`${brand.name}, home`}
-      className={cn("group inline-flex shrink-0 items-center", s.gap, className)}
+      className={cn("group inline-flex shrink-0 items-center", s.layout, className)}
     >
       <Image
         src={mark}
         alt=""
-        priority={size === "header"}
-        sizes={size === "footer" ? "52px" : "(min-width: 1024px) 41px, 34px"}
+        priority={size !== "footer"}
+        sizes={s.sizes}
         className={cn(
           "w-auto transition-transform duration-[450ms] ease-glide group-hover:-translate-y-0.5",
           s.mark,
         )}
       />
-      <span className={cn("flex flex-col leading-none", wordClassName)}>
+      <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "text-gold-grad font-sans font-semibold tracking-[0.12em] whitespace-nowrap italic uppercase",
+            "font-sans font-semibold whitespace-nowrap italic uppercase",
             s.word,
           )}
         >

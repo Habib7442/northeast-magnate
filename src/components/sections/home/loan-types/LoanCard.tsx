@@ -30,15 +30,13 @@ export function srcSet(image: string, ext: "avif" | "webp") {
 }
 
 type LoanCardProps = {
-  /** Counter number and name (a loan type or an existing-loan card). */
-  loan: { number: string; name: LoanName };
+  /** A loan type or an existing-loan card. */
+  loan: { name: LoanName };
   /** Where the card goes: /loans/{slug}, or the existing-loan page with a tab open. */
   href: string;
   media: LoanCardMedia;
   phrase: string;
   widget: LoanCardWidget;
-  /** Total count for the "01 / 08" counter. */
-  total: string;
   cta: string;
   reduced: boolean;
   /** `sizes` for the photo. Default: the loan grid's layout. */
@@ -63,7 +61,6 @@ export function LoanCard({
   media,
   phrase,
   widget,
-  total,
   cta,
   reduced,
   sizes = SIZES,
@@ -96,10 +93,7 @@ export function LoanCard({
       onBlur={onBlur}
       className="group relative isolate flex aspect-[4/5] flex-col overflow-hidden rounded-[20px] border border-gold-line transition-colors duration-500 ease-out before:pointer-events-none before:absolute before:inset-0 before:z-[3] before:-translate-x-[120%] before:bg-[linear-gradient(110deg,transparent_30%,rgba(251,245,228,0.08)_50%,transparent_70%)] hover:border-gold-500/40 hover:before:translate-x-[120%] hover:before:transition-transform hover:before:duration-500 hover:before:ease-out motion-reduce:before:hidden"
     >
-      {/* Pre-sized AVIF + WebP from `pnpm images`; lazy, with sizes for the layout.
-          Below 1024px: the narrow card leaves almost no room to reposition the photo, so it
-          starts 56px down (under the counter row, top edge faded) to keep faces below
-          the widget. */}
+      {/* Pre-sized AVIF + WebP from `pnpm images`; lazy, with sizes for the layout. */}
       <picture>
         <source
           type="image/avif"
@@ -116,25 +110,17 @@ export function LoanCard({
           loading="lazy"
           decoding="async"
           style={{ objectPosition: media.position }}
-          className="absolute inset-0 -z-10 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:group-hover:scale-100 max-lg:top-14 max-lg:[mask-image:linear-gradient(to_bottom,transparent,black_48px)]"
+          className="absolute inset-0 -z-10 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:group-hover:scale-100"
         />
       </picture>
 
-      {/* Bottom: transparent → #060607 at 90% */}
+      {/* Bottom half only: transparent at 50% → #060607 at 75%, behind the title area */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(6,6,7,0)_0%,rgba(6,6,7,0.9)_100%)]"
-      />
-      {/* Top: #060607 at 70% → transparent at 30%, so the counter and icon always read */}
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(6,6,7,0.7)_0%,rgba(6,6,7,0)_30%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(6,6,7,0)_50%,rgba(6,6,7,0.75)_100%)]"
       />
 
-      <div className="flex items-start justify-between p-5">
-        <span aria-hidden className="label pt-1 text-text-md">
-          {loan.number} / {total}
-        </span>
+      <div className="flex justify-end p-5">
         <span
           aria-hidden
           className="glass grid size-10 place-items-center rounded-full text-gold-300"
@@ -143,7 +129,7 @@ export function LoanCard({
         </span>
       </div>
 
-      {/* Widget: centred, 64px from the top (just under the counter row); 72% wide
+      {/* Widget: centred, 64px from the top (just under the icon); 72% wide
           from md, 90% otherwise. Clicks fall through to the card link except on
           the widget's own link. Removed entirely on touch devices. */}
       <div className="pointer-events-none absolute top-16 left-1/2 z-[2] w-[90%] -translate-x-1/2 md:w-[72%] [@media(hover:none)]:hidden">
@@ -155,7 +141,9 @@ export function LoanCard({
       </div>
 
       <div className="mt-auto p-5 sm:p-6">
-        <h3 className="display-s">
+        {/* The accent word's gold is a clipped background, so a text-shadow would paint
+            over it; it gets the same shadow as a drop-shadow instead. */}
+        <h3 className="display-s [text-shadow:0_1px_12px_rgba(0,0,0,0.5)] [&_.accent]:[filter:drop-shadow(0_1px_12px_rgba(0,0,0,0.5))] [&_.accent]:[text-shadow:none]">
           <Link
             href={href}
             className="after:absolute after:inset-0 after:z-[1] after:rounded-[20px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-gold-300 focus-visible:after:outline-solid"
@@ -163,7 +151,7 @@ export function LoanCard({
             <span className="text-text-hi">
               <LoanNameText name={loan.name} />
             </span>{" "}
-            <span className="block text-[#8F887B] max-md:text-[1.25rem] max-md:leading-[1.15] xl:text-[1.25rem] xl:leading-[1.15]">
+            <span className="block text-text-md max-md:text-[1.25rem] max-md:leading-[1.15] xl:text-[1.25rem] xl:leading-[1.15]">
               {phrase}
             </span>
           </Link>

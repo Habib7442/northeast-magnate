@@ -5,8 +5,8 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { LoanTypesGrid } from "./LoanTypesGrid";
 
 /**
- * Home section 02: the eight loan types, plus a "Not sure which loan?" card, and
- * an "Existing loan" tab with the takeover cards.
+ * Home section 02: the eight loan types and balance transfer, an "Existing loan"
+ * tab with the takeover cards, and the "Not sure which loan?" banner.
  * Header (Reveal), tab switcher + cards (LoanTypesGrid: staggered entrance, filter
  * with AnimatePresence + layout), swipe hint on phones.
  * Hover is CSS only.
@@ -43,10 +43,6 @@ export function LoanTypes() {
         </Reveal>
 
         <LoanTypesGrid cta={loanTypesSection.cardCta} />
-
-        <p aria-hidden className="label mt-5 text-text-lo md:hidden">
-          {loanTypesSection.swipeHint} →
-        </p>
       </div>
     </section>
   );

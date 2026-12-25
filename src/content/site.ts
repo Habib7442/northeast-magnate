@@ -7,6 +7,8 @@
  * <Placeholder> component draws a dashed outline around them.
  */
 
+import { formatINR } from "@/lib/format";
+
 export const PLACEHOLDER_PATTERN = /\[\[PLACEHOLDER:\s*([^\]]*)\]\]/;
 
 export function isPlaceholder(value: string): boolean {
@@ -20,6 +22,11 @@ export const flags = {
   showStats: false,
   /** About page team grid: off until the client sends real names and photos. */
   showTeam: false,
+  /**
+   * The online complaint form on /grievance: off until the admin panel is set up.
+   * Before turning it on, run supabase/migrations/20261225120000_grievances.sql.
+   */
+  showGrievanceForm: false,
 } as const;
 
 export const brand = {
@@ -36,9 +43,13 @@ export const brand = {
 export const contact = {
   phone: "+91 80111 14412",
   whatsapp: "+91 80111 14412",
-  email: "[[PLACEHOLDER: email]]",
-  address: "[[PLACEHOLDER: office address, Silchar, Assam]]",
-  hours: "[[PLACEHOLDER: Mon–Sat, 10:00 AM – 7:00 PM]]",
+  email: "info@northeastmagnate.com",
+  address: "H.No - 8, Lane No. 2, Vivekananda Road, Silchar, Cachar, Assam 788007",
+  /** The same address split up for structured data (schema.org). Update both together. */
+  streetAddress: "H.No - 8, Lane No. 2, Vivekananda Road",
+  postalCode: "788007",
+  /** Non-breaking spaces (\u00a0) keep each part on one line; it only wraps at the dots. */
+  hours: "Mon–Fri\u00a010\u00a0AM\u00a0–\u00a06\u00a0PM · Sat\u00a010\u00a0AM\u00a0–\u00a04\u00a0PM · Sunday\u00a0closed",
   /** {page} is replaced with the current page title. */
   whatsappPrefill:
     "Hi Northeast Magnate, I'd like to know about a loan. (From: {page})",
@@ -61,37 +72,99 @@ export type OpeningHours = { days: readonly Weekday[]; opens: string; closes: st
  * (src/lib/settings.ts), never directly in a page.
  */
 export const companyDetails = {
+  /** The registered business name, spelled as registered (the brand is "Northeast Magnate"). */
+  registeredName: "NorthEast Magnate",
   registration: "[[PLACEHOLDER: registration / GSTIN]]",
   grievanceOfficer: {
     name: "[[PLACEHOLDER: grievance officer name]]",
     email: "[[PLACEHOLDER: grievance officer email]]",
+    phone: "[[PLACEHOLDER: grievance officer phone]]",
   },
   /** Google Maps link to the office ("Get directions"). */
   mapUrl: "[[PLACEHOLDER: Google Maps link to the office]]",
   /**
-   * [[PLACEHOLDER: confirm]] The same hours as `contact.hours`, as data, for the
+   * The same hours as `contact.hours`, as data, for the
    * "Open now" status and the LocalBusiness schema. Update both together.
    */
   schedule: [
     {
-      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
       opens: "10:00",
-      closes: "19:00",
+      closes: "18:00",
     },
+    { days: ["Saturday"], opens: "10:00", closes: "16:00" },
   ] satisfies readonly OpeningHours[],
 } as const;
 
-/** `more`: under 1280px these move into the header's "More" dropdown. */
-export type NavItem = { label: string; href: string; more?: boolean };
+/**
+ * Service fee and refund terms, used by /refund-policy, the FAQ and the chatbot
+ * instructions. EDIT HERE: replace each [[PLACEHOLDER: …]] once the client confirms it.
+ *
+ * Our deduction is always called the "File Preparation Charge", so it isn't confused
+ * with the fee the bank itself charges for processing a loan.
+ */
+export const refundTerms = {
+  /** Rupees kept from the service fee when the bank rejects the application. */
+  filePreparationCharge: 1000,
+  /** Service fees (rupees) in the examples table. The first is also the worked example. */
+  exampleFees: [10000, 5000, 2500],
+  lastUpdated: "[[PLACEHOLDER: date]]",
+  feeDetails:
+    "[[PLACEHOLDER: fee amount or how it is calculated, whether GST applies, and when it is collected]]",
+  refundMethod: "[[PLACEHOLDER: the same payment method you used / your bank account]]",
+  refundWorkingDays: "[[PLACEHOLDER: number]]",
+  customerCancels:
+    "[[PLACEHOLDER: what happens if the customer cancels or withdraws the application themselves, before or after submission]]",
+  incorrectInformation:
+    "[[PLACEHOLDER: what happens if the application is rejected because of incorrect, incomplete or false information given by the customer]]",
+  severalBanks:
+    "[[PLACEHOLDER: what happens if the customer applies to more than one bank through us]]",
+  paymentMethods:
+    "[[PLACEHOLDER: accepted payment methods, e.g. UPI to the company account, bank transfer]]",
+} as const;
 
+/** Response times promised on /grievance. EDIT HERE once the client confirms them. */
+export const grievanceTerms = {
+  acknowledgeWithin: "[[PLACEHOLDER: 2 working days]]",
+  respondWithin: "[[PLACEHOLDER: 15 working days]]",
+} as const;
+
+/** Dates and time limits in /privacy-policy. EDIT HERE once the client confirms them. */
+export const privacyTerms = {
+  lastUpdated: "[[PLACEHOLDER: date]]",
+  keepEnquiries: "[[PLACEHOLDER: e.g. 12 months]]",
+  keepApplications: "[[PLACEHOLDER: retention period]]",
+  keepComplaints: "[[PLACEHOLDER: e.g. 3 years]]",
+  respondWithin: "[[PLACEHOLDER: e.g. 30 days]]",
+} as const;
+
+/** Unconfirmed details in /terms. EDIT HERE once the client confirms them. */
+export const termsDetails = {
+  lastUpdated: "[[PLACEHOLDER: date]]",
+  courts: "[[PLACEHOLDER: Silchar, Assam]]",
+} as const;
+
+/** "₹1,000" */
+const FILE_CHARGE = formatINR(refundTerms.filePreparationCharge);
+
+/** The one approved explanation of the charge. Use it wherever the charge is described. */
+const FILE_CHARGE_EXPLAINED = `The ${FILE_CHARGE} File Preparation Charge covers the work already done on your file: checking your documents, preparing your loan file and submitting it to the bank.`;
+
+export type NavItem = { label: string; href: string };
+
+/** Header links (desktop) and the main links of the mobile menu. */
 export const nav: readonly NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Loans", href: "/loans" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+
+/** Smaller links under the divider in the mobile menu (on desktop: footer only). */
+export const navSecondary: readonly NavItem[] = [
   { label: "EMI Calculator", href: "/emi-calculator" },
   { label: "Free Consultation", href: "/free-consultation" },
   { label: "FAQ", href: "/faq" },
-  { label: "About", href: "/about", more: true },
-  { label: "Contact", href: "/contact", more: true },
 ];
 
 export const navActions = {
@@ -99,7 +172,6 @@ export const navActions = {
   track: { label: "Track my loan", href: "/track" },
   login: { label: "Login / Register", href: "/login" },
   consult: { label: "Book free consultation", href: "/free-consultation" },
-  more: "More",
 } as const;
 
 /** Name split so the accent word can be set in italic gold ("Construction *Equipment* Loan"). */
@@ -107,7 +179,6 @@ export type LoanName = { plain: string; accent: string; after?: string };
 
 export type LoanType = {
   slug: string;
-  number: string;
   name: LoanName;
   line: string;
 };
@@ -116,49 +187,41 @@ export type LoanType = {
 export const loanTypes: readonly LoanType[] = [
   {
     slug: "home-loan",
-    number: "01",
     name: { plain: "Home", accent: "Loan" },
     line: "Buy, build or extend the home your family deserves.",
   },
   {
     slug: "loan-against-property",
-    number: "02",
     name: { plain: "Loan Against", accent: "Property" },
     line: "Use the value of your land or house to raise funds.",
   },
   {
     slug: "business-loan",
-    number: "03",
     name: { plain: "Business", accent: "Loan" },
     line: "Grow your shop, buy stock, or open a second branch.",
   },
   {
     slug: "personal-loan",
-    number: "04",
     name: { plain: "Personal", accent: "Loan" },
     line: "For a wedding, treatment, education or anything urgent.",
   },
   {
     slug: "car-loan",
-    number: "05",
     name: { plain: "Car", accent: "Loan" },
     line: "Drive home a new car with easy monthly payments.",
   },
   {
     slug: "vehicle-refinance",
-    number: "06",
     name: { plain: "Vehicle", accent: "Refinance" },
     line: "Already own a car, commercial vehicle or equipment like an excavator or JCB? Use it to raise funds, or move your loan to better terms.",
   },
   {
     slug: "education-loan",
-    number: "07",
     name: { plain: "Education", accent: "Loan" },
     line: "Higher studies in India or abroad. We help students and parents find the right education loan.",
   },
   {
     slug: "construction-equipment-loan",
-    number: "08",
     name: { plain: "Construction", accent: "Equipment", after: "Loan" },
     line: "Buying an excavator, JCB, crane or other construction equipment? We find the right lender for your machine.",
   },
@@ -172,7 +235,6 @@ export type ExistingLoanCardId = "home-loan-takeover" | "lap-takeover";
 export type ExistingLoanCard = {
   /** Also the enquiry form value (and, with "-" → "_", the loan_type enum value). */
   id: ExistingLoanCardId;
-  number: string;
   name: LoanName;
   /** Which tab of /loans/existing-loan the card opens. */
   tab: ExistingLoanTab;
@@ -182,17 +244,26 @@ export type ExistingLoanCard = {
 export const existingLoanCards: readonly ExistingLoanCard[] = [
   {
     id: "home-loan-takeover",
-    number: "01",
     name: { plain: "Home Loan", accent: "Takeover" },
     tab: "home",
   },
   {
     id: "lap-takeover",
-    number: "02",
     name: { plain: "LAP", accent: "Takeover" },
     tab: "lap",
   },
 ];
+
+/**
+ * The ninth loan card and enquiry option: people search for "balance transfer", which
+ * is our takeover service. It has no page of its own; it opens /loans/existing-loan.
+ * The API saves the enquiry option as loan_type `home_loan_takeover`.
+ */
+export const balanceTransferCard = {
+  id: "balance-transfer",
+  name: { plain: "Balance Transfer /", accent: "Takeover" },
+  href: "/loans/existing-loan",
+} as const satisfies { id: string; name: LoanName; href: string };
 
 /** The existing-loan page with one tab open. */
 export function existingLoanHref(tab: ExistingLoanTab): string {
@@ -211,12 +282,13 @@ export const existingLoanInfoCard = {
 } as const;
 
 /**
- * Every loan the enquiry form offers, in order: the eight loan types, then the
- * two takeovers. Values are slugs / card ids.
+ * Every loan the enquiry form offers, in order: the eight loan types, balance
+ * transfer, then the two takeovers. Values are slugs / card ids.
  */
 export function enquiryLoanOptions(): { value: string; label: string }[] {
   return [
     ...loanTypes.map((l) => ({ value: l.slug, label: loanName(l) })),
+    { value: balanceTransferCard.id, label: loanName(balanceTransferCard) },
     ...existingLoanCards.map((c) => ({ value: c.id, label: loanName(c) })),
   ];
 }
@@ -224,11 +296,11 @@ export function enquiryLoanOptions(): { value: string; label: string }[] {
 /** Title and link for a card id (a loan slug or an existing-loan card id). */
 export function loanCardLink(
   id: string,
-): { number: string; name: LoanName; href: string } | null {
+): { name: LoanName; href: string } | null {
   const loan = loanTypes.find((l) => l.slug === id);
-  if (loan) return { number: loan.number, name: loan.name, href: `/loans/${loan.slug}` };
+  if (loan) return { name: loan.name, href: `/loans/${loan.slug}` };
   const card = existingLoanCards.find((c) => c.id === id);
-  if (card) return { number: card.number, name: card.name, href: existingLoanHref(card.tab) };
+  if (card) return { name: card.name, href: existingLoanHref(card.tab) };
   return null;
 }
 
@@ -248,12 +320,10 @@ export const loanTypesSection = {
   allLink: { label: "View all loans", href: "/loans" },
   cardCta: "Explore",
   swipeHint: "Swipe",
-  /** Under the "All" tab: switches to the "Existing loan" tab. */
-  existingNote: "Already have a home loan or LAP? See takeover and top-up options",
 } as const;
 
 /**
- * Filter tabs above the loan cards. `slugs: null` shows every loan type;
+ * Filter tabs above the loan cards. `slugs` are card ids; `null` shows all nine cards;
  * "existing" shows the two takeover cards and the info card instead.
  */
 export const loanTypeTabs = [
@@ -267,6 +337,7 @@ export const loanTypeTabs = [
       "car-loan",
       "vehicle-refinance",
       "education-loan",
+      "balance-transfer",
     ],
   },
   {
@@ -277,6 +348,7 @@ export const loanTypeTabs = [
       "loan-against-property",
       "vehicle-refinance",
       "construction-equipment-loan",
+      "balance-transfer",
     ],
   },
   { id: "existing", label: "Existing loan", slugs: [] },
@@ -292,6 +364,7 @@ export const loanCardPhrases: Record<string, string> = {
   "vehicle-refinance": "raise funds on the vehicle you own.",
   "education-loan": "for the future you're working towards.",
   "construction-equipment-loan": "to buy the machines that build.",
+  "balance-transfer": "could pay less on the loan you already have.",
   "home-loan-takeover": "move, top up or lower your rate.",
   "lap-takeover": "get more from your property loan.",
 };
@@ -362,6 +435,12 @@ export const loanCardWidgets: Record<string, LoanCardWidget> = {
     amount: 3500000,
     chip: "Funded",
   },
+  "balance-transfer": {
+    kind: "rate",
+    label: "YOUR RATE",
+    old: "Old",
+    new: "New",
+  },
   "home-loan-takeover": {
     kind: "rate",
     label: "YOUR RATE",
@@ -376,13 +455,10 @@ export const loanCardWidgets: Record<string, LoanCardWidget> = {
   },
 };
 
-/**
- * Last card in the loan grid (under every new-loan tab): not a loan, a prompt to
- * ask for a call back. No photo.
- */
-export const loanHelpCard = {
+/** Slim banner under the loan cards (every tab): a prompt to ask for a call back. */
+export const loanHelpBanner = {
   title: { before: "Not sure", accent: "which", after: "loan?" },
-  line: "Tell us your need. We'll suggest the right one.",
+  line: "Tell us your need and we'll suggest the right one.",
   cta: { label: "Book free consultation", href: "/free-consultation" },
 } as const;
 
@@ -403,12 +479,13 @@ export const footer = {
       { label: "Contact", href: "/contact" },
     ],
     /** After the eight loan types in the Loans column. */
-    loansExtra: { label: "Existing loan takeover", href: "/loans/existing-loan" },
+    loansExtra: { label: "Balance Transfer / Takeover", href: "/loans/existing-loan" },
   },
   legal: [
     { label: "Lending partners", href: "/#partners" },
     { label: "Privacy policy", href: "/privacy-policy" },
     { label: "Terms", href: "/terms" },
+    { label: "Refund Policy", href: "/refund-policy" },
     { label: "Grievance", href: "/grievance" },
     { label: "Contact", href: "/contact" },
   ],
@@ -445,6 +522,7 @@ export const hero = {
     { label: "BUSINESS LOAN", href: "/loans/business-loan" },
     { label: "PERSONAL LOAN", href: "/loans/personal-loan" },
     { label: "LOAN AGAINST PROPERTY", href: "/loans/loan-against-property" },
+    { label: "BALANCE TRANSFER / TAKEOVER", href: "/loans/existing-loan" },
   ],
 } as const;
 
@@ -729,7 +807,12 @@ export const whyUs = {
 
 /* ───────────────────────── Home: FAQ ───────────────────────── */
 
-export type FaqItem = { question: string; answer: string };
+export type FaqItem = {
+  question: string;
+  answer: string;
+  /** Turns these exact words of the answer into a link. */
+  link?: { text: string; href: string };
+};
 
 export const faq = {
   label: "FAQ",
@@ -745,7 +828,8 @@ export const faq = {
     {
       question: "Do I have to pay you?",
       answer:
-        '[[PLACEHOLDER: client to confirm fee policy, e.g. "Our service is free for you. The bank pays us after your loan is disbursed."]]',
+        `Your first consultation is always free. If you decide to go ahead with an application, we may charge a one-time service fee, and we'll tell you the exact amount before you pay. If the bank rejects your application, we refund the fee minus a ${FILE_CHARGE} File Preparation Charge. See our Refund Policy for full details.`,
+      link: { text: "Refund Policy", href: "/refund-policy" },
     },
     {
       question: "Can you guarantee my loan will be approved?",
@@ -1555,6 +1639,8 @@ export type ExistingLoanTabCopy = {
 export const existingLoanPage = {
   path: "/loans/existing-loan",
   breadcrumb: "Existing loan",
+  /** Above the headline, so people who came for a "balance transfer" know this is it. */
+  label: "BALANCE TRANSFER / TAKEOVER",
   seo: {
     title: "Home Loan & LAP Takeover in Assam | Top-up & Rate Review | Northeast Magnate",
     description:
@@ -1773,6 +1859,13 @@ export const loginPage = {
     cta: string;
   } & ({ kind: "customer"; href: string } | { kind: "staff"; role: "employee" | "admin" }))[],
   note: "Staff accounts are created by your administrator. Customers never need a password.",
+  agree: {
+    text: "By continuing, you agree to our Terms and Privacy Policy.",
+    links: [
+      { text: "Terms", href: "/terms" },
+      { text: "Privacy Policy", href: "/privacy-policy" },
+    ],
+  },
   /** Shown at /login/staff until NEXT_PUBLIC_ADMIN_URL is set. */
   staffSoon: {
     seo: { title: "Staff panel coming soon" },
@@ -1968,10 +2061,10 @@ export const loansOverview = {
       { need: "I need funds and I own a vehicle, excavator or JCB", slug: "vehicle-refinance" },
       { need: "I'm going for higher studies, in India or abroad", slug: "education-loan" },
       { need: "I want to buy an excavator, JCB or other machine", slug: "construction-equipment-loan" },
-      { need: "I'm paying a home loan or LAP and want better terms or a top-up", slug: "existing-loan" },
+      { need: "I'm paying a loan and want better terms", slug: "existing-loan" },
     ],
     /** Link label for the "existing-loan" row (and its compare-table row). */
-    existingLabel: "Existing loan takeover",
+    existingLabel: "Balance Transfer / Takeover",
   },
   compare: {
     label: "AT A GLANCE",
@@ -2078,7 +2171,7 @@ export const enquiryForm = {
   callTimes: ["Morning", "Afternoon", "Evening"],
   consent: {
     before:
-      "I agree that Northeast Magnate may contact me about my enquiry, and I have read the",
+      "I agree that Northeast Magnate may use my details to contact me about my enquiry and help me find a suitable loan, and I have read the",
     link: { label: "privacy policy", href: "/privacy-policy" },
     after: ".",
   },
@@ -2137,7 +2230,7 @@ export const freeConsultationPage = {
     steps: [
       "We confirm your booking on WhatsApp or by call.",
       "A loan expert talks to you about your needs.",
-      "We suggest the best options. No charges.",
+      "We suggest the best options. This first consultation is free, and any service fee is explained before you pay.",
     ],
   },
   whatsappPrefill:
@@ -2186,7 +2279,7 @@ export const consultationBand = {
   appointmentLink: { label: "Prefer a fixed time? Book an appointment", href: "/free-consultation?mode=appointment" },
 } as const;
 
-/** The "Not sure which loan?" dialog on the loan cards. */
+/** The "Not sure which loan?" dialog, opened from the banner under the loan cards. */
 export const consultationDialog = {
   title: { before: "Talk to a loan expert,", accent: "free." },
   line: "Tell us your name and number. We'll call you and suggest the right loan.",
@@ -2262,6 +2355,892 @@ export const faqPage = {
   ],
   whatsappPrefill: "Hi Northeast Magnate, I have a question. (From: {page})",
 } as const;
+
+/* ───────────────────────── Policy pages (shared) ───────────────────────── */
+
+/** A phrase inside a policy text that becomes a link. */
+export type PolicyLink = { text: string; href: string };
+
+/** A bullet: plain text, or text with a bold start and/or its own short list. */
+export type PolicyBullet = string | { lead?: string; text: string; sub?: readonly string[] };
+
+/** One piece of a policy section. Text may contain [[PLACEHOLDER: …]] anywhere. */
+export type PolicyBlock =
+  | { type: "text"; text: string; links?: readonly PolicyLink[] }
+  | { type: "bullets"; items: readonly PolicyBullet[]; links?: readonly PolicyLink[] }
+  | { type: "steps"; items: readonly string[] };
+
+/** `Extra`: blocks only one page has (a table, a form…), drawn by that page. */
+export type PolicySection<Extra = never> = {
+  id: string;
+  title: { before?: string; accent: string; after?: string };
+  blocks: readonly (PolicyBlock | Extra)[];
+};
+
+/** The highlighted key points above a policy. */
+export type PolicySummaryCopy = {
+  title: { before: string; accent: string; after?: string };
+  points: readonly string[];
+};
+
+/** Labels of the large contact rows (/grievance, /terms). */
+export const contactRowLabels = {
+  call: "Call us",
+  whatsapp: "WhatsApp",
+  email: "Email",
+  address: "Office address",
+} as const;
+
+/* ───────────────────────── Refund policy (/refund-policy) ───────────────────────── */
+
+export type RefundBlock =
+  /** The "How your refund works" card and the examples table. */
+  | { type: "refundExample" }
+  /** Phone, WhatsApp, email and grievance officer, from getSiteSettings(). */
+  | { type: "contact" };
+
+export const refundPolicyPage = {
+  path: "/refund-policy",
+  seo: {
+    title: "Refund Policy | Northeast Magnate",
+    description: `What our service fee covers and what you get back if the bank rejects your loan application: your fee minus a ${FILE_CHARGE} File Preparation Charge.`,
+  },
+  hero: {
+    label: "REFUND POLICY",
+    title: { before: "Clear terms.", accent: "No surprises." },
+    intro:
+      "We believe you should know exactly what you're paying for and what happens to your money, before you pay anything. This page explains our service fee and our refund promise in plain words.",
+    updatedLabel: "Last updated:",
+  },
+  contentsTitle: "On this page",
+  sections: [
+    {
+      id: "service-fee",
+      title: { before: "What the", accent: "service fee", after: "is for" },
+      blocks: [
+        {
+          type: "text",
+          text: "When you choose to go ahead with a loan application through Northeast Magnate, we may charge a one-time service fee. This fee covers the work our team does for you:",
+        },
+        {
+          type: "bullets",
+          items: [
+            "Understanding your needs and checking which loans and banks suit your profile",
+            "Collecting, checking and organising your documents",
+            "Preparing your loan file and submitting it to the bank",
+            "Following up with the bank at every step until a decision is made",
+          ],
+        },
+        {
+          type: "text",
+          text: "Our first consultation is always free. You pay the service fee only if you decide to go ahead with an application.",
+        },
+        {
+          type: "text",
+          text: `The exact fee for your case is told to you before you pay, and you'll get a receipt for every payment. ${refundTerms.feeDetails}`,
+        },
+      ],
+    },
+    {
+      id: "refund-promise",
+      title: { before: "Our", accent: "refund promise", after: "if the bank rejects your application" },
+      blocks: [
+        {
+          type: "text",
+          text: `We work hard to send your file to the banks where your chances are best, but the final decision is always the bank's. If the bank rejects your loan application, we refund your service fee minus a fixed File Preparation Charge of ${FILE_CHARGE}.`,
+        },
+        { type: "text", text: `${FILE_CHARGE_EXPLAINED} Everything else comes back to you.` },
+        { type: "refundExample" },
+      ],
+    },
+    {
+      id: "how-to-get-it",
+      title: { before: "How to get your", accent: "refund" },
+      blocks: [
+        {
+          type: "steps",
+          items: [
+            "When the bank rejects your application, we'll inform you by phone or WhatsApp and share the bank's decision with you.",
+            "Your refund is started automatically. You don't need to fill in a separate request. If you prefer, you can also ask for it by calling us, messaging us on WhatsApp or emailing us.",
+            `The refund is paid to ${refundTerms.refundMethod} within ${refundTerms.refundWorkingDays} working days of the bank's rejection being confirmed.`,
+            "You'll receive a confirmation message once the refund is sent.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "when-it-doesnt-apply",
+      title: { before: "When the refund", accent: "doesn't apply" },
+      blocks: [
+        { type: "text", text: "To be fair and transparent, these situations are handled differently:" },
+        {
+          type: "bullets",
+          items: [
+            "If your loan is approved (sanctioned) by the bank, the service fee is not refundable, because the service has been completed.",
+            refundTerms.customerCancels,
+            refundTerms.incorrectInformation,
+            refundTerms.severalBanks,
+          ],
+        },
+      ],
+    },
+    {
+      id: "what-we-never-do",
+      title: { before: "What we will", accent: "never", after: "do" },
+      blocks: [
+        {
+          type: "bullets",
+          items: [
+            "We never charge any fee without telling you the amount first and giving you a receipt.",
+            'We never ask for money to "guarantee" a loan approval. No one can guarantee approval, because only the bank decides.',
+            `We never ask you to pay in cash to a personal account. ${refundTerms.paymentMethods}`,
+            "Any fees charged by the bank itself (such as the bank's processing fee, stamp duty or valuation charges) are separate, are decided by the bank, and are not covered by this policy.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "questions",
+      title: { before: "Questions or", accent: "complaints" },
+      blocks: [
+        {
+          type: "text",
+          text: "If you have any question about a payment or a refund, we're happy to help. Call or WhatsApp us on the number below, or email us. If you're not satisfied with our response, you can reach our grievance officer.",
+        },
+        { type: "contact" },
+      ],
+    },
+  ] satisfies readonly PolicySection<RefundBlock>[] as readonly PolicySection<RefundBlock>[],
+  example: {
+    title: { before: "How your", accent: "refund", after: "works" },
+    paid: "Fee paid",
+    charge: "File Preparation Charge",
+    refund: "You get back",
+    tableTitle: "More examples",
+    columns: { paid: "Service fee paid", charge: "File Preparation Charge", refund: "Refund to you" },
+    note: `If the service fee paid is ${FILE_CHARGE} or less, it covers the File Preparation Charge and no refund is due.`,
+  },
+  contact: {
+    call: "Call us",
+    whatsapp: "WhatsApp",
+    email: "Email",
+    grievance: "Grievance officer",
+    link: { label: "How we handle complaints", href: "/grievance" },
+    privacyLink: { label: "Privacy Policy", href: "/privacy-policy" },
+  },
+  closing: "Our promise is simple: you'll always know what you're paying, why, and what comes back to you.",
+  whatsappPrefill:
+    "Hi Northeast Magnate, I have a question about a payment or refund. (From: {page})",
+} as const;
+
+/* ───────────────────────── Privacy policy (/privacy-policy) ───────────────────────── */
+
+/**
+ * Companies that process personal data for us (section 4 of the policy). EDIT HERE
+ * whenever a service is added or dropped, and update the "Last updated" date.
+ */
+export const serviceProviders = [
+  { name: "Vercel", purpose: "website hosting" },
+  { name: "Supabase", purpose: "secure database and document storage" },
+  { name: "Clerk", purpose: "account sign-in" },
+  { name: "Google", purpose: "Gemini AI for the chat assistant, Google sign-in, and Google Analytics" },
+  { name: "Cloudflare", purpose: "security and bot protection" },
+  { name: "Resend", purpose: "email notifications to our team" },
+  { name: "Upstash", purpose: "security and rate limiting" },
+] as const;
+
+export type PrivacyBlock =
+  /** `privacyPage.collection`, as a table. */
+  | { type: "collection" }
+  /** The grievance officer's name, email and phone, from getSiteSettings(). */
+  | { type: "officer" };
+
+export const privacyPage = {
+  path: "/privacy-policy",
+  seo: {
+    title: "Privacy Policy | Northeast Magnate",
+    description:
+      "What personal information Northeast Magnate collects, why, who we share it with, how long we keep it, and your rights under India's DPDP Act.",
+  },
+  hero: {
+    label: "PRIVACY POLICY",
+    title: { before: "Your information, handled", accent: "with care." },
+    intro:
+      "Northeast Magnate helps people find the right loan from banks and NBFCs. To do that, we need some of your personal information. This page explains, in plain words, what we collect, why, who we share it with, how long we keep it, and the rights you have. It follows India's Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025.",
+    updatedLabel: "Last updated:",
+    whoLabel: "Who we are:",
+    /** {name} and {address} come from getSiteSettings(). */
+    who: "{name}, {address}. We are a Direct Selling Agent (DSA), not a bank or lender.",
+  },
+  summary: {
+    title: { before: "The", accent: "short", after: "version" },
+    points: [
+      "We collect only what we need to help you with a loan.",
+      "We share your details with a bank or NBFC only for your loan, and only with your consent.",
+      "We never sell your data.",
+      "Our AI chat assistant never asks for Aadhaar, PAN, bank details or documents.",
+      "You can ask us to see, correct or delete your data at any time.",
+    ],
+  },
+  contentsTitle: "On this page",
+  collection: {
+    columns: { when: "When", what: "What we collect" },
+    rows: [
+      {
+        when: "Enquiry, call-back and free consultation forms",
+        what: "Name, mobile number, city or district, loan type, approximate amount, preferred date and time, and your message",
+      },
+      {
+        when: "AI chat assistant (Magna)",
+        what: "Your chat messages, and if you agree, your name, mobile number, loan type, loan purpose, city, approximate amount and preferred call time. Numbers that look like Aadhaar, PAN, card or bank account numbers are automatically hidden.",
+      },
+      {
+        when: "Creating an account (Google or email sign-in)",
+        what: "Your name, email address, and the mobile number and city you give us",
+      },
+      {
+        when: "Loan applications",
+        what: "Loan details, date of birth, employment type, monthly income, existing EMIs and contact details",
+      },
+      {
+        when: "Document uploads (only in your secure account or tracking page, never in chat)",
+        what: "The documents your loan needs, such as identity proof, address proof, income proof, bank statements and property documents",
+      },
+      {
+        when: "Tracking links",
+        what: "A verification detail (your date of birth or the last 4 characters of your PAN) to confirm it's you. We store it only in a protected (hashed) form.",
+      },
+      { when: "Complaints", what: "The details you give in the grievance form" },
+      {
+        when: "When you visit the website",
+        what: "Basic technical information (device, browser, pages visited, approximate location from your IP address) through analytics and security tools",
+      },
+    ],
+  },
+  sections: [
+    {
+      id: "what-we-collect",
+      title: { before: "What we collect,", accent: "and when" },
+      blocks: [{ type: "collection" }],
+    },
+    {
+      id: "why-we-use-it",
+      title: { before: "Why we", accent: "use it" },
+      blocks: [
+        {
+          type: "bullets",
+          items: [
+            "To contact you about your enquiry or loan, and to book consultations",
+            "To understand your needs and suggest suitable loans and lenders",
+            "To prepare your loan file and submit it to the bank or NBFC you choose",
+            "To keep you updated on your application status",
+            "To answer your questions through our AI assistant",
+            "To handle refunds and complaints",
+            "To keep the website secure and prevent fraud or misuse",
+            "To improve our website and services (using anonymous usage data)",
+            "To meet legal and regulatory requirements",
+          ],
+        },
+        {
+          type: "text",
+          text: "We do not use your information for anything unrelated to these purposes without asking you first.",
+        },
+      ],
+    },
+    {
+      id: "your-consent",
+      title: { before: "Your", accent: "consent" },
+      blocks: [
+        {
+          type: "text",
+          text: "We ask for your consent before we collect your details through forms, the chat assistant or account registration. You can withdraw your consent at any time by contacting us (details below). Withdrawing consent won't affect anything we did before you withdrew it, but we may not be able to continue helping with your loan without the information we need.",
+          links: [{ text: "details below", href: "#complaints-and-contact" }],
+        },
+      ],
+    },
+    {
+      id: "who-we-share-it-with",
+      title: { before: "Who we", accent: "share it with" },
+      blocks: [
+        {
+          type: "bullets",
+          items: [
+            {
+              lead: "Banks and NBFCs:",
+              text: "only the lenders you agree to apply with, and only the information needed for your loan application.",
+            },
+            {
+              lead: "Service providers",
+              text: "who help us run the website, under strict confidentiality and only for these purposes:",
+              sub: serviceProviders.map((p) => `${p.name} (${p.purpose})`),
+            },
+            { lead: "Government or regulators:", text: "only when the law requires it." },
+          ],
+        },
+        { type: "text", text: "We never sell, rent or trade your personal information." },
+      ],
+    },
+    {
+      id: "outside-india",
+      title: { before: "Information stored", accent: "outside India" },
+      blocks: [
+        {
+          type: "text",
+          text: "Some of our service providers may store or process data on servers outside India. We use only well-known providers with strong security, and any such transfer follows the DPDP Act and any restrictions the Government of India notifies.",
+        },
+      ],
+    },
+    {
+      id: "how-long-we-keep-it",
+      title: { before: "How long we", accent: "keep it" },
+      blocks: [
+        {
+          type: "bullets",
+          items: [
+            {
+              lead: "Enquiries and leads that don't become an application:",
+              text: privacyTerms.keepEnquiries,
+            },
+            { lead: "Chat history:", text: "90 days, then deleted automatically" },
+            {
+              lead: "Loan application details and documents:",
+              text: `as long as your loan file is active, and afterwards only as long as the law or our agreements with banks require ${privacyTerms.keepApplications}`,
+            },
+            { lead: "Complaints:", text: privacyTerms.keepComplaints },
+          ],
+        },
+        {
+          type: "text",
+          text: "When we no longer need your information, we delete it or make it anonymous.",
+        },
+      ],
+    },
+    {
+      id: "how-we-protect-it",
+      title: { before: "How we", accent: "protect it" },
+      blocks: [
+        {
+          type: "bullets",
+          items: [
+            "Documents are stored in private storage and are never publicly accessible. They're opened only through short-lived secure links.",
+            "Each customer can see only their own information.",
+            "Every access to documents is logged.",
+            "Our team only sees what they need for their work.",
+            "Sensitive numbers are hidden in chat, and verification details are stored in protected (hashed) form.",
+            "The website uses encrypted connections (HTTPS) and security protections against attacks.",
+          ],
+        },
+        {
+          type: "text",
+          text: "If a data breach affects you, we'll inform you and the Data Protection Board as required by law, explaining what happened and what we're doing about it.",
+        },
+      ],
+    },
+    {
+      id: "your-rights",
+      title: { before: "Your", accent: "rights" },
+      blocks: [
+        { type: "text", text: "Under the DPDP Act, you have the right to:" },
+        {
+          type: "bullets",
+          items: [
+            { lead: "Access:", text: "ask what personal data we hold about you and how we use it" },
+            { lead: "Correction:", text: "ask us to correct or update inaccurate information" },
+            {
+              lead: "Erasure:",
+              text: "ask us to delete your information (unless we must keep it by law or for an active loan file)",
+            },
+            { lead: "Withdraw consent:", text: "at any time" },
+            { lead: "Grievance redressal:", text: "complain to us and get a response" },
+            { lead: "Nominate:", text: "name someone to exercise your rights if you're unable to" },
+          ],
+        },
+        {
+          type: "text",
+          text: `You can use the "Request deletion of my data" option in your account, or contact us using the details below. We'll respond within ${privacyTerms.respondWithin}.`,
+          links: [{ text: "details below", href: "#complaints-and-contact" }],
+        },
+      ],
+    },
+    {
+      id: "cookies-and-analytics",
+      title: { before: "Cookies and", accent: "analytics" },
+      blocks: [
+        {
+          type: "text",
+          text: "We use essential cookies to keep the website working and secure (for example, keeping you signed in). We use Google Analytics to understand how visitors use the site, in aggregate. We don't use advertising cookies. You can block cookies in your browser settings, but some features may not work.",
+        },
+      ],
+    },
+    {
+      id: "children",
+      title: { accent: "Children" },
+      blocks: [
+        {
+          type: "text",
+          text: "Our services are for adults. We don't knowingly collect information from anyone under 18. For education loans, the parent or guardian applies as co-applicant and gives consent.",
+        },
+      ],
+    },
+    {
+      id: "complaints-and-contact",
+      title: { before: "Complaints and", accent: "contact" },
+      blocks: [
+        {
+          type: "text",
+          text: "If you have a question or concern about your privacy, contact our Grievance Officer:",
+        },
+        { type: "officer" },
+        {
+          type: "text",
+          text: "If you're not satisfied with our response, you can complain to the Data Protection Board of India.",
+        },
+      ],
+    },
+    {
+      id: "changes",
+      title: { before: "Changes to", accent: "this policy" },
+      blocks: [
+        {
+          type: "text",
+          text: "We may update this policy when our services or the law change. We'll show the new date at the top, and for important changes we'll inform registered users by email.",
+        },
+      ],
+    },
+  ] satisfies readonly PolicySection<PrivacyBlock>[] as readonly PolicySection<PrivacyBlock>[],
+  officerLink: { label: "How we handle complaints", href: "/grievance" },
+  closing: "Your trust matters more to us than anything. If anything here is unclear, just ask us.",
+} as const;
+
+/* ───────────────────────── Terms of use (/terms) ───────────────────────── */
+
+export type TermsBlock =
+  /** {name} and {address} come from getSiteSettings(). */
+  | { type: "who"; text: string }
+  /** Phone, WhatsApp, email and address rows, from getSiteSettings(). */
+  | { type: "contactRows" };
+
+export const termsPage = {
+  path: "/terms",
+  seo: {
+    title: "Terms of Use | Northeast Magnate",
+    description:
+      "The terms for using the Northeast Magnate website and loan services: what we do, what the bank decides, fees and refunds, and your responsibilities.",
+  },
+  hero: {
+    label: "TERMS OF USE",
+    title: { before: "Simple rules,", accent: "fair for everyone." },
+    intro:
+      "These terms explain how you can use the Northeast Magnate website and our services, and what you can expect from us. By using this website, you agree to these terms. Please read them along with our Privacy Policy and Refund Policy.",
+    introLinks: [
+      { text: "Privacy Policy", href: "/privacy-policy" },
+      { text: "Refund Policy", href: "/refund-policy" },
+    ],
+    updatedLabel: "Last updated:",
+  },
+  summary: {
+    title: { before: "In", accent: "short" },
+    points: [
+      "We're a loan advisor (DSA), not a bank. The bank makes the final loan decision.",
+      "Please give us true information and genuine documents.",
+      "EMI figures and examples on this site are estimates, not offers.",
+      "Your first consultation is free. Any service fee is explained before you pay.",
+      "If something goes wrong, talk to us. We'll make it right where we can.",
+    ],
+  } satisfies PolicySummaryCopy,
+  contentsTitle: "On this page",
+  sections: [
+    {
+      id: "who-we-are",
+      title: { before: "Who", accent: "we are" },
+      blocks: [
+        {
+          type: "who",
+          text: "{name}, {address}, is a Direct Selling Agent (DSA). We help customers find suitable loans from our partner banks and NBFCs, prepare their loan files and follow up with the lender. We do not lend money, and we do not approve, sanction or disburse loans.",
+        },
+      ],
+    },
+    {
+      id: "no-guarantee",
+      title: { before: "No guarantee", accent: "of approval" },
+      blocks: [
+        {
+          type: "text",
+          text: "Loan approval, the loan amount, the interest rate, charges and terms are decided only by the bank or NBFC, based on their own rules and checks. We do our best to match you with lenders where your chances are good, but we cannot guarantee approval or any specific rate, amount or timeline. Anyone who promises a guaranteed approval in our name is not authorised to do so. Please report it to us.",
+          links: [{ text: "report it to us", href: "#contact-us" }],
+        },
+      ],
+    },
+    {
+      id: "information-on-this-website",
+      title: { before: "Information on", accent: "this website" },
+      blocks: [
+        {
+          type: "bullets",
+          items: [
+            "Loan information, eligibility, document lists, EMI calculations and examples on this website are general guidance and estimates only. They are not loan offers.",
+            "Example widgets and numbers shown on loan cards are sample illustrations.",
+            "Each lender has its own rules, which can change. We'll confirm what applies to you personally.",
+            "We try to keep everything accurate and up to date, but we can't promise the website is free of errors.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "your-responsibilities",
+      title: { before: "Your", accent: "responsibilities" },
+      blocks: [
+        {
+          type: "text",
+          text: "When you use our services, you agree to:",
+        },
+        {
+          type: "bullets",
+          items: [
+            "Give true, complete and up-to-date information",
+            "Provide only genuine documents that belong to you (or that you're authorised to share)",
+            "Tell us if your details change during your application",
+            "Use the website only for lawful purposes",
+          ],
+        },
+        {
+          type: "text",
+          text: "Giving false information or forged documents can lead to rejection by the bank and may be a criminal offence. We'll stop working on any application where we find false information.",
+        },
+      ],
+    },
+    {
+      id: "fees-and-refunds",
+      title: { before: "Fees and", accent: "refunds" },
+      blocks: [
+        {
+          type: "text",
+          text: `Your first consultation is always free. If you choose to go ahead with an application, we may charge a one-time service fee, and we'll tell you the exact amount before you pay. If the bank rejects your application, we refund the fee minus the ${FILE_CHARGE} File Preparation Charge, as explained in our Refund Policy. Charges made by the bank itself (such as the bank's processing fee, stamp duty or valuation charges) are separate and decided by the bank.`,
+          links: [{ text: "Refund Policy", href: "/refund-policy" }],
+        },
+      ],
+    },
+    {
+      id: "account-and-tracking-links",
+      title: { before: "Your account and", accent: "tracking links" },
+      blocks: [
+        {
+          type: "bullets",
+          items: [
+            "You can create an account using Google or an email code. Keep access to your email and Google account secure.",
+            "Tracking links sent by our team are personal to you. Please don't share them.",
+            "You're responsible for activity in your account. Tell us immediately if you think someone else has accessed it.",
+            "We may suspend access if we see misuse or a security risk.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "ai-chat-assistant",
+      title: { before: "Our", accent: "AI chat", after: "assistant" },
+      blocks: [
+        {
+          type: "text",
+          text: "Our website has an AI assistant (Magna) to answer general questions and arrange call backs. It can make mistakes. Its answers are general information, not financial advice or a loan offer. Please don't share Aadhaar, PAN, bank, card details or documents in the chat. Our team will collect what's needed securely. For anything important, please confirm with our team.",
+        },
+      ],
+    },
+    {
+      id: "calls-and-messages",
+      title: { before: "Calls and", accent: "messages" },
+      blocks: [
+        {
+          type: "text",
+          text: "When you share your mobile number or email with us and agree to be contacted, you allow us to call, WhatsApp, SMS or email you about your enquiry, consultation or loan application. We won't send unrelated promotional messages without your consent. You can ask us to stop contacting you at any time.",
+        },
+      ],
+    },
+    {
+      id: "things-you-must-not-do",
+      title: { before: "Things you", accent: "must not do" },
+      blocks: [
+        {
+          type: "bullets",
+          items: [
+            "Copy, scrape or misuse the website's content or data",
+            "Try to access other people's information or accounts",
+            "Upload viruses, harmful files or someone else's documents without permission",
+            "Pretend to be someone else, or misuse our name or brand",
+            "Interfere with the website's security or normal working",
+          ],
+        },
+      ],
+    },
+    {
+      id: "our-content",
+      title: { before: "Our", accent: "content" },
+      blocks: [
+        {
+          type: "text",
+          text: "The Northeast Magnate name, rhino logo, website design, text and images belong to Northeast Magnate or are used with permission. You may not copy or use them without our written permission.",
+        },
+      ],
+    },
+    {
+      id: "other-websites",
+      title: { before: "Links to", accent: "other websites" },
+      blocks: [
+        {
+          type: "text",
+          text: "Our website may link to other websites (such as banks, WhatsApp or Google Maps). We're not responsible for their content or privacy practices.",
+        },
+      ],
+    },
+    {
+      id: "limitation-of-liability",
+      title: { before: "Limitation of", accent: "liability" },
+      blocks: [
+        {
+          type: "text",
+          text: "We provide our services with care and in good faith. To the extent permitted by law, we're not responsible for losses caused by a lender's decision, by delays or actions of banks or third parties, by information you gave us that was incorrect, or by temporary problems with the website. Nothing in these terms limits any rights you have under Indian consumer protection law.",
+        },
+      ],
+    },
+    {
+      id: "privacy",
+      title: { accent: "Privacy" },
+      blocks: [
+        {
+          type: "text",
+          text: "How we collect and use your personal information is explained in our Privacy Policy.",
+          links: [{ text: "Privacy Policy", href: "/privacy-policy" }],
+        },
+      ],
+    },
+    {
+      id: "complaints",
+      title: { accent: "Complaints" },
+      blocks: [
+        {
+          type: "text",
+          text: "If you have a complaint, please contact us first. Our Grievance Officer's details and the complaint process are on our Grievance page.",
+          links: [{ text: "Grievance page", href: "/grievance" }],
+        },
+      ],
+    },
+    {
+      id: "governing-law",
+      title: { before: "Governing", accent: "law" },
+      blocks: [
+        {
+          type: "text",
+          text: `These terms are governed by the laws of India. Any dispute will be subject to the courts at ${termsDetails.courts}.`,
+        },
+      ],
+    },
+    {
+      id: "changes",
+      title: { before: "Changes to", accent: "these terms" },
+      blocks: [
+        {
+          type: "text",
+          text: "We may update these terms from time to time. The latest version will always be on this page, with the date at the top.",
+        },
+      ],
+    },
+    {
+      id: "contact-us",
+      title: { before: "Contact", accent: "us" },
+      blocks: [
+        { type: "contactRows" },
+      ],
+    },
+  ] satisfies readonly PolicySection<TermsBlock>[] as readonly PolicySection<TermsBlock>[],
+  closing: "We'd rather explain than surprise you. If anything here isn't clear, just ask.",
+  whatsappPrefill: "Hi Northeast Magnate, I have a question. (From: {page})",
+} as const;
+
+/* ───────────────────────── Grievance redressal (/grievance) ───────────────────────── */
+
+/** Complaint types (values are stored in grievances.type). */
+export const grievanceTypes = [
+  { value: "service", label: "Service" },
+  { value: "fees_refunds", label: "Fees and refunds" },
+  { value: "privacy", label: "Privacy" },
+  { value: "wrong_information", label: "Wrong information" },
+  { value: "bank", label: "About a bank" },
+  { value: "other", label: "Other" },
+] as const;
+
+export type GrievanceBlock =
+  /** Phone, WhatsApp and email rows, from getSiteSettings(). */
+  | { type: "contactRows" }
+  /** The grievance officer card, from getSiteSettings(). */
+  | { type: "officer" }
+  /** `grievancePage.timeline`. */
+  | { type: "timeline" }
+  /** The complaint form (`grievanceForm`). */
+  | { type: "form" };
+
+export const grievancePage = {
+  path: "/grievance",
+  seo: {
+    title: "Grievance Redressal | Northeast Magnate",
+    description:
+      "How to raise a complaint with Northeast Magnate: who to contact, how we handle it, and where to go if it's about a bank or your privacy.",
+  },
+  hero: {
+    label: "GRIEVANCE REDRESSAL",
+    title: { before: "We're", accent: "listening." },
+    intro:
+      "If something hasn't gone the way it should, we want to know, and we want to fix it. This page explains how to raise a complaint and what you can expect from us.",
+  },
+  contentsTitle: "On this page",
+  sections: [
+    {
+      id: "talk-to-us",
+      title: { before: "Talk to us", accent: "first" },
+      blocks: [
+        {
+          type: "text",
+          text: "Most issues are solved quickly with a simple call or message. Reach our team on the phone or WhatsApp number below, or email us. Tell us your name, mobile number and what went wrong.",
+        },
+        { type: "contactRows" },
+      ],
+    },
+    {
+      id: "grievance-officer",
+      title: { before: "Our", accent: "Grievance Officer" },
+      blocks: [
+        {
+          type: "text",
+          text: "If your issue isn't solved, or you'd like to make a formal complaint, contact our Grievance Officer directly:",
+        },
+        { type: "officer" },
+      ],
+    },
+    {
+      id: "how-we-handle-it",
+      title: { before: "How we", accent: "handle", after: "your complaint" },
+      blocks: [{ type: "timeline" }],
+    },
+    {
+      id: "what-you-can-raise",
+      title: { before: "What you can", accent: "raise", after: "with us" },
+      blocks: [
+        {
+          type: "bullets",
+          items: [
+            "Our service, staff behaviour or communication",
+            "Fees and refunds (see our Refund Policy)",
+            "How we've handled your personal information (privacy)",
+            "Wrong or misleading information you received from us",
+          ],
+          links: [{ text: "Refund Policy", href: "/refund-policy" }],
+        },
+      ],
+    },
+    {
+      id: "bank-decision",
+      title: { before: "If your complaint is about the", accent: "bank's decision" },
+      blocks: [
+        {
+          type: "text",
+          text: "Loans are approved and given by our partner banks and NBFCs, not by us. If your complaint is about the bank's decision, interest rate, charges or loan account, we'll help you take it to the bank's own grievance team. You can also use the bank's grievance redressal process directly. If the bank doesn't resolve it, you can approach the Reserve Bank of India through its complaint management system (cms.rbi.org.in).",
+          links: [{ text: "cms.rbi.org.in", href: "https://cms.rbi.org.in" }],
+        },
+      ],
+    },
+    {
+      id: "privacy-complaints",
+      title: { accent: "Privacy", after: "complaints" },
+      blocks: [
+        {
+          type: "text",
+          text: "If your complaint is about your personal data and you're not satisfied with our response, you have the right to approach the Data Protection Board of India under the Digital Personal Data Protection Act, 2023.",
+        },
+        {
+          type: "text",
+          text: "Our Privacy Policy explains what we collect, why, and your rights.",
+          links: [{ text: "Privacy Policy", href: "/privacy-policy" }],
+        },
+      ],
+    },
+    {
+      id: "raise-online",
+      title: { before: "Raise a complaint", accent: "online" },
+      blocks: [{ type: "form" }],
+    },
+  ] satisfies readonly PolicySection<GrievanceBlock>[] as readonly PolicySection<GrievanceBlock>[],
+  officer: {
+    name: "Name",
+    email: "Email",
+    phone: "Phone",
+    address: "Office address",
+    hours: "Hours",
+  },
+  timeline: [
+    `We acknowledge your complaint within ${grievanceTerms.acknowledgeWithin} and give you a reference number.`,
+    "We look into it and keep you updated.",
+    `We give you a written response within ${grievanceTerms.respondWithin}.`,
+  ],
+  closing: "Every complaint is read by a real person, and every customer is treated with respect.",
+  whatsappPrefill: "Hi Northeast Magnate, I'd like to raise a complaint. (From: {page})",
+} as const;
+
+export const grievanceForm = {
+  note: "Please don't include Aadhaar, PAN, bank account or card numbers in your message.",
+  fields: {
+    name: "Full name",
+    mobile: "Mobile number",
+    email: "Email",
+    type: "Complaint type",
+    reference: "Loan or application reference",
+    message: "Describe the issue",
+  },
+  placeholders: { type: "Choose a type" },
+  consentBefore:
+    "I agree that Northeast Magnate may use my details to look into my complaint and contact me about it, and I have read the",
+  submit: "Submit complaint",
+  sending: "Sending…",
+  success: {
+    title: "Thank you.",
+    received: "Your complaint has been received.",
+    reference: "Your reference number is",
+    next: `We'll get back to you within ${grievanceTerms.acknowledgeWithin}.`,
+  },
+  errors: {
+    email: "Please enter a valid email address, or leave it empty.",
+    type: "Please choose a complaint type.",
+    reference: "Please keep this under 60 characters.",
+    message: "Please tell us what went wrong, in a sentence or more.",
+    messageLong: "Please keep this under 2,000 characters.",
+    verify: "Please wait a moment while we check you're not a robot, then try again.",
+    rateLimited:
+      "You've sent a few complaints already. Please try again in an hour, or call us or message us on WhatsApp.",
+    failed:
+      "Something went wrong and your complaint wasn't sent. Please try again, or call us or message us on WhatsApp.",
+  },
+} as const;
+
+/**
+ * What "balance transfer" means, for the chatbot's system prompt (CONTENT.md
+ * "Chatbot: balance transfer"). There is no chatbot yet; include it when it is built.
+ */
+export const chatbotTakeoverInstructions = [
+  '"Balance transfer", "loan transfer", "BT" and "takeover" all mean the same service: moving a loan the customer is already paying to another bank with a better rate or better service.',
+  "We do this for existing home loans and loans against property (LAP). On the same page we also help with a top-up (enhancement) and a review of the current interest rate (ROI review).",
+  "Always link to /loans/existing-loan when you answer a question about a balance transfer or takeover. If the loan is against property, link to /loans/existing-loan?tab=lap.",
+  "If the loan is on a car, commercial vehicle or construction equipment, link to /loans/vehicle-refinance instead.",
+  "Never promise a lower rate, a saving or an approval. The bank decides.",
+].join("\n");
+
+/**
+ * Fee rules for the chatbot's system prompt (CONTENT.md "Chatbot: fees and refunds").
+ * There is no chatbot yet; include this text in its prompt when it is built.
+ */
+export const chatbotFeeInstructions = [
+  "If someone asks about fees: the first consultation is free. Any service fee is explained by the team before payment.",
+  `If the bank rejects the application, the service fee is refunded minus a ${FILE_CHARGE} File Preparation Charge. ${FILE_CHARGE_EXPLAINED}`,
+  "Always link to /refund-policy when you answer a question about fees or refunds.",
+  "Never quote a specific service fee amount unless one is set in the site settings.",
+  `Always call the ${FILE_CHARGE} deduction the "File Preparation Charge". Don't use any other name for it, so it isn't confused with the bank's own fees.`,
+].join("\n");
 
 /* ───────────────────────── EMI calculator page (/emi-calculator) ───────────────────────── */
 

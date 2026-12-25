@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { loginPage } from "@/content/site";
 import { HeroIntro, HeroItem } from "@/components/sections/home/hero/HeroIntro";
 import { LoginCards } from "@/components/sections/login/LoginCards";
+import { PolicyText } from "@/components/sections/shared/PolicyLayout";
 import { PageHeroBeam } from "@/components/sections/shared/PageHeroBeam";
 
 export const metadata: Metadata = {
@@ -39,6 +40,9 @@ export default function LoginPage() {
 
         <HeroItem as="p" className="mt-8 max-w-[60ch] text-[14px] leading-relaxed text-text-lo">
           {loginPage.note}
+        </HeroItem>
+        <HeroItem as="p" className="mt-3 text-[14px] leading-relaxed text-text-md">
+          <PolicyText text={loginPage.agree.text} links={loginPage.agree.links} />
         </HeroItem>
       </HeroIntro>
     </section>

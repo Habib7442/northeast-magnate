@@ -50,7 +50,7 @@ create type staff_role as enum ('admin','employee','field');
 | `vehicle_refinance` | `/loans/vehicle-refinance` | `20261222000000_add_vehicle_refinance_loan_type.sql` |
 | `education_loan` | `/loans/education-loan` | `20261223000000_add_education_equipment_takeover_loan_types.sql` |
 | `construction_equipment_loan` | `/loans/construction-equipment-loan` | same |
-| `home_loan_takeover` | `/loans/existing-loan?tab=home` (takeover, top-up, ROI review) | same |
+| `home_loan_takeover` | `/loans/existing-loan?tab=home` (takeover, top-up, ROI review), and the "Balance Transfer / Takeover" form option | same |
 | `lap_takeover` | `/loans/existing-loan?tab=lap` | same |
 | `balance_transfer` | **No longer used by the website.** Kept only for existing rows; `/loans/balance-transfer` 301-redirects to `/loans/existing-loan`. Staff can re-file old rows as `home_loan_takeover` / `lap_takeover`. | initial schema |
 | `other` | "Not sure yet" / "General question" | initial schema |
@@ -124,6 +124,34 @@ create table enquiries (
 create index enquiries_type_status_idx on enquiries (enquiry_type, status, created_at desc);
 create index enquiries_appointment_date_idx on enquiries (preferred_date) where enquiry_type = 'appointment';
 -- Migration: supabase/migrations/20261223120000_enquiries_consultation_fields.sql
+
+-- Complaints from the /grievance form. Inserted only by the server (POST /api/grievance).
+create table grievances (
+  id uuid primary key default gen_random_uuid(),
+  reference_no text not null unique,    -- set by a trigger: NM-G-2026-0001; restarts every year (IST)
+  name text not null check (char_length(name) between 2 and 80),
+  mobile text not null,
+  email text check (char_length(email) <= 254),
+  type text not null
+    check (type in ('service','fees_refunds','privacy','wrong_information','bank','other')),
+  reference text check (char_length(reference) <= 60),   -- loan or application reference, as typed
+  message text not null check (char_length(message) between 1 and 2000),   -- Aadhaar / PAN / card numbers masked by the API
+  status text not null default 'open'
+    check (status in ('open','in_progress','resolved','closed')),
+  consent_at timestamptz not null,
+  created_at timestamptz not null default now(),
+  acknowledged_at timestamptz,
+  resolved_at timestamptz,
+  response text                         -- the written reply given to the customer
+);
+create index grievances_status_idx on grievances (status, created_at);
+
+-- Last complaint number used in each year. Only the trigger set_grievance_reference() writes it.
+create table grievance_counters (
+  year int primary key,
+  last_number int not null
+);
+-- Migration (with the trigger): supabase/migrations/20261225120000_grievances.sql
 
 -- Lenders (banks / NBFCs)
 create table lenders (
@@ -301,6 +329,10 @@ Two kinds of customer access:
 ```sql
 alter table customers enable row level security;
 alter table enquiries enable row level security;
+alter table grievances enable row level security;
+alter table grievance_counters enable row level security;
+-- grievances / grievance_counters: NO policies, and all privileges revoked from anon and
+-- authenticated. Only server code (service role) touches them.
 alter table lenders enable row level security;
 alter table loan_applications enable row level security;
 alter table application_status_history enable row level security;
@@ -371,7 +403,7 @@ Advisor info for the tracking pages: expose only `staff.full_name` (first name) 
 Write a script (`scripts/rls-test.ts`) that:
 1. Signs in as customer A and tries to select customer B's application, documents and requirements → expects 0 rows.
 2. As customer A, selects `internal_remarks` / `logged_in_amount` → expects a permission error.
-3. As anon, inserts into `enquiries` → expects an error.
+3. As anon, inserts into `enquiries` or `grievances`, or selects from `grievances` → expects an error.
 4. As anon, lists the `customer-documents` bucket → expects an error.
 5. As anon and as a customer, selects from `tracking_links` / `tracking_sessions` → expects 0 rows or an error.
 6. Calls `/api/track/verify` with a wrong DOB 5 times → the link locks; the 6th attempt with the correct DOB still fails.

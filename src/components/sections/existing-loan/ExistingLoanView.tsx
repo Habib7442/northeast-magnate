@@ -14,6 +14,7 @@ import {
 import { WhatsAppIcon } from "@/components/brand/icons";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
 import { ButtonLink } from "@/components/ui/Button";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 import { HeroIntro, HeroItem } from "@/components/sections/home/hero/HeroIntro";
 import { LoanHeroBeam } from "@/components/sections/loan/LoanHeroBeam";
 import { LoanHeroCard } from "@/components/sections/loan/LoanHeroCard";
@@ -112,7 +113,11 @@ export function ExistingLoanView({
               </ol>
             </HeroItem>
 
-            <h1 id="loan-title" className="mt-6 display-l text-text-hi">
+            <HeroItem className="mt-8">
+              <SectionLabel>{page.label}</SectionLabel>
+            </HeroItem>
+
+            <h1 id="loan-title" className="mt-5 display-l text-text-hi">
               <HeroItem as="span" className="block">
                 {page.headline.before} <span className="accent">{page.headline.accent}</span>{" "}
                 {page.headline.after}

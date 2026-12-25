@@ -28,21 +28,25 @@ const BG = {
 } as const;
 
 /*
+ * The whole gamosa must stay visible, down to its fringe. It ends about 6% above the
+ * bottom of both photos, so the fade into the next section lives in the photo box and
+ * covers only the last 7.5%.
+ *
  * Spacing rule: the girl's raised hands (the photo's highest point) stay at least
- * 32px below the loan links row. Hands are at 45.5% of the desktop photo's height
- * (54.5% above its bottom) and 52.2% of the mobile photo's (47.8% above its bottom).
+ * 32px below the loan links row. Hands are 61.7% above the bottom of the desktop
+ * photo (1536 × 1216) and 50.4% above the bottom of the mobile photo (1024 × 1616).
  *
  *   md+          The photo is W = min(1400px, 100vw) wide, bottom-aligned at its natural
- *                3:2 shape, so its hands sit 0.545 × W / 1.5 ≈ 0.363 W above the bottom.
+ *                shape, so its hands sit 750 / 1536 × W ≈ 0.488 W above the bottom.
  *                The bottom padding (the room under the links row) must be at least
- *                0.363 W + 36px, so the hero grows taller rather than the photo
- *                shrinking. Landscape: max(52px + 28.2vw, min(550px, 40px + 36.4vw)).
- *                Portrait: 52px + 39vw is already more than 36px + 36.3vw.
+ *                0.488 W + 36px, so the hero grows taller rather than the photo
+ *                shrinking. Landscape: min(725px, 40px + 48.9vw).
+ *                Portrait: 52px + 51.5vw is already more than 36px + 48.8vw.
  *                (The source is 1536px wide, the sharpest file we have.)
  *   phones       The leftover space under the text is a "stage". The photo box is
- *                sized from it: height = (stage − 28px) × 2, so the hands land at
- *                least 28px + 4px (chip row padding) below the chips (0.5 is a safe
- *                round-up of 0.478). The stage is at least 32px + 75vw tall so the
+ *                sized from it: height = (stage − 28px) × 1.95, so the hands land at
+ *                least 28px + 4px (chip row padding) below the chips (1.95 × 0.504
+ *                is just under 1). The stage is at least 32px + 82vw tall so the
  *                photo is always at least as wide as the screen (full bleed).
  */
 
@@ -64,19 +68,12 @@ export function Hero() {
     <section
       data-hero
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink-950 pt-[calc(var(--header-h)+40px)] md:min-h-0 md:portrait:pb-[calc(52px+39vw)] md:landscape:pb-[max(calc(52px+28.2vw),min(550px,calc(40px+36.4vw)))] lg:min-h-svh lg:pt-[calc(var(--header-h)+clamp(24px,5svh,56px))]"
+      className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink-950 pt-[calc(var(--header-h)+40px)] md:min-h-0 md:portrait:pb-[calc(52px+51.5vw)] md:landscape:pb-[min(725px,calc(40px+48.9vw))] lg:min-h-svh lg:pt-[calc(var(--header-h)+clamp(24px,5svh,56px))]"
     >
       {/* Readability: near-black behind the text, clearing by 55% of the hero height. */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,#060607_0%,rgba(6,6,7,0)_55%)]"
-      />
-
-      {/* Blend into the next section over the bottom 15%: ends in exactly its background
-          (ink-950, #060607), with eased stops so the fade has no visible start line. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[15%] bg-[linear-gradient(to_bottom,rgba(6,6,7,0)_0%,rgba(6,6,7,0.25)_30%,rgba(6,6,7,0.62)_60%,rgba(6,6,7,0.9)_84%,#060607_100%)]"
       />
 
       {/* Lamplight from just under the header onto the headline (above the photo and
@@ -116,7 +113,8 @@ export function Hero() {
         </HeroItem>
 
         {/* Phones: one horizontally scrollable row of chips, full-bleed, with the
-            first chip on the page padding. From md: the centred dotted row. */}
+            first chip on the page padding. From md: the centred dotted row, which must
+            stay on one line: five links fit from lg, so tablets leave out the last. */}
         <HeroItem
           as="nav"
           aria-label="Popular loans"
@@ -126,7 +124,7 @@ export function Hero() {
             {hero.links.map((link, i) => (
               <li
                 key={link.href}
-                className="flex shrink-0 snap-start items-center gap-3"
+                className="flex shrink-0 snap-start items-center gap-3 md:max-lg:nth-[n+5]:hidden"
               >
                 {i > 0 && (
                   <span
@@ -150,11 +148,11 @@ export function Hero() {
 
       {/* Stage: on phones it takes the space left under the text and holds the photo
           box; from md it collapses (static, zero height) and the box sizes to the section. */}
-      <div className="relative min-h-[max(calc(24px+35svh),calc(32px+75vw))] flex-1 md:static md:min-h-0 md:flex-none">
+      <div className="relative min-h-[max(calc(24px+35svh),calc(32px+82vw))] flex-1 md:static md:min-h-0 md:flex-none">
         {/* Phones: full-bleed cover, bottom-anchored, height from the stage.
-            md+: centred on the bottom edge, natural 3:2 shape, edges feathered with
+            md+: centred on the bottom edge, natural shape, edges feathered with
             masks (sides 18%, top 25%) so it melts into the #060607 background. */}
-        <div className="pointer-events-none absolute bottom-0 left-1/2 -z-20 aspect-[2/3] h-[calc((100%-28px)*2)] -translate-x-1/2 md:aspect-[3/2] md:h-auto md:w-[min(1400px,100vw)] md:[mask-composite:intersect] md:[mask-image:linear-gradient(to_right,transparent_0%,black_18%,black_82%,transparent_100%),linear-gradient(to_bottom,transparent_0%,black_25%)] md:[-webkit-mask-composite:source-in]">
+        <div className="pointer-events-none absolute bottom-0 left-1/2 -z-20 aspect-[1024/1616] h-[calc((100%-28px)*1.95)] -translate-x-1/2 md:aspect-[1536/1216] md:h-auto md:w-[min(1400px,100vw)] md:[mask-composite:intersect] md:[mask-image:linear-gradient(to_right,transparent_0%,black_18%,black_82%,transparent_100%),linear-gradient(to_bottom,transparent_0%,black_25%)] md:[-webkit-mask-composite:source-in]">
           <picture>
             <source
               media={BG.mobile.media}
@@ -173,7 +171,7 @@ export function Hero() {
               src={BG.desktop.webp}
               alt={BG.alt}
               width={1536}
-              height={1024}
+              height={1216}
               decoding="async"
               fetchPriority="high"
               className="absolute inset-0 size-full object-cover object-bottom"
@@ -181,6 +179,9 @@ export function Hero() {
           </picture>
           {/* Phones: melts the photo's top edge into the section colour. */}
           <div className="absolute inset-x-0 top-0 h-1/4 bg-[linear-gradient(to_bottom,#060607,rgba(6,6,7,0))] md:hidden" />
+          {/* Blend into the next section, starting at the gamosa's fringe: ends in exactly
+              its background (ink-950, #060607), with eased stops so no line shows. */}
+          <div className="absolute inset-x-0 bottom-0 h-[7.5%] bg-[linear-gradient(to_bottom,rgba(6,6,7,0)_0%,rgba(6,6,7,0.2)_20%,rgba(6,6,7,0.68)_45%,rgba(6,6,7,0.94)_70%,#060607_90%)]" />
         </div>
       </div>
     </section>

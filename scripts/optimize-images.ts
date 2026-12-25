@@ -3,7 +3,8 @@
  * Transparency is kept where the source has it. Never upscales.
  * Colour grades are baked in here, so pages never need a live CSS filter.
  *
- *   pnpm images
+ *   pnpm images                 every source
+ *   pnpm images loan- hero-     only sources whose name starts with one of these
  */
 import { mkdir, readdir } from "node:fs/promises";
 import path from "node:path";
@@ -25,12 +26,19 @@ type Grade = {
   sepia?: number;
   /** sharp modulate({ saturation }) — applied first, in its own pass. */
   modulateSaturation?: number;
+  /** sharp modulate({ brightness }), in the same pass. */
+  modulateBrightness?: number;
+  /** Gamma lift for the shadows and midtones (1.1 = light). Applied in the same pass. */
+  gammaLift?: number;
   /** Luminance-preserving tint toward a colour: amount 0–1 of the mix. */
   tint?: { color: string; amount: number };
 };
 
 /** Champagne gold from the logo. */
 const CHAMPAGNE = "#E4CD96";
+
+/** Loan-type card photos: brighter, with a light shadow lift; close to their own warm colour. */
+const LOAN_GRADE: Grade = { modulateBrightness: 1.18, modulateSaturation: 0.95, gammaLift: 1.1 };
 
 /** Per-image grades. Matrix steps (saturate, sepia, tint) apply in that order. */
 const GRADES: Record<string, Grade> = {
@@ -39,18 +47,18 @@ const GRADES: Record<string, Grade> = {
   // Hero family photo: gently desaturated and warmed toward the logo's champagne gold.
   "hero-family": { modulateSaturation: 0.85, tint: { color: CHAMPAGNE, amount: 0.08 } },
   "hero-family-mobile": { modulateSaturation: 0.85, tint: { color: CHAMPAGNE, amount: 0.08 } },
-  // Loan-type card photos: a touch less saturated to sit with the hero's champagne tone.
-  "loan-home": { modulateSaturation: 0.85 },
-  "loan-property": { modulateSaturation: 0.85 },
-  "loan-business": { modulateSaturation: 0.85 },
-  "loan-personal": { modulateSaturation: 0.85 },
-  "loan-car": { modulateSaturation: 0.85 },
-  "loan-refinance": { modulateSaturation: 0.85 },
-  "loan-education": { modulateSaturation: 0.85 },
-  "loan-construction": { modulateSaturation: 0.85 },
-  "loan-takeover-home": { modulateSaturation: 0.85 },
-  "loan-takeover-lap": { modulateSaturation: 0.85 },
-  // How it works: advisor photo, same gentle desaturation as the loan cards.
+  "loan-home": LOAN_GRADE,
+  "loan-property": LOAN_GRADE,
+  "loan-business": LOAN_GRADE,
+  "loan-personal": LOAN_GRADE,
+  "loan-car": LOAN_GRADE,
+  "loan-refinance": LOAN_GRADE,
+  "loan-education": LOAN_GRADE,
+  "loan-construction": LOAN_GRADE,
+  "loan-takeover-home": LOAN_GRADE,
+  "loan-takeover-lap": LOAN_GRADE,
+  "loan-transfer": LOAN_GRADE,
+  // How it works: advisor photo, gently desaturated.
   "how-advisor": { modulateSaturation: 0.85 },
   // About hero and Contact hero cards: same gentle desaturation.
   "about-advisor": { modulateSaturation: 0.85 },
@@ -79,6 +87,7 @@ const SIZED: Record<string, readonly number[]> = {
   "loan-construction": [800, 1024],
   "loan-takeover-home": [800, 1024],
   "loan-takeover-lap": [800, 1024],
+  "loan-transfer": [800, 1024],
   // 4:5 hero cards (max ~560px wide, so 1024 covers 2x screens). Keep each file under 180 KB.
   "about-advisor": [640, 1024],
   "contact-office": [640, 1024],
@@ -143,8 +152,12 @@ function gradeMatrix(grade: Grade): Matrix3 | null {
 
 async function main(): Promise<void> {
   await mkdir(OUT_DIR, { recursive: true });
+  const only = process.argv.slice(2);
   const files = (await readdir(RAW_DIR)).filter(
-    (f) => SOURCE_EXT.has(path.extname(f).toLowerCase()) && !SKIP.has(path.parse(f).name),
+    (f) =>
+      SOURCE_EXT.has(path.extname(f).toLowerCase()) &&
+      !SKIP.has(path.parse(f).name) &&
+      (only.length === 0 || only.some((prefix) => f.startsWith(prefix))),
   );
 
   // If both name.png and name.webp exist, prefer the PNG (lossless source).
@@ -167,15 +180,20 @@ async function main(): Promise<void> {
     const targets = sized
       ? [...new Set(sized.map((w) => Math.min(w, sourceWidth)))].map((w) => ({ width: w, out: `${name}-${w}` }))
       : [{ width: Math.min(sourceWidth, MAX_WIDTH), out: name }];
-    const graded = gradeMatrix(grade) !== null || grade.modulateSaturation !== undefined;
+    const modulates =
+      grade.modulateSaturation !== undefined || grade.modulateBrightness !== undefined || grade.gammaLift !== undefined;
+    const graded = gradeMatrix(grade) !== null || modulates;
     const kb = (bytes: number) => `${Math.round(bytes / 1024)} KB`;
 
     for (const target of targets) {
       // sharp runs operations in a fixed internal order, so modulate gets its own
       // lossless pass to make sure it happens before the matrix grade.
       let pipeline = sharp(path.join(RAW_DIR, file), { failOn: "error" }).resize({ width: target.width, withoutEnlargement: true });
-      if (grade.modulateSaturation !== undefined) {
-        const modulated = await pipeline.modulate({ saturation: grade.modulateSaturation }).png().toBuffer();
+      if (modulates) {
+        pipeline = pipeline.modulate({ brightness: grade.modulateBrightness ?? 1, saturation: grade.modulateSaturation ?? 1 });
+        // gamma(1, x) only brightens; gamma(x) alone would darken first and cancel out.
+        if (grade.gammaLift !== undefined) pipeline = pipeline.gamma(1, grade.gammaLift);
+        const modulated = await pipeline.png().toBuffer();
         pipeline = sharp(modulated);
       }
 

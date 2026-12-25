@@ -23,7 +23,7 @@ export function PageHero({
   crumb: { label: string; href: string };
   label: string;
   title: { before: string; accent: string; after?: string };
-  sub: string;
+  sub: ReactNode;
   children?: ReactNode;
   /** Shorter hero, for pages whose main tool should show above the fold. */
   compact?: boolean;

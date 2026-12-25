@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { postalAddress } from "@/lib/schema";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import {
@@ -145,12 +146,7 @@ async function LoanTop({ params }: { params: Params }) {
     logo: `${site}/brand/mark.png`,
     image: `${site}/brand/mark.png`,
     ...(isPlaceholder(settings.phone) ? {} : { telephone: settings.phone }),
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: brand.city,
-      addressRegion: brand.region,
-      addressCountry: "IN",
-    },
+    address: postalAddress(settings),
     areaServed: [
       { "@type": "State", name: "Assam" },
       { "@type": "Place", name: "Northeast India" },

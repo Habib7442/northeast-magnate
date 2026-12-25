@@ -23,6 +23,10 @@ const serverSchema = z.object({
    * testing with `pnpm start`). Ignored on Vercel production.
    */
   ENQUIRY_DRY_RUN: z.enum(["0", "1"]).optional(),
+  /** Emails the grievance officer about new complaints. Without them no email is sent. */
+  RESEND_API_KEY: z.string().min(1).optional(),
+  /** The sender, on a domain verified in Resend: "Northeast Magnate <alerts@…>". */
+  ALERT_FROM_EMAIL: z.string().min(3).optional(),
 });
 
 const read = (key: string) => process.env[key] || undefined;
@@ -36,9 +40,11 @@ export const serverEnv = serverSchema.parse({
   UPSTASH_REDIS_REST_TOKEN: read("UPSTASH_REDIS_REST_TOKEN"),
   IP_HASH_SALT: read("IP_HASH_SALT"),
   ENQUIRY_DRY_RUN: read("ENQUIRY_DRY_RUN"),
+  RESEND_API_KEY: read("RESEND_API_KEY"),
+  ALERT_FROM_EMAIL: read("ALERT_FROM_EMAIL"),
 });
 
-/** The env var names the enquiry API needs and doesn't have. */
+/** The env var names the enquiry and grievance APIs need and don't have. */
 export function missingEnquiryConfig(): string[] {
   const required = [
     "NEXT_PUBLIC_SUPABASE_URL",
@@ -53,7 +59,7 @@ export function missingEnquiryConfig(): string[] {
 }
 
 /**
- * Accept enquiries without saving them: in `next dev`, or with
+ * Accept enquiries and complaints without saving them: in `next dev`, or with
  * ENQUIRY_DRY_RUN=1 anywhere except Vercel production.
  */
 export function enquiryDryRun(): boolean {

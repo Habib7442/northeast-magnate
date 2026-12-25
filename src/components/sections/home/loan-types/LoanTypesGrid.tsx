@@ -10,6 +10,7 @@ import {
 } from "motion/react";
 import { useLayoutEffect, useRef, useState } from "react";
 import {
+  balanceTransferCard,
   existingLoanCards,
   existingLoanHref,
   loanCardPhrases,
@@ -23,7 +24,7 @@ import { EASE_ASCENT, staggerVariants } from "@/lib/motion";
 import { ExistingLoanInfoCard } from "./ExistingLoanInfoCard";
 import { LoanCard } from "./LoanCard";
 import { LOAN_MEDIA as MEDIA } from "./media";
-import { LoanHelpCard } from "./LoanHelpCard";
+import { LoanHelpBanner } from "./LoanHelpBanner";
 
 /** Layout animations (layoutId, layout) need Motion's `domLayout` features; they load
  *  lazily for this section only. The rest of the site stays on `domAnimation`. */
@@ -63,39 +64,34 @@ function cardVariants(reduced: boolean): Variants {
 
 type GridCard = {
   id: string;
-  number: string;
   name: LoanName;
   href: string;
-  total: string;
 };
 
-const pad = (n: number) => String(n).padStart(2, "0");
+/** The eight loan types, then balance transfer (always last). */
+const LOAN_CARDS: readonly GridCard[] = [
+  ...loanTypes.map((loan) => ({
+    id: loan.slug,
+    name: loan.name,
+    href: `/loans/${loan.slug}`,
+  })),
+  balanceTransferCard,
+];
 
-/** New-loan cards: "01 / 08"… */
-const LOAN_CARDS: readonly GridCard[] = loanTypes.map((loan) => ({
-  id: loan.slug,
-  number: loan.number,
-  name: loan.name,
-  href: `/loans/${loan.slug}`,
-  total: pad(loanTypes.length),
-}));
-
-/** Existing-loan cards: "01 / 02", each opening its tab of /loans/existing-loan. */
+/** Existing-loan cards, each opening its tab of /loans/existing-loan. */
 const EXISTING_CARDS: readonly GridCard[] = existingLoanCards.map((card) => ({
   id: card.id,
-  number: card.number,
   name: card.name,
   href: existingLoanHref(card.tab),
-  total: pad(existingLoanCards.length),
 }));
 
 const ITEM_CLS = "w-[78vw] shrink-0 snap-start md:w-auto";
 
 /**
  * Loan cards with filter tabs (home section 02 and /loans). Phones: a scroll-snap
- * swipe row of 4:5 cards; md: 2 columns; lg: 3 columns (8 loans + the "Not sure"
- * card make a 3 × 3 grid). The "Existing loan" tab shows the two takeover cards
- * and an info card instead.
+ * swipe row of 4:5 cards; md: 2 columns; lg: 3 columns (nine cards make a 3 × 3
+ * grid). The "Existing loan" tab shows the two takeover cards and an info card
+ * instead. The "Not sure which loan?" banner sits under the cards on every tab.
  */
 export function LoanTypesGrid({ cta }: { cta: string }) {
   const reduced = useReducedMotion() ?? false;
@@ -210,46 +206,35 @@ export function LoanTypesGrid({ cta }: { cta: string }) {
                   media={media}
                   phrase={loanCardPhrases[card.id] ?? ""}
                   widget={widget}
-                  total={card.total}
                   cta={cta}
                   reduced={reduced}
                 />
               </m.li>
             );
           })}
-          {/* Not a loan: always last. New-loan tabs get the "Not sure" card; the
-              existing-loan tab gets the three-services card. */}
-          <m.li
-            key={existing ? "existing-info" : "loan-help"}
-            layout={!reduced}
-            initial={filtered ? "enter" : undefined}
-            animate={filtered ? "show" : undefined}
-            exit={reduced ? EXIT_REDUCED : EXIT}
-            variants={variants}
-            transition={{ layout: reduced ? INSTANT : SPRING }}
-            className={ITEM_CLS}
-          >
-            {existing ? <ExistingLoanInfoCard /> : <LoanHelpCard />}
-          </m.li>
+          {/* Existing-loan tab only: the three services, after the takeover cards. */}
+          {existing && (
+            <m.li
+              key="existing-info"
+              layout={!reduced}
+              initial={filtered ? "enter" : undefined}
+              animate={filtered ? "show" : undefined}
+              exit={reduced ? EXIT_REDUCED : EXIT}
+              variants={variants}
+              transition={{ layout: reduced ? INSTANT : SPRING }}
+              className={ITEM_CLS}
+            >
+              <ExistingLoanInfoCard />
+            </m.li>
+          )}
         </AnimatePresence>
       </m.ul>
 
-      {/* "All" tab: a quiet pointer to the existing-loan tab. */}
-      {tab === "all" && (
-        <p className="mt-6 text-center md:mt-8">
-          <button
-            type="button"
-            onClick={() => select("existing")}
-            aria-controls="loan-cards"
-            className="link-underline inline-flex items-center gap-2 text-[15px] text-text-md transition-colors duration-300 hover:text-gold-100 focus-visible:text-gold-100"
-          >
-            {loanTypesSection.existingNote}{" "}
-            <span aria-hidden className="text-gold-300">
-              →
-            </span>
-          </button>
-        </p>
-      )}
+      <p aria-hidden className="label mt-5 text-text-lo md:hidden">
+        {loanTypesSection.swipeHint} →
+      </p>
+
+      <LoanHelpBanner />
     </LazyMotion>
   );
 }

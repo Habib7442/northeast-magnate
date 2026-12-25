@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState } from "react";
 import * as m from "motion/react-m";
 import { AnimatePresence, useReducedMotion } from "motion/react";
@@ -23,6 +24,22 @@ function PlusIcon() {
     >
       <path d="M8 1.5v13M1.5 8h13" />
     </svg>
+  );
+}
+
+/** The answer, with the words in `link` turned into a link. */
+function Answer({ item }: { item: FaqItem }) {
+  const { answer, link } = item;
+  const at = link ? answer.indexOf(link.text) : -1;
+  if (!link || at < 0) return <Placeholder value={answer} />;
+  return (
+    <>
+      {answer.slice(0, at)}
+      <Link href={link.href} className="text-gold-300 underline decoration-gold-300/40 underline-offset-4 transition-colors duration-300 hover:text-gold-100">
+        {link.text}
+      </Link>
+      {answer.slice(at + link.text.length)}
+    </>
   );
 }
 
@@ -99,7 +116,7 @@ export function FaqAccordion({ items }: { items: readonly FaqItem[] }) {
                   transition={transition}
                 >
                   <p className="max-w-[62ch] pb-6 text-text-md">
-                    <Placeholder value={item.answer} />
+                    <Answer item={item} />
                   </p>
                 </m.div>
               )}

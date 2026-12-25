@@ -4,6 +4,17 @@ import { openingHoursSpecification, type SiteSettings } from "@/lib/settings";
 /** Unconfirmed [[PLACEHOLDER]] values are left out of structured data. */
 const known = (value: string) => (isPlaceholder(value) ? undefined : value);
 
+export function postalAddress(settings: SiteSettings) {
+  return {
+    "@type": "PostalAddress",
+    streetAddress: settings.streetAddress,
+    addressLocality: brand.city,
+    addressRegion: brand.region,
+    postalCode: settings.postalCode,
+    addressCountry: "IN",
+  };
+}
+
 export function organizationSchema(site: string, settings: SiteSettings) {
   return {
     "@context": "https://schema.org",
@@ -17,6 +28,7 @@ export function organizationSchema(site: string, settings: SiteSettings) {
     logo: `${site}/brand/mark.png`,
     telephone: known(settings.phone),
     email: known(settings.email),
+    address: postalAddress(settings),
   };
 }
 
@@ -33,13 +45,7 @@ export function localBusinessSchema(site: string, settings: SiteSettings) {
     parentOrganization: { "@id": `${site}/#organization` },
     telephone: known(settings.phone),
     email: known(settings.email),
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: known(settings.address),
-      addressLocality: brand.city,
-      addressRegion: brand.region,
-      addressCountry: "IN",
-    },
+    address: postalAddress(settings),
     areaServed: [
       { "@type": "State", name: "Assam" },
       { "@type": "Place", name: "Northeast India" },

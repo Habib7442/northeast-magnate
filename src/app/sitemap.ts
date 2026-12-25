@@ -18,6 +18,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/faq",
     "/about",
     "/contact",
+    "/refund-policy",
+    "/grievance",
+    "/privacy-policy",
+    "/terms",
   ];
   return paths.map((path) => ({ url: `${site}${path}` }));
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { brand, footer, loanName, loanTypes } from "@/content/site";
+import { brand, footer, isPlaceholder, loanName, loanTypes } from "@/content/site";
 import { getSiteSettings } from "@/lib/settings";
 import { telHref } from "@/lib/whatsapp";
 import { Logo } from "@/components/brand/Logo";
@@ -82,7 +82,13 @@ export async function Footer() {
                 </WhatsAppLink>
               </li>
               <li>
-                <Placeholder value={settings.email} />
+                {isPlaceholder(settings.email) ? (
+                  <Placeholder value={settings.email} />
+                ) : (
+                  <a href={`mailto:${settings.email}`} className={linkCls}>
+                    {settings.email}
+                  </a>
+                )}
               </li>
               <li>
                 <address className="not-italic">

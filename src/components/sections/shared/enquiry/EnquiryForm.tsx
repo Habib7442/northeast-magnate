@@ -35,7 +35,7 @@ const FIELD_ORDER: readonly FieldName[] = [
 
 const CITY_OTHER = "__other";
 
-/** The eight loans, then the two takeovers (values are slugs / card ids). */
+/** The eight loans, balance transfer, then the two takeovers (values are slugs / card ids). */
 const LOAN_OPTIONS = enquiryLoanOptions();
 
 /**

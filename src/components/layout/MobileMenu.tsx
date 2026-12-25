@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import * as m from "motion/react-m";
 import { useReducedMotion } from "motion/react";
 import { ArrowRight, X } from "lucide-react";
-import { brand, nav, navActions } from "@/content/site";
+import { brand, nav, navActions, navSecondary } from "@/content/site";
 import { useUiStore } from "@/stores/ui";
 import { riseVariants, staggerVariants } from "@/lib/motion";
 import { LiveClock } from "@/components/brand/LiveClock";
@@ -74,7 +74,7 @@ export function MobileMenu() {
         <nav aria-label="Main" className="mt-8">
           <ul className="flex flex-col">
             {nav.map((link, i) => (
-              <m.li key={link.href} variants={item} className="border-b border-gold-line">
+              <m.li key={link.href} variants={item} className="border-b border-gold-line last:border-b-0">
                 <Link
                   href={link.href}
                   onClick={close}
@@ -86,9 +86,25 @@ export function MobileMenu() {
               </m.li>
             ))}
           </ul>
+          <m.ul
+            variants={item}
+            className="mt-2 flex flex-col border-t border-gold-500/40 pt-4"
+          >
+            {navSecondary.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  onClick={close}
+                  className="flex min-h-11 items-center text-[15px] font-medium text-text-md"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </m.ul>
         </nav>
 
-        <m.div variants={item} className="mt-10 flex flex-col gap-3">
+        <m.div variants={item} className="mt-6 flex flex-col gap-3">
           <Link
             href={navActions.login.href}
             onClick={close}

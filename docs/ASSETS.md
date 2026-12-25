@@ -36,6 +36,7 @@ Universal style suffix (append to every prompt):
 | L6 | Vehicle refinance | (supplied: `loan-refinance`) | 1024×1536 |
 | L7 | Education loan | (supplied: `loan-education`) A student holding an admission letter at a lamp-lit desk, a parent's hand on her shoulder | 1024×1536 |
 | L8 | Construction equipment loan | (supplied: `loan-construction`) A contractor in a hard hat beside a lit excavator, misty hills behind | 1024×1536 |
+| L11 | Balance Transfer / Takeover | (supplied: `loan-transfer`) Paper boats | 1024×1536 |
 | L9 | Existing loan: Home Loan Takeover | (supplied: `loan-takeover-home`) A couple on a sofa going over loan papers with a calculator | 1024×1536 |
 | L10 | Existing loan: LAP Takeover | (supplied: `loan-takeover-lap`) A man with a file standing outside his lit two-storey house at dusk | 1024×1536 |
 | A1 | About page split hero | A loan advisor in a crisp shirt sitting across a table from an elderly couple in a warm, modest home, explaining papers, golden lamp light, trust and respect | 1600×2000 |
@@ -43,7 +44,7 @@ Universal style suffix (append to every prompt):
 | S1 | City page Silchar | Silchar town in the Barak Valley at blue hour from a rooftop, hills on the horizon, mist, warm town lights | 2400×1350 |
 | S2 | City page Guwahati | The Brahmaputra river at Guwahati at blue hour, city lights along the bank, hills behind, mist on the water | 2400×1350 |
 
-The old L6 (Balance transfer) image was removed with that page. Every loan card photo goes in `public/images/raw/` and through `pnpm images` (saturation 0.85, 800 and 1024 widths).
+Every loan card photo goes in `public/images/raw/` and through `pnpm images` (brightness 1.18, saturation 0.95, gamma lift 1.1; 800 and 1024 widths; each file under 160 KB).
 
 **Grading** (apply to all photos for consistency, in Lightroom or with a single LUT):
 - Shadows pushed toward `#0A1412` (Night Tea)
