@@ -24,7 +24,7 @@ function toLoanType(value: string | undefined): string | null {
  * POST /api/enquiry: the website's enquiry forms (free consultation "Call me
  * now" and "Book an appointment", and the loan-page enquiry form).
  *
- * Order (TECH.md §5): same-origin check → size limit → Zod validation →
+ * Order (TECH.md §5): same-origin check → size limit → Zod validation → honeypot →
  * Turnstile → rate limit (3 per 10 min per IP) → insert with the service-role
  * client. Nothing here is cached, and nothing the database returns is sent back.
  */

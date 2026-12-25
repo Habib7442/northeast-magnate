@@ -5,7 +5,7 @@ import { serverEnv } from "@/lib/env.server";
 /** Checks shared by the public form routes (/api/enquiry and /api/grievance). */
 
 /** Bigger bodies are refused before parsing (the largest real form is well under this). */
-const MAX_BODY_LENGTH = 16 * 1024;
+const MAX_BODY_BYTES = 16 * 1024;
 
 export type ApiErrorCode = "invalid" | "verify" | "rate_limited" | "unavailable" | "forbidden";
 
@@ -47,7 +47,8 @@ export async function readJsonBody(
 ): Promise<{ ok: true; json: unknown } | { ok: false; response: Response }> {
   if (!sameOrigin(request)) return { ok: false, response: fail("forbidden", 403) };
   const raw = await request.text();
-  if (raw.length > MAX_BODY_LENGTH) return { ok: false, response: fail("invalid", 413) };
+  // Bytes, not characters: an Assamese or Hindi letter is 3 bytes.
+  if (Buffer.byteLength(raw) > MAX_BODY_BYTES) return { ok: false, response: fail("invalid", 413) };
   try {
     return { ok: true, json: JSON.parse(raw) };
   } catch {
